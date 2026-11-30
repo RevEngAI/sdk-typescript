@@ -26,6 +26,10 @@ export class DynamicExecutionRun {
     */
     'id': string;
     /**
+    * Who started the run
+    */
+    'sourceType': DynamicExecutionRunSourceTypeEnum;
+    /**
     * Run status
     */
     'status': DynamicExecutionRunStatusEnum;
@@ -54,6 +58,12 @@ export class DynamicExecutionRun {
             "format": ""
         },
         {
+            "name": "sourceType",
+            "baseName": "source_type",
+            "type": "DynamicExecutionRunSourceTypeEnum",
+            "format": ""
+        },
+        {
             "name": "status",
             "baseName": "status",
             "type": "DynamicExecutionRunStatusEnum",
@@ -68,6 +78,12 @@ export class DynamicExecutionRun {
     }
 }
 
+export enum DynamicExecutionRunSourceTypeEnum {
+    User = 'USER',
+    AiAgent = 'AI_AGENT',
+    System = 'SYSTEM',
+    UnknownDefaultOpenApi = '11184809'
+}
 export enum DynamicExecutionRunStatusEnum {
     Pending = 'PENDING',
     Running = 'RUNNING',

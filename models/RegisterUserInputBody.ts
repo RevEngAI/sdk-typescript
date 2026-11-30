@@ -9,6 +9,7 @@
  * Do not edit the class manually.
  */
 
+import { RegistrationProfile } from '../models/RegistrationProfile';
 import { HttpFile } from '../http/http';
 
 export class RegisterUserInputBody {
@@ -36,6 +37,10 @@ export class RegisterUserInputBody {
     * Password (minimum 10 characters)
     */
     'password': string;
+    /**
+    * Marketing profile pushed to the CRM. Ignored when the deployment has no CRM configured.
+    */
+    'profile'?: RegistrationProfile;
     /**
     * Username
     */
@@ -80,6 +85,12 @@ export class RegisterUserInputBody {
             "name": "password",
             "baseName": "password",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "profile",
+            "baseName": "profile",
+            "type": "RegistrationProfile",
             "format": ""
         },
         {

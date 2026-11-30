@@ -80,7 +80,7 @@ export class FunctionsRenamingHistoryApiRequestFactory extends BaseAPIRequestFac
     }
 
     /**
-     * Renames multiple functions in a single request. Records name changes in history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Batch rename functions
      * @param batchRenameInputBody 
      */
@@ -398,7 +398,7 @@ export class FunctionsRenamingHistoryApiRequestFactory extends BaseAPIRequestFac
     }
 
     /**
-     * Reverts a function\'s name to a previous value from its history.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Reverts a function\'s name to a previous value from its history. Fails with 404 if the function is missing or not readable by the caller, or if the history entry is not one of the function\'s own, and with 403 if the caller can read the function but not write it.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Revert function name
      * @param functionId Function ID
      * @param historyId History ID to revert to
@@ -511,12 +511,12 @@ export class FunctionsRenamingHistoryApiResponseProcessor {
             ) as APIError;
             throw new ApiException<APIError>(response.httpStatusCode, "Bad Request", body, response.headers);
         }
-        if (isCodeInRange("403", response.httpStatusCode)) {
+        if (isCodeInRange("404", response.httpStatusCode)) {
             const body: APIError = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "APIError", ""
             ) as APIError;
-            throw new ApiException<APIError>(response.httpStatusCode, "Forbidden", body, response.headers);
+            throw new ApiException<APIError>(response.httpStatusCode, "Not Found", body, response.headers);
         }
         if (isCodeInRange("422", response.httpStatusCode)) {
             const body: APIError = ObjectSerializer.deserialize(

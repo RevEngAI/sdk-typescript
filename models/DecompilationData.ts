@@ -9,6 +9,7 @@
  * Do not edit the class manually.
  */
 
+import { TraceTruncationResult } from '../models/TraceTruncationResult';
 import { HttpFile } from '../http/http';
 
 export class DecompilationData {
@@ -17,9 +18,17 @@ export class DecompilationData {
     */
     'decompilation'?: string;
     /**
+    * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model\'s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model\'s place. Absent until a run has succeeded.
+    */
+    'source'?: DecompilationDataSourceEnum;
+    /**
     * Task status
     */
     'status': DecompilationDataStatusEnum;
+    /**
+    * Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+    */
+    'truncation'?: TraceTruncationResult;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -33,9 +42,21 @@ export class DecompilationData {
             "format": ""
         },
         {
+            "name": "source",
+            "baseName": "source",
+            "type": "DecompilationDataSourceEnum",
+            "format": ""
+        },
+        {
             "name": "status",
             "baseName": "status",
             "type": "DecompilationDataStatusEnum",
+            "format": ""
+        },
+        {
+            "name": "truncation",
+            "baseName": "truncation",
+            "type": "TraceTruncationResult",
             "format": ""
         }    ];
 
@@ -47,6 +68,13 @@ export class DecompilationData {
     }
 }
 
+export enum DecompilationDataSourceEnum {
+    Model = 'model',
+    LlmFallback = 'llm_fallback',
+    ModelRepairedByLlm = 'model_repaired_by_llm',
+    LlmRepaired = 'llm_repaired',
+    UnknownDefaultOpenApi = '11184809'
+}
 export enum DecompilationDataStatusEnum {
     Uninitialised = 'UNINITIALISED',
     Pending = 'PENDING',

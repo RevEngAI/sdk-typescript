@@ -12,6 +12,10 @@
 import { HttpFile } from '../http/http';
 
 export class CapabilityEntry {
+    /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'addressSpace'?: string;
     'capability': string;
     'description': string;
     'functionId': number;
@@ -24,6 +28,12 @@ export class CapabilityEntry {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "addressSpace",
+            "baseName": "address_space",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "capability",
             "baseName": "capability",

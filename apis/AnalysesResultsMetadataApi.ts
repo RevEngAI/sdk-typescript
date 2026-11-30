@@ -13,7 +13,6 @@ import { AnalysisCapabilitiesOutputBody } from '../models/AnalysisCapabilitiesOu
 import { AnalysisTagsOutputBody } from '../models/AnalysisTagsOutputBody';
 import { AnalysisXrefOutputBody } from '../models/AnalysisXrefOutputBody';
 import { BaseResponse } from '../models/BaseResponse';
-import { BaseResponseAnalysisFunctions } from '../models/BaseResponseAnalysisFunctions';
 import { BaseResponseAnalysisFunctionsList } from '../models/BaseResponseAnalysisFunctionsList';
 import { BaseResponseAnalysisTags } from '../models/BaseResponseAnalysisTags';
 import { BaseResponseCapabilities } from '../models/BaseResponseCapabilities';
@@ -131,93 +130,6 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
     /**
      * @deprecated
      *
-     * Gets the functions identified during analysis
-     * Gets functions from analysis
-     * @param analysisId 
-     * @param searchTerm 
-     * @param minVAddr 
-     * @param maxVAddr 
-     * @param includeEmbeddings 
-     * @param page The page number to retrieve.
-     * @param pageSize Number of items per page.
-     */
-    public async getFunctionsList(analysisId: number, searchTerm?: string, minVAddr?: number, maxVAddr?: number, includeEmbeddings?: boolean, page?: number, pageSize?: number, _options?: Configuration): Promise<RequestContext> {
-        let _config = _options || this.configuration;
-
-        // verify required parameter 'analysisId' is not null or undefined
-        if (analysisId === null || analysisId === undefined) {
-            throw new RequiredError("AnalysesResultsMetadataApi", "getFunctionsList", "analysisId");
-        }
-
-
-
-
-
-
-
-
-        // Path Params
-        const localVarPath = '/v2/analyses/{analysis_id}/functions/list'
-            .replace('{' + 'analysis_id' + '}', encodeURIComponent(String(analysisId)));
-
-        // Make Request Context
-        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
-        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
-
-        // Query Params
-        if (searchTerm !== undefined) {
-            requestContext.setQueryParam("search_term", ObjectSerializer.serialize(searchTerm, "string", ""));
-        }
-
-        // Query Params
-        if (minVAddr !== undefined) {
-            requestContext.setQueryParam("min_v_addr", ObjectSerializer.serialize(minVAddr, "number", ""));
-        }
-
-        // Query Params
-        if (maxVAddr !== undefined) {
-            requestContext.setQueryParam("max_v_addr", ObjectSerializer.serialize(maxVAddr, "number", ""));
-        }
-
-        // Query Params
-        if (includeEmbeddings !== undefined) {
-            requestContext.setQueryParam("include_embeddings", ObjectSerializer.serialize(includeEmbeddings, "boolean", ""));
-        }
-
-        // Query Params
-        if (page !== undefined) {
-            requestContext.setQueryParam("page", ObjectSerializer.serialize(page, "number", ""));
-        }
-
-        // Query Params
-        if (pageSize !== undefined) {
-            requestContext.setQueryParam("page_size", ObjectSerializer.serialize(pageSize, "number", ""));
-        }
-
-
-        let authMethod: SecurityAuthentication | undefined;
-        // Apply auth methods
-        authMethod = _config.authMethods["APIKey"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        // Apply auth methods
-        authMethod = _config.authMethods["bearerAuth"]
-        if (authMethod?.applySecurityAuthentication) {
-            await authMethod?.applySecurityAuthentication(requestContext);
-        }
-        
-        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
-        if (defaultAuth?.applySecurityAuthentication) {
-            await defaultAuth?.applySecurityAuthentication(requestContext);
-        }
-
-        return requestContext;
-    }
-
-    /**
-     * @deprecated
-     *
      * Get function tags with maliciousness score
      * @param analysisId 
      */
@@ -265,7 +177,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
      * @param analysisId Analysis ID
      * @param type What the feedback is about
      */
-    public async v3GetAnalysisFeedback(analysisId: number, type: 'function-matching', _options?: Configuration): Promise<RequestContext> {
+    public async v3GetAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'analysisId' is not null or undefined
@@ -311,7 +223,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
     }
 
     /**
-     * Returns every cross-reference into and out of a virtual address, read from the analysis\' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns every cross-reference into and out of a virtual address, read from the analysis\' cache.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Look up xrefs by virtual address.
      * @param analysisId Analysis ID
      * @param vaddr Virtual address to match against xrefs
@@ -362,7 +274,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
     }
 
     /**
-     * Returns the capabilities the binary-analysis pipeline attributed to the analysis\' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent\'s findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the capabilities the binary-analysis pipeline attributed to the analysis\' functions, ordered by function address. This is the static capability set recorded against the binary, not the AI capabilities agent\'s findings, which are triggered by `/v3/analyses/{analysis_id}/capabilities:run`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * List the capabilities found in an analysis.
      * @param analysisId Analysis ID
      */
@@ -405,7 +317,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
     }
 
     /**
-     * Returns every tag on the analysis\' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns every tag on the analysis\' binary, of any origin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * List the tags on an analysis.
      * @param analysisId Analysis ID
      */
@@ -454,7 +366,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
      * @param type What the feedback is about
      * @param feedbackSubmission 
      */
-    public async v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching', feedbackSubmission: FeedbackSubmission, _options?: Configuration): Promise<RequestContext> {
+    public async v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', feedbackSubmission: FeedbackSubmission, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'analysisId' is not null or undefined
@@ -596,42 +508,6 @@ export class AnalysesResultsMetadataApiResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
-     * @params response Response returned by the server for a request to getFunctionsList
-     * @throws ApiException if the response code was not in [200, 299]
-     */
-     public async getFunctionsListWithHttpInfo(response: ResponseContext): Promise<HttpInfo<BaseResponseAnalysisFunctions >> {
-        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
-        if (isCodeInRange("200", response.httpStatusCode)) {
-            const body: BaseResponseAnalysisFunctions = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BaseResponseAnalysisFunctions", ""
-            ) as BaseResponseAnalysisFunctions;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("422", response.httpStatusCode)) {
-            const body: BaseResponse = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BaseResponse", ""
-            ) as BaseResponse;
-            throw new ApiException<BaseResponse>(response.httpStatusCode, "Invalid request parameters", body, response.headers);
-        }
-
-        // Work around for missing responses in specification, e.g. for petstore.yaml
-        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-            const body: BaseResponseAnalysisFunctions = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "BaseResponseAnalysisFunctions", ""
-            ) as BaseResponseAnalysisFunctions;
-            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-
-        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
-    }
-
-    /**
-     * Unwraps the actual response sent by the server from the response context and deserializes the response content
-     * to the expected objects
-     *
      * @params response Response returned by the server for a request to getTags
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -737,13 +613,6 @@ export class AnalysesResultsMetadataApiResponseProcessor {
             ) as AnalysisXrefOutputBody;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("403", response.httpStatusCode)) {
-            const body: APIError = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "APIError", ""
-            ) as APIError;
-            throw new ApiException<APIError>(response.httpStatusCode, "Forbidden", body, response.headers);
-        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: APIError = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -794,13 +663,6 @@ export class AnalysesResultsMetadataApiResponseProcessor {
             ) as AnalysisCapabilitiesOutputBody;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
-        if (isCodeInRange("403", response.httpStatusCode)) {
-            const body: APIError = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "APIError", ""
-            ) as APIError;
-            throw new ApiException<APIError>(response.httpStatusCode, "Forbidden", body, response.headers);
-        }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: APIError = ObjectSerializer.deserialize(
                 ObjectSerializer.parse(await response.body.text(), contentType),
@@ -850,13 +712,6 @@ export class AnalysesResultsMetadataApiResponseProcessor {
                 "AnalysisTagsOutputBody", ""
             ) as AnalysisTagsOutputBody;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
-        }
-        if (isCodeInRange("403", response.httpStatusCode)) {
-            const body: APIError = ObjectSerializer.deserialize(
-                ObjectSerializer.parse(await response.body.text(), contentType),
-                "APIError", ""
-            ) as APIError;
-            throw new ApiException<APIError>(response.httpStatusCode, "Forbidden", body, response.headers);
         }
         if (isCodeInRange("404", response.httpStatusCode)) {
             const body: APIError = ObjectSerializer.deserialize(

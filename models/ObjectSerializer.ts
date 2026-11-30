@@ -1,5 +1,6 @@
 export * from '../models/APICombinationEvidence';
 export * from '../models/APIError';
+export * from '../models/AbortPostprocessOutputBody';
 export * from '../models/AcceptTypeSuggestionsInputBody';
 export * from '../models/AcceptTypeSuggestionsOutputBody';
 export * from '../models/AcceptedType';
@@ -25,6 +26,8 @@ export * from '../models/AgentRunUpdateIOC';
 export * from '../models/AgentStatusCountsBody';
 export * from '../models/AgentWorkflowUsageOutputBody';
 export * from '../models/AiDecompilationRating';
+export * from '../models/AnalyseEvidenceOperation';
+export * from '../models/AnalyseEvidenceRequest';
 export * from '../models/AnalysisAccessBody';
 export * from '../models/AnalysisAccessInfo';
 export * from '../models/AnalysisBasicInfoOutputBody';
@@ -43,7 +46,6 @@ export * from '../models/AnalysisDetailOutputBody';
 export * from '../models/AnalysisDetailResponse';
 export * from '../models/AnalysisFunctionEntry';
 export * from '../models/AnalysisFunctionMapping';
-export * from '../models/AnalysisFunctions';
 export * from '../models/AnalysisFunctionsList';
 export * from '../models/AnalysisLogEntry';
 export * from '../models/AnalysisLogMessage';
@@ -86,7 +88,6 @@ export * from '../models/BaseResponseAnalysisBulkAddTagsResponse';
 export * from '../models/BaseResponseAnalysisCreateResponse';
 export * from '../models/BaseResponseAnalysisDetailResponse';
 export * from '../models/BaseResponseAnalysisFunctionMapping';
-export * from '../models/BaseResponseAnalysisFunctions';
 export * from '../models/BaseResponseAnalysisFunctionsList';
 export * from '../models/BaseResponseAnalysisTags';
 export * from '../models/BaseResponseAnalysisUpdateTagsResponse';
@@ -107,7 +108,6 @@ export * from '../models/BaseResponseCollectionSearchResponse';
 export * from '../models/BaseResponseCollectionTagsUpdateResponse';
 export * from '../models/BaseResponseCommentResponse';
 export * from '../models/BaseResponseConfigResponse';
-export * from '../models/BaseResponseCreated';
 export * from '../models/BaseResponseDict';
 export * from '../models/BaseResponseFunctionBlocksResponse';
 export * from '../models/BaseResponseFunctionCapabilityResponse';
@@ -250,7 +250,7 @@ export * from '../models/CreateURLResponse';
 export * from '../models/CreateUnionDataType';
 export * from '../models/CreateUnknownDataType';
 export * from '../models/CreateUserInputBody';
-export * from '../models/Created';
+export * from '../models/CreditTransactionBody';
 export * from '../models/CryptoCall';
 export * from '../models/CryptoDirectMatch';
 export * from '../models/CryptoExplainMetadata';
@@ -338,7 +338,9 @@ export * from '../models/EventTOOLCONFIRMATIONREQUIRED';
 export * from '../models/EventTypesApplied';
 export * from '../models/EventTypesSuggested';
 export * from '../models/EventWarning';
+export * from '../models/EvidenceBody';
 export * from '../models/EvidenceEffect';
+export * from '../models/EvidenceSandboxConfig';
 export * from '../models/EvidenceStrength';
 export * from '../models/Example';
 export * from '../models/ExecutionCall';
@@ -375,7 +377,6 @@ export * from '../models/FindingBody';
 export * from '../models/FindingCountsBody';
 export * from '../models/FindingEvidenceInner';
 export * from '../models/FormFile';
-export * from '../models/Function';
 export * from '../models/FunctionBlockDestinationResponse';
 export * from '../models/FunctionBlockResponse';
 export * from '../models/FunctionBlocksResponse';
@@ -479,6 +480,7 @@ export * from '../models/ListCollectionsOutputBody';
 export * from '../models/ListConversationsOutputBody';
 export * from '../models/ListDataTypeFunctionsBody';
 export * from '../models/ListDynamicExecutionRunsOutputBody';
+export * from '../models/ListEvidenceOutputBody';
 export * from '../models/ListExampleAnalysesOutputBody';
 export * from '../models/ListFindingsOutputBody';
 export * from '../models/ListFunctionGlobalsOutputBody';
@@ -494,6 +496,7 @@ export * from '../models/ListPublicUsersOutputBody';
 export * from '../models/ListSecretStoreOutputBody';
 export * from '../models/ListSpendOutputBody';
 export * from '../models/ListTeamsOutputBody';
+export * from '../models/ListUserCreditTransactionsOutputBody';
 export * from '../models/ListUsersOutputBody';
 export * from '../models/LocationOutputBody';
 export * from '../models/Logs';
@@ -584,13 +587,13 @@ export * from '../models/ProcessTree';
 export * from '../models/ProductOutput';
 export * from '../models/ProductSummary';
 export * from '../models/ProgressMessage';
+export * from '../models/ProgressPass';
 export * from '../models/ProseEvent';
 export * from '../models/ProtocolsAgentResponse';
 export * from '../models/PublicTeamBody';
 export * from '../models/PublicUserBody';
 export * from '../models/QueuedWorkflowTaskResponse';
 export * from '../models/RatingOutputBody';
-export * from '../models/ReAnalysisForm';
 export * from '../models/Recent';
 export * from '../models/RecordedFeedback';
 export * from '../models/ReferencedConstant';
@@ -598,6 +601,7 @@ export * from '../models/ReferencedConstantEvidence';
 export * from '../models/RefreshBody';
 export * from '../models/RegenerateOutputBody';
 export * from '../models/RegisterUserInputBody';
+export * from '../models/RegistrationProfile';
 export * from '../models/RegistryOperation';
 export * from '../models/RelatedBinary';
 export * from '../models/RelativeBinaryResponse';
@@ -761,6 +765,7 @@ export * from '../models/ToolCallProgressData';
 export * from '../models/ToolCallResultData';
 export * from '../models/ToolCallStartData';
 export * from '../models/ToolConfirmationRequiredData';
+export * from '../models/TraceTruncationResult';
 export * from '../models/TriageFunction';
 export * from '../models/TriageFunctionResponse';
 export * from '../models/TriageReportResponse';
@@ -821,6 +826,7 @@ export * from '../models/UserActivityResponse';
 export * from '../models/UserCredits';
 export * from '../models/UserIdentity';
 export * from '../models/UserProfile';
+export * from '../models/VaddrRange';
 export * from '../models/VirusTotalScanMetadata';
 export * from '../models/VirusTotalScanResult';
 export * from '../models/WarningEvent';
@@ -836,6 +842,7 @@ export * from '../models/XrefToResponse';
 
 import { APICombinationEvidence, APICombinationEvidenceEvidenceKindEnum  , APICombinationEvidenceKindEnum   , APICombinationEvidenceStrengthEnum    } from '../models/APICombinationEvidence';
 import { APIError } from '../models/APIError';
+import { AbortPostprocessOutputBody } from '../models/AbortPostprocessOutputBody';
 import { AcceptTypeSuggestionsInputBody } from '../models/AcceptTypeSuggestionsInputBody';
 import { AcceptTypeSuggestionsOutputBody } from '../models/AcceptTypeSuggestionsOutputBody';
 import { AcceptedType } from '../models/AcceptedType';
@@ -861,6 +868,8 @@ import { AgentRunUpdateIOC } from '../models/AgentRunUpdateIOC';
 import { AgentStatusCountsBody } from '../models/AgentStatusCountsBody';
 import { AgentWorkflowUsageOutputBody } from '../models/AgentWorkflowUsageOutputBody';
 import { AiDecompilationRating } from '../models/AiDecompilationRating';
+import { AnalyseEvidenceOperation , AnalyseEvidenceOperationOperationEnum   } from '../models/AnalyseEvidenceOperation';
+import { AnalyseEvidenceRequest, AnalyseEvidenceRequestAnalysisScopeEnum    } from '../models/AnalyseEvidenceRequest';
 import { AnalysisAccessBody } from '../models/AnalysisAccessBody';
 import { AnalysisAccessInfo } from '../models/AnalysisAccessInfo';
 import { AnalysisBasicInfoOutputBody, AnalysisBasicInfoOutputBodyAnalysisScopeEnum                            } from '../models/AnalysisBasicInfoOutputBody';
@@ -879,7 +888,6 @@ import { AnalysisDetailOutputBody  , AnalysisDetailOutputBodyAnalysisScopeEnum  
 import { AnalysisDetailResponse } from '../models/AnalysisDetailResponse';
 import { AnalysisFunctionEntry } from '../models/AnalysisFunctionEntry';
 import { AnalysisFunctionMapping } from '../models/AnalysisFunctionMapping';
-import { AnalysisFunctions } from '../models/AnalysisFunctions';
 import { AnalysisFunctionsList } from '../models/AnalysisFunctionsList';
 import { AnalysisLogEntry, AnalysisLogEntryLevelEnum      } from '../models/AnalysisLogEntry';
 import { AnalysisLogMessage } from '../models/AnalysisLogMessage';
@@ -922,7 +930,6 @@ import { BaseResponseAnalysisBulkAddTagsResponse } from '../models/BaseResponseA
 import { BaseResponseAnalysisCreateResponse } from '../models/BaseResponseAnalysisCreateResponse';
 import { BaseResponseAnalysisDetailResponse } from '../models/BaseResponseAnalysisDetailResponse';
 import { BaseResponseAnalysisFunctionMapping } from '../models/BaseResponseAnalysisFunctionMapping';
-import { BaseResponseAnalysisFunctions } from '../models/BaseResponseAnalysisFunctions';
 import { BaseResponseAnalysisFunctionsList } from '../models/BaseResponseAnalysisFunctionsList';
 import { BaseResponseAnalysisTags } from '../models/BaseResponseAnalysisTags';
 import { BaseResponseAnalysisUpdateTagsResponse } from '../models/BaseResponseAnalysisUpdateTagsResponse';
@@ -943,7 +950,6 @@ import { BaseResponseCollectionSearchResponse } from '../models/BaseResponseColl
 import { BaseResponseCollectionTagsUpdateResponse } from '../models/BaseResponseCollectionTagsUpdateResponse';
 import { BaseResponseCommentResponse } from '../models/BaseResponseCommentResponse';
 import { BaseResponseConfigResponse } from '../models/BaseResponseConfigResponse';
-import { BaseResponseCreated } from '../models/BaseResponseCreated';
 import { BaseResponseDict } from '../models/BaseResponseDict';
 import { BaseResponseFunctionBlocksResponse } from '../models/BaseResponseFunctionBlocksResponse';
 import { BaseResponseFunctionCapabilityResponse } from '../models/BaseResponseFunctionCapabilityResponse';
@@ -1005,7 +1011,7 @@ import { BulkDeleteAnalysesRequest } from '../models/BulkDeleteAnalysesRequest';
 import { BytesConstant, BytesConstantFormatEnum     } from '../models/BytesConstant';
 import { CallChain } from '../models/CallChain';
 import { CallChainEvidence , CallChainEvidenceEffectEnum  , CallChainEvidenceEvidenceKindEnum  , CallChainEvidenceKindEnum  , CallChainEvidenceStrengthEnum   } from '../models/CallChainEvidence';
-import { CallEdge        , CallEdgeSourceEnum    } from '../models/CallEdge';
+import { CallEdge          , CallEdgeSourceEnum    } from '../models/CallEdge';
 import { CallEdgesOutputBody } from '../models/CallEdgesOutputBody';
 import { CalleeFunctionInfo } from '../models/CalleeFunctionInfo';
 import { CalleesCallerFunctionsResponse } from '../models/CalleesCallerFunctionsResponse';
@@ -1019,7 +1025,7 @@ import { CapabilitiesOutputBody } from '../models/CapabilitiesOutputBody';
 import { CapabilitiesResult } from '../models/CapabilitiesResult';
 import { Capability } from '../models/Capability';
 import { CapabilityEntry } from '../models/CapabilityEntry';
-import { CapabilityImplementation } from '../models/CapabilityImplementation';
+import { CapabilityImplementation     , CapabilityImplementationTypeEnum   } from '../models/CapabilityImplementation';
 import { ChildBinariesResponse } from '../models/ChildBinariesResponse';
 import { CodeSignatureModel } from '../models/CodeSignatureModel';
 import { CollectionBinariesUpdateRequest } from '../models/CollectionBinariesUpdateRequest';
@@ -1086,7 +1092,7 @@ import { CreateURLResponse } from '../models/CreateURLResponse';
 import { CreateUnionDataType , CreateUnionDataTypeKindEnum      } from '../models/CreateUnionDataType';
 import { CreateUnknownDataType, CreateUnknownDataTypeKindEnum      } from '../models/CreateUnknownDataType';
 import { CreateUserInputBody     , CreateUserInputBodyRoleEnum   , CreateUserInputBodyTierEnum     } from '../models/CreateUserInputBody';
-import { Created } from '../models/Created';
+import { CreditTransactionBody       , CreditTransactionBodyDirectionEnum  , CreditTransactionBodyKindEnum       } from '../models/CreditTransactionBody';
 import { CryptoCall , CryptoCallCategoryEnum  , CryptoCallHowEnum  , CryptoCallLibraryEnum    } from '../models/CryptoCall';
 import { CryptoDirectMatch, CryptoDirectMatchCategoryEnum  , CryptoDirectMatchHowEnum  , CryptoDirectMatchLibraryEnum    } from '../models/CryptoDirectMatch';
 import { CryptoExplainMetadata , CryptoExplainMetadataStatusEnum   } from '../models/CryptoExplainMetadata';
@@ -1108,7 +1114,7 @@ import { DataTypeVersion } from '../models/DataTypeVersion';
 import { DecompFailedEvent } from '../models/DecompFailedEvent';
 import { DecompFinishedEvent } from '../models/DecompFinishedEvent';
 import { DecompilationCommentContext } from '../models/DecompilationCommentContext';
-import { DecompilationData , DecompilationDataStatusEnum   } from '../models/DecompilationData';
+import { DecompilationData , DecompilationDataSourceEnum  , DecompilationDataStatusEnum    } from '../models/DecompilationData';
 import { DecompilerSummary } from '../models/DecompilerSummary';
 import { DecompilerSummaryEvidence, DecompilerSummaryEvidenceEffectEnum  , DecompilerSummaryEvidenceEvidenceKindEnum  , DecompilerSummaryEvidenceKindEnum  , DecompilerSummaryEvidenceStrengthEnum    } from '../models/DecompilerSummaryEvidence';
 import { DeleteMeBody } from '../models/DeleteMeBody';
@@ -1120,7 +1126,7 @@ import { DnsQuery } from '../models/DnsQuery';
 import { DrakvufFileMetadata } from '../models/DrakvufFileMetadata';
 import { DynamicExecutionMetadata , DynamicExecutionMetadataStatusEnum   } from '../models/DynamicExecutionMetadata';
 import { DynamicExecutionResult } from '../models/DynamicExecutionResult';
-import { DynamicExecutionRun   , DynamicExecutionRunStatusEnum   } from '../models/DynamicExecutionRun';
+import { DynamicExecutionRun   , DynamicExecutionRunSourceTypeEnum  , DynamicExecutionRunStatusEnum   } from '../models/DynamicExecutionRun';
 import { DynamicExecutionRunConfig    , DynamicExecutionRunConfigStartMethodEnum     } from '../models/DynamicExecutionRunConfig';
 import { DynamicExecutionStatus } from '../models/DynamicExecutionStatus';
 import { DynamicExecutionSummary } from '../models/DynamicExecutionSummary';
@@ -1174,7 +1180,9 @@ import { EventTOOLCONFIRMATIONREQUIRED , EventTOOLCONFIRMATIONREQUIREDEventEnum 
 import { EventTypesApplied , EventTypesAppliedEventEnum     } from '../models/EventTypesApplied';
 import { EventTypesSuggested , EventTypesSuggestedEventEnum     } from '../models/EventTypesSuggested';
 import { EventWarning , EventWarningEventEnum     } from '../models/EventWarning';
+import { EvidenceBody     , EvidenceBodyEvidenceTypeEnum       } from '../models/EvidenceBody';
 import { EvidenceEffect } from '../models/EvidenceEffect';
+import { EvidenceSandboxConfig   , EvidenceSandboxConfigStartMethodEnum  , EvidenceSandboxConfigTimeoutEnum   } from '../models/EvidenceSandboxConfig';
 import { EvidenceStrength } from '../models/EvidenceStrength';
 import { Example , ExampleAnalysisScopeEnum             } from '../models/Example';
 import { ExecutionCall , ExecutionCallCategoryEnum  , ExecutionCallHowEnum   , ExecutionCallSourceEnum   } from '../models/ExecutionCall';
@@ -1207,11 +1215,10 @@ import { FilesystemScanResult } from '../models/FilesystemScanResult';
 import { FilesystemVerification, FilesystemVerificationConfidenceEnum     } from '../models/FilesystemVerification';
 import { Filters } from '../models/Filters';
 import { Finding    } from '../models/Finding';
-import { FindingBody   , FindingBodyFindingTypeEnum   , FindingBodySeverityEnum      } from '../models/FindingBody';
+import { FindingBody    , FindingBodyFindingTypeEnum   , FindingBodySeverityEnum      } from '../models/FindingBody';
 import { FindingCountsBody } from '../models/FindingCountsBody';
 import { FindingEvidenceInnerClass } from '../models/FindingEvidenceInner';
 import { FormFile } from '../models/FormFile';
-import { Function } from '../models/Function';
 import { FunctionBlockDestinationResponse } from '../models/FunctionBlockDestinationResponse';
 import { FunctionBlockResponse } from '../models/FunctionBlockResponse';
 import { FunctionBlocksResponse } from '../models/FunctionBlocksResponse';
@@ -1257,13 +1264,13 @@ import { GetConfigOutputBody } from '../models/GetConfigOutputBody';
 import { GetCreditEstimatesOutputBody } from '../models/GetCreditEstimatesOutputBody';
 import { GetDataTypeHistoryBody } from '../models/GetDataTypeHistoryBody';
 import { GetDieInfoOutputBody } from '../models/GetDieInfoOutputBody';
-import { GetFindingOutputBody    , GetFindingOutputBodyFindingTypeEnum   , GetFindingOutputBodySeverityEnum      } from '../models/GetFindingOutputBody';
+import { GetFindingOutputBody     , GetFindingOutputBodyFindingTypeEnum   , GetFindingOutputBodySeverityEnum      } from '../models/GetFindingOutputBody';
 import { GetFunctionMapsOutputBody } from '../models/GetFunctionMapsOutputBody';
 import { GetFunctionSignatureHistoryBody } from '../models/GetFunctionSignatureHistoryBody';
 import { GetGlobalHistoryOutputBody } from '../models/GetGlobalHistoryOutputBody';
 import { GetInvestigationOutputBody  , GetInvestigationOutputBodyCaseTypeEnum        , GetInvestigationOutputBodyScopeEnum  , GetInvestigationOutputBodySeverityEnum  , GetInvestigationOutputBodyStatusEnum     } from '../models/GetInvestigationOutputBody';
 import { GetMatchesOutputBody , GetMatchesOutputBodyStatusEnum   } from '../models/GetMatchesOutputBody';
-import { GetMatchesStatusOutputBody   , GetMatchesStatusOutputBodyStatusEnum          } from '../models/GetMatchesStatusOutputBody';
+import { GetMatchesStatusOutputBody    , GetMatchesStatusOutputBodyStatusEnum          } from '../models/GetMatchesStatusOutputBody';
 import { GetModelsOutputBody } from '../models/GetModelsOutputBody';
 import { GetProductsOutputBody } from '../models/GetProductsOutputBody';
 import { GetPublicUserOutputBody } from '../models/GetPublicUserOutputBody';
@@ -1271,7 +1278,7 @@ import { GetPublicUserResponse } from '../models/GetPublicUserResponse';
 import { GetRelatedBinariesOutputBody } from '../models/GetRelatedBinariesOutputBody';
 import { GetRelatedStatusOutputBody, GetRelatedStatusOutputBodyStatusEnum   } from '../models/GetRelatedStatusOutputBody';
 import { GetSubscriptionOutputBody    , GetSubscriptionOutputBodyStatusEnum  , GetSubscriptionOutputBodyTierEnum   } from '../models/GetSubscriptionOutputBody';
-import { GetTokensResponse } from '../models/GetTokensResponse';
+import { GetTokensResponse    , GetTokensResponseSourceEnum    } from '../models/GetTokensResponse';
 import { GetUserActivityOutputBody } from '../models/GetUserActivityOutputBody';
 import { GlobalHistoryEntry } from '../models/GlobalHistoryEntry';
 import { GlobalVariable      , GlobalVariableNameSourceEnum     , GlobalVariableTypeSourceEnum     , GlobalVariableValueKindEnum  , GlobalVariableValueSourceEnum   } from '../models/GlobalVariable';
@@ -1315,6 +1322,7 @@ import { ListCollectionsOutputBody } from '../models/ListCollectionsOutputBody';
 import { ListConversationsOutputBody } from '../models/ListConversationsOutputBody';
 import { ListDataTypeFunctionsBody } from '../models/ListDataTypeFunctionsBody';
 import { ListDynamicExecutionRunsOutputBody } from '../models/ListDynamicExecutionRunsOutputBody';
+import { ListEvidenceOutputBody } from '../models/ListEvidenceOutputBody';
 import { ListExampleAnalysesOutputBody } from '../models/ListExampleAnalysesOutputBody';
 import { ListFindingsOutputBody } from '../models/ListFindingsOutputBody';
 import { ListFunctionGlobalsOutputBody } from '../models/ListFunctionGlobalsOutputBody';
@@ -1330,6 +1338,7 @@ import { ListPublicUsersOutputBody } from '../models/ListPublicUsersOutputBody';
 import { ListSecretStoreOutputBody } from '../models/ListSecretStoreOutputBody';
 import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { ListTeamsOutputBody } from '../models/ListTeamsOutputBody';
+import { ListUserCreditTransactionsOutputBody } from '../models/ListUserCreditTransactionsOutputBody';
 import { ListUsersOutputBody } from '../models/ListUsersOutputBody';
 import { LocationOutputBody  , LocationOutputBodyCurrencyEnum   } from '../models/LocationOutputBody';
 import { Logs } from '../models/Logs';
@@ -1420,13 +1429,13 @@ import { ProcessTree } from '../models/ProcessTree';
 import { ProductOutput } from '../models/ProductOutput';
 import { ProductSummary } from '../models/ProductSummary';
 import { ProgressMessage, ProgressMessageLevelEnum      } from '../models/ProgressMessage';
+import { ProgressPass } from '../models/ProgressPass';
 import { ProseEvent } from '../models/ProseEvent';
 import { ProtocolsAgentResponse } from '../models/ProtocolsAgentResponse';
 import { PublicTeamBody } from '../models/PublicTeamBody';
 import { PublicUserBody } from '../models/PublicUserBody';
 import { QueuedWorkflowTaskResponse } from '../models/QueuedWorkflowTaskResponse';
 import { RatingOutputBody, RatingOutputBodyRatingEnum    } from '../models/RatingOutputBody';
-import { ReAnalysisForm } from '../models/ReAnalysisForm';
 import { Recent } from '../models/Recent';
 import { RecordedFeedback , RecordedFeedbackSentimentEnum   } from '../models/RecordedFeedback';
 import { ReferencedConstant    } from '../models/ReferencedConstant';
@@ -1434,6 +1443,7 @@ import { ReferencedConstantEvidence , ReferencedConstantEvidenceEffectEnum  , Re
 import { RefreshBody } from '../models/RefreshBody';
 import { RegenerateOutputBody } from '../models/RegenerateOutputBody';
 import { RegisterUserInputBody } from '../models/RegisterUserInputBody';
+import { RegistrationProfile, RegistrationProfileCompanySizeEnum   , RegistrationProfileCurrentToolingEnum     , RegistrationProfilePrimaryUseCaseEnum  , RegistrationProfileReferralSourceEnum  , RegistrationProfileSectorEnum   } from '../models/RegistrationProfile';
 import { RegistryOperation } from '../models/RegistryOperation';
 import { RelatedBinary } from '../models/RelatedBinary';
 import { RelativeBinaryResponse } from '../models/RelativeBinaryResponse';
@@ -1472,7 +1482,7 @@ import { RequestedConfigBody } from '../models/RequestedConfigBody';
 import { RequestedOperation, RequestedOperationOperationEnum   } from '../models/RequestedOperation';
 import { RequeueAnalysisRequest } from '../models/RequeueAnalysisRequest';
 import { ResendVerificationEmailInputBody } from '../models/ResendVerificationEmailInputBody';
-import { ResolvedEntity       , ResolvedEntityFieldStatusEnum      , ResolvedEntityNameSourceEnum                 } from '../models/ResolvedEntity';
+import { ResolvedEntity        , ResolvedEntityFieldStatusEnum      , ResolvedEntityNameSourceEnum                 } from '../models/ResolvedEntity';
 import { ResultBody } from '../models/ResultBody';
 import { RevokeBody } from '../models/RevokeBody';
 import { RollupBody , RollupBodyAgentStatusEnum     , RollupBodyFindingsSeverityEnum     } from '../models/RollupBody';
@@ -1541,7 +1551,7 @@ import { SseEventToolConfirmationRequiredData } from '../models/SseEventToolConf
 import { StartBatchMatchingInputBody } from '../models/StartBatchMatchingInputBody';
 import { StartMatchingForAnalysisInputBody } from '../models/StartMatchingForAnalysisInputBody';
 import { StartMatchingForFunctionsInputBody } from '../models/StartMatchingForFunctionsInputBody';
-import { StartMatchingOutputBody   , StartMatchingOutputBodyStatusEnum          } from '../models/StartMatchingOutputBody';
+import { StartMatchingOutputBody    , StartMatchingOutputBodyStatusEnum          } from '../models/StartMatchingOutputBody';
 import { StartupInfo } from '../models/StartupInfo';
 import { Status, StatusCodeEnum       } from '../models/Status';
 import { StatusBody  , StatusBodyStatusEnum   } from '../models/StatusBody';
@@ -1597,6 +1607,7 @@ import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
+import { TraceTruncationResult , TraceTruncationResultKindEnum      } from '../models/TraceTruncationResult';
 import { TriageFunction } from '../models/TriageFunction';
 import { TriageFunctionResponse    , TriageFunctionResponseCapabilitiesEnum   } from '../models/TriageFunctionResponse';
 import { TriageReportResponse } from '../models/TriageReportResponse';
@@ -1657,11 +1668,12 @@ import { UserActivityResponse } from '../models/UserActivityResponse';
 import { UserCredits } from '../models/UserCredits';
 import { UserIdentity } from '../models/UserIdentity';
 import { UserProfile, UserProfileAgentChatLayoutEnum          } from '../models/UserProfile';
+import { VaddrRange } from '../models/VaddrRange';
 import { VirusTotalScanMetadata, VirusTotalScanMetadataStatusEnum   } from '../models/VirusTotalScanMetadata';
 import { VirusTotalScanResult } from '../models/VirusTotalScanResult';
 import { WarningEvent } from '../models/WarningEvent';
 import { WorkflowDayBody } from '../models/WorkflowDayBody';
-import { WorkflowProgress  , WorkflowProgressStatusEnum          } from '../models/WorkflowProgress';
+import { WorkflowProgress   , WorkflowProgressStatusEnum          } from '../models/WorkflowProgress';
 import { Workspace } from '../models/Workspace';
 import { XrefFromBody } from '../models/XrefFromBody';
 import { XrefFromResponse } from '../models/XrefFromResponse';
@@ -1693,6 +1705,8 @@ let enumsMap: Set<string> = new Set<string>([
     "AgentBodyStateEnum",
     "AgentRunUpdateAgentStateEnum",
     "AiDecompilationRating",
+    "AnalyseEvidenceOperationOperationEnum",
+    "AnalyseEvidenceRequestAnalysisScopeEnum",
     "AnalysisBasicInfoOutputBodyAnalysisScopeEnum",
     "AnalysisDetailOutputBodyAnalysisScopeEnum",
     "AnalysisLogEntryLevelEnum",
@@ -1723,6 +1737,7 @@ let enumsMap: Set<string> = new Set<string>([
     "CallChainEvidenceKindEnum",
     "CallChainEvidenceStrengthEnum",
     "CallEdgeSourceEnum",
+    "CapabilityImplementationTypeEnum",
     "CollectionScope",
     "CommentsDataTaskStatusEnum",
     "CreateArrayDataTypeKindEnum",
@@ -1746,6 +1761,8 @@ let enumsMap: Set<string> = new Set<string>([
     "CreateUnknownDataTypeKindEnum",
     "CreateUserInputBodyRoleEnum",
     "CreateUserInputBodyTierEnum",
+    "CreditTransactionBodyDirectionEnum",
+    "CreditTransactionBodyKindEnum",
     "CryptoCallCategoryEnum",
     "CryptoCallHowEnum",
     "CryptoCallLibraryEnum",
@@ -1764,6 +1781,7 @@ let enumsMap: Set<string> = new Set<string>([
     "DataTypeEntryKindEnum",
     "DataTypeEntrySourceTypeEnum",
     "DataTypeFunctionEntryUsageKindsEnum",
+    "DecompilationDataSourceEnum",
     "DecompilationDataStatusEnum",
     "DecompilerSummaryEvidenceEffectEnum",
     "DecompilerSummaryEvidenceEvidenceKindEnum",
@@ -1775,6 +1793,7 @@ let enumsMap: Set<string> = new Set<string>([
     "DisassemblySummaryEvidenceStrengthEnum",
     "Display",
     "DynamicExecutionMetadataStatusEnum",
+    "DynamicExecutionRunSourceTypeEnum",
     "DynamicExecutionRunStatusEnum",
     "DynamicExecutionRunConfigStartMethodEnum",
     "DynamicExecutionStatus",
@@ -1814,7 +1833,10 @@ let enumsMap: Set<string> = new Set<string>([
     "EventTypesAppliedEventEnum",
     "EventTypesSuggestedEventEnum",
     "EventWarningEventEnum",
+    "EvidenceBodyEvidenceTypeEnum",
     "EvidenceEffect",
+    "EvidenceSandboxConfigStartMethodEnum",
+    "EvidenceSandboxConfigTimeoutEnum",
     "EvidenceStrength",
     "ExampleAnalysisScopeEnum",
     "ExecutionCallCategoryEnum",
@@ -1878,6 +1900,7 @@ let enumsMap: Set<string> = new Set<string>([
     "GetRelatedStatusOutputBodyStatusEnum",
     "GetSubscriptionOutputBodyStatusEnum",
     "GetSubscriptionOutputBodyTierEnum",
+    "GetTokensResponseSourceEnum",
     "GlobalVariableNameSourceEnum",
     "GlobalVariableTypeSourceEnum",
     "GlobalVariableValueKindEnum",
@@ -1944,6 +1967,11 @@ let enumsMap: Set<string> = new Set<string>([
     "ReferencedConstantEvidenceEvidenceKindEnum",
     "ReferencedConstantEvidenceKindEnum",
     "ReferencedConstantEvidenceStrengthEnum",
+    "RegistrationProfileCompanySizeEnum",
+    "RegistrationProfileCurrentToolingEnum",
+    "RegistrationProfilePrimaryUseCaseEnum",
+    "RegistrationProfileReferralSourceEnum",
+    "RegistrationProfileSectorEnum",
     "RenameInputBodySourceTypeEnum",
     "RenameUnnamedFunctionsMetadataStatusEnum",
     "RenderedTokenKindEnum",
@@ -2005,6 +2033,7 @@ let enumsMap: Set<string> = new Set<string>([
     "TeamMemberRoleEnum",
     "TokenSourceEnum",
     "TokenisedDataStatusEnum",
+    "TraceTruncationResultKindEnum",
     "TriageFunctionResponseCapabilitiesEnum",
     "TriggerCryptoScanInputBodyCategoriesEnum",
     "TriggerCryptoScanInputBodyLibrariesEnum",
@@ -2054,6 +2083,7 @@ let enumsMap: Set<string> = new Set<string>([
 let typeMap: {[index: string]: any} = {
     "APICombinationEvidence": APICombinationEvidence,
     "APIError": APIError,
+    "AbortPostprocessOutputBody": AbortPostprocessOutputBody,
     "AcceptTypeSuggestionsInputBody": AcceptTypeSuggestionsInputBody,
     "AcceptTypeSuggestionsOutputBody": AcceptTypeSuggestionsOutputBody,
     "AcceptedType": AcceptedType,
@@ -2078,6 +2108,8 @@ let typeMap: {[index: string]: any} = {
     "AgentRunUpdateIOC": AgentRunUpdateIOC,
     "AgentStatusCountsBody": AgentStatusCountsBody,
     "AgentWorkflowUsageOutputBody": AgentWorkflowUsageOutputBody,
+    "AnalyseEvidenceOperation": AnalyseEvidenceOperation,
+    "AnalyseEvidenceRequest": AnalyseEvidenceRequest,
     "AnalysisAccessBody": AnalysisAccessBody,
     "AnalysisAccessInfo": AnalysisAccessInfo,
     "AnalysisBasicInfoOutputBody": AnalysisBasicInfoOutputBody,
@@ -2096,7 +2128,6 @@ let typeMap: {[index: string]: any} = {
     "AnalysisDetailResponse": AnalysisDetailResponse,
     "AnalysisFunctionEntry": AnalysisFunctionEntry,
     "AnalysisFunctionMapping": AnalysisFunctionMapping,
-    "AnalysisFunctions": AnalysisFunctions,
     "AnalysisFunctionsList": AnalysisFunctionsList,
     "AnalysisLogEntry": AnalysisLogEntry,
     "AnalysisLogMessage": AnalysisLogMessage,
@@ -2136,7 +2167,6 @@ let typeMap: {[index: string]: any} = {
     "BaseResponseAnalysisCreateResponse": BaseResponseAnalysisCreateResponse,
     "BaseResponseAnalysisDetailResponse": BaseResponseAnalysisDetailResponse,
     "BaseResponseAnalysisFunctionMapping": BaseResponseAnalysisFunctionMapping,
-    "BaseResponseAnalysisFunctions": BaseResponseAnalysisFunctions,
     "BaseResponseAnalysisFunctionsList": BaseResponseAnalysisFunctionsList,
     "BaseResponseAnalysisTags": BaseResponseAnalysisTags,
     "BaseResponseAnalysisUpdateTagsResponse": BaseResponseAnalysisUpdateTagsResponse,
@@ -2157,7 +2187,6 @@ let typeMap: {[index: string]: any} = {
     "BaseResponseCollectionTagsUpdateResponse": BaseResponseCollectionTagsUpdateResponse,
     "BaseResponseCommentResponse": BaseResponseCommentResponse,
     "BaseResponseConfigResponse": BaseResponseConfigResponse,
-    "BaseResponseCreated": BaseResponseCreated,
     "BaseResponseDict": BaseResponseDict,
     "BaseResponseFunctionBlocksResponse": BaseResponseFunctionBlocksResponse,
     "BaseResponseFunctionCapabilityResponse": BaseResponseFunctionCapabilityResponse,
@@ -2298,7 +2327,7 @@ let typeMap: {[index: string]: any} = {
     "CreateUnionDataType": CreateUnionDataType,
     "CreateUnknownDataType": CreateUnknownDataType,
     "CreateUserInputBody": CreateUserInputBody,
-    "Created": Created,
+    "CreditTransactionBody": CreditTransactionBody,
     "CryptoCall": CryptoCall,
     "CryptoDirectMatch": CryptoDirectMatch,
     "CryptoExplainMetadata": CryptoExplainMetadata,
@@ -2383,6 +2412,8 @@ let typeMap: {[index: string]: any} = {
     "EventTypesApplied": EventTypesApplied,
     "EventTypesSuggested": EventTypesSuggested,
     "EventWarning": EventWarning,
+    "EvidenceBody": EvidenceBody,
+    "EvidenceSandboxConfig": EvidenceSandboxConfig,
     "Example": Example,
     "ExecutionCall": ExecutionCall,
     "ExecutionDirectMatch": ExecutionDirectMatch,
@@ -2416,7 +2447,6 @@ let typeMap: {[index: string]: any} = {
     "FindingCountsBody": FindingCountsBody,
     "FindingEvidenceInner": FindingEvidenceInnerClass,
     "FormFile": FormFile,
-    "Function": Function,
     "FunctionBlockDestinationResponse": FunctionBlockDestinationResponse,
     "FunctionBlockResponse": FunctionBlockResponse,
     "FunctionBlocksResponse": FunctionBlocksResponse,
@@ -2518,6 +2548,7 @@ let typeMap: {[index: string]: any} = {
     "ListConversationsOutputBody": ListConversationsOutputBody,
     "ListDataTypeFunctionsBody": ListDataTypeFunctionsBody,
     "ListDynamicExecutionRunsOutputBody": ListDynamicExecutionRunsOutputBody,
+    "ListEvidenceOutputBody": ListEvidenceOutputBody,
     "ListExampleAnalysesOutputBody": ListExampleAnalysesOutputBody,
     "ListFindingsOutputBody": ListFindingsOutputBody,
     "ListFunctionGlobalsOutputBody": ListFunctionGlobalsOutputBody,
@@ -2533,6 +2564,7 @@ let typeMap: {[index: string]: any} = {
     "ListSecretStoreOutputBody": ListSecretStoreOutputBody,
     "ListSpendOutputBody": ListSpendOutputBody,
     "ListTeamsOutputBody": ListTeamsOutputBody,
+    "ListUserCreditTransactionsOutputBody": ListUserCreditTransactionsOutputBody,
     "ListUsersOutputBody": ListUsersOutputBody,
     "LocationOutputBody": LocationOutputBody,
     "Logs": Logs,
@@ -2620,13 +2652,13 @@ let typeMap: {[index: string]: any} = {
     "ProductOutput": ProductOutput,
     "ProductSummary": ProductSummary,
     "ProgressMessage": ProgressMessage,
+    "ProgressPass": ProgressPass,
     "ProseEvent": ProseEvent,
     "ProtocolsAgentResponse": ProtocolsAgentResponse,
     "PublicTeamBody": PublicTeamBody,
     "PublicUserBody": PublicUserBody,
     "QueuedWorkflowTaskResponse": QueuedWorkflowTaskResponse,
     "RatingOutputBody": RatingOutputBody,
-    "ReAnalysisForm": ReAnalysisForm,
     "Recent": Recent,
     "RecordedFeedback": RecordedFeedback,
     "ReferencedConstant": ReferencedConstant,
@@ -2634,6 +2666,7 @@ let typeMap: {[index: string]: any} = {
     "RefreshBody": RefreshBody,
     "RegenerateOutputBody": RegenerateOutputBody,
     "RegisterUserInputBody": RegisterUserInputBody,
+    "RegistrationProfile": RegistrationProfile,
     "RegistryOperation": RegistryOperation,
     "RelatedBinary": RelatedBinary,
     "RelativeBinaryResponse": RelativeBinaryResponse,
@@ -2792,6 +2825,7 @@ let typeMap: {[index: string]: any} = {
     "ToolCallResultData": ToolCallResultData,
     "ToolCallStartData": ToolCallStartData,
     "ToolConfirmationRequiredData": ToolConfirmationRequiredData,
+    "TraceTruncationResult": TraceTruncationResult,
     "TriageFunction": TriageFunction,
     "TriageFunctionResponse": TriageFunctionResponse,
     "TriageReportResponse": TriageReportResponse,
@@ -2851,6 +2885,7 @@ let typeMap: {[index: string]: any} = {
     "UserCredits": UserCredits,
     "UserIdentity": UserIdentity,
     "UserProfile": UserProfile,
+    "VaddrRange": VaddrRange,
     "VirusTotalScanMetadata": VirusTotalScanMetadata,
     "VirusTotalScanResult": VirusTotalScanResult,
     "WarningEvent": WarningEvent,

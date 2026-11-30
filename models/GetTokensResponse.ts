@@ -11,6 +11,7 @@
 
 import { RenderedToken } from '../models/RenderedToken';
 import { Token } from '../models/Token';
+import { TraceTruncationResult } from '../models/TraceTruncationResult';
 import { HttpFile } from '../http/http';
 
 export class GetTokensResponse {
@@ -30,6 +31,14 @@ export class GetTokensResponse {
     * The overrides on this function, keyed by token, each carrying who chose it. Null until a run has succeeded.
     */
     'placeholderToUserOverride': { [key: string]: Token; };
+    /**
+    * What produced the decompilation: model, the decompiler model alone; model_repaired_by_llm, the model\'s output repaired by an LLM; llm_fallback and llm_repaired, an LLM in the model\'s place. Absent until a run has succeeded.
+    */
+    'source'?: GetTokensResponseSourceEnum;
+    /**
+    * Set when the function was longer than the decompiler can read, so the decompilation covers only its first part. Absent when the decompiler saw the whole function, until a run has succeeded, and for runs that predate the check.
+    */
+    'truncation'?: TraceTruncationResult;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -59,6 +68,18 @@ export class GetTokensResponse {
             "baseName": "placeholder_to_user_override",
             "type": "{ [key: string]: Token; }",
             "format": ""
+        },
+        {
+            "name": "source",
+            "baseName": "source",
+            "type": "GetTokensResponseSourceEnum",
+            "format": ""
+        },
+        {
+            "name": "truncation",
+            "baseName": "truncation",
+            "type": "TraceTruncationResult",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
@@ -68,3 +89,12 @@ export class GetTokensResponse {
     public constructor() {
     }
 }
+
+export enum GetTokensResponseSourceEnum {
+    Model = 'model',
+    LlmFallback = 'llm_fallback',
+    ModelRepairedByLlm = 'model_repaired_by_llm',
+    LlmRepaired = 'llm_repaired',
+    UnknownDefaultOpenApi = '11184809'
+}
+

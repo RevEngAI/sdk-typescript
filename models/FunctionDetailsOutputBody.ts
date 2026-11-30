@@ -16,6 +16,10 @@ export class FunctionDetailsOutputBody {
     'binaryId': number;
     'creation': Date;
     'debug': boolean;
+    /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
     'functionId': number;
     'functionName': string;
     'functionSize': number;
@@ -50,6 +54,12 @@ export class FunctionDetailsOutputBody {
             "name": "debug",
             "baseName": "debug",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
             "format": ""
         },
         {

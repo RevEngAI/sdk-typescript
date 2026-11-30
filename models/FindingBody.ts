@@ -17,6 +17,10 @@ export class FindingBody {
     * Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps.
     */
     'details': any;
+    /**
+    * Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.
+    */
+    'evidenceIds': Array<number>;
     'findingId': number;
     'findingType': FindingBodyFindingTypeEnum;
     'investigationId': number;
@@ -44,6 +48,12 @@ export class FindingBody {
             "baseName": "details",
             "type": "any",
             "format": ""
+        },
+        {
+            "name": "evidenceIds",
+            "baseName": "evidence_ids",
+            "type": "Array<number>",
+            "format": "int64"
         },
         {
             "name": "findingId",

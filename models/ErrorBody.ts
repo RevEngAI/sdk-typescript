@@ -112,6 +112,7 @@ export enum ErrorBodyCodeEnum {
     NotFound = 'NOT_FOUND',
     NotImplemented = 'NOT_IMPLEMENTED',
     NoActiveRun = 'NO_ACTIVE_RUN',
+    NoOrganisation = 'NO_ORGANISATION',
     NoPendingConfirmation = 'NO_PENDING_CONFIRMATION',
     NoVirustotalKey = 'NO_VIRUSTOTAL_KEY',
     OidcDiscoveryFailed = 'OIDC_DISCOVERY_FAILED',

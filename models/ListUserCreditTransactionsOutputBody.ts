@@ -9,23 +9,18 @@
  * Do not edit the class manually.
  */
 
-import { Created } from '../models/Created';
-import { ErrorModel } from '../models/ErrorModel';
-import { MetaModel } from '../models/MetaModel';
+import { CreditTransactionBody } from '../models/CreditTransactionBody';
 import { HttpFile } from '../http/http';
 
-export class BaseResponseCreated {
+export class ListUserCreditTransactionsOutputBody {
     /**
-    * Response status on whether the request succeeded
+    * Opaque cursor to fetch the next page; empty on the last page
     */
-    'status'?: boolean;
-    'data'?: Created | null;
-    'message'?: string | null;
-    'errors'?: Array<ErrorModel> | null;
+    'nextPageToken'?: string;
     /**
-    * Metadata
+    * The page of entries, newest first
     */
-    'meta'?: MetaModel;
+    'results': Array<CreditTransactionBody>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -33,38 +28,20 @@ export class BaseResponseCreated {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "status",
-            "baseName": "status",
-            "type": "boolean",
-            "format": ""
-        },
-        {
-            "name": "data",
-            "baseName": "data",
-            "type": "Created",
-            "format": ""
-        },
-        {
-            "name": "message",
-            "baseName": "message",
+            "name": "nextPageToken",
+            "baseName": "next_page_token",
             "type": "string",
             "format": ""
         },
         {
-            "name": "errors",
-            "baseName": "errors",
-            "type": "Array<ErrorModel>",
-            "format": ""
-        },
-        {
-            "name": "meta",
-            "baseName": "meta",
-            "type": "MetaModel",
+            "name": "results",
+            "baseName": "results",
+            "type": "Array<CreditTransactionBody>",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return BaseResponseCreated.attributeTypeMap;
+        return ListUserCreditTransactionsOutputBody.attributeTypeMap;
     }
 
     public constructor() {

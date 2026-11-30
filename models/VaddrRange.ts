@@ -9,14 +9,17 @@
  * Do not edit the class manually.
  */
 
-import { Function } from '../models/Function';
 import { HttpFile } from '../http/http';
 
-export class AnalysisFunctions {
+export class VaddrRange {
     /**
-    * The functions associated with the analysis
+    * First address after the range.
     */
-    'functions': Array<Function>;
+    'end': number;
+    /**
+    * First address in the range.
+    */
+    'start': number;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -24,14 +27,20 @@ export class AnalysisFunctions {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "functions",
-            "baseName": "functions",
-            "type": "Array<Function>",
-            "format": ""
+            "name": "end",
+            "baseName": "end",
+            "type": "number",
+            "format": "int64"
+        },
+        {
+            "name": "start",
+            "baseName": "start",
+            "type": "number",
+            "format": "int64"
         }    ];
 
     static getAttributeTypeMap() {
-        return AnalysisFunctions.attributeTypeMap;
+        return VaddrRange.attributeTypeMap;
     }
 
     public constructor() {

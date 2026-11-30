@@ -17,6 +17,10 @@ export class AnalysisCapabilityBody {
     */
     'capabilities': Array<string> | null;
     /**
+    * That function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
+    /**
     * Name of the function the capability was found in
     */
     'functionName': string;
@@ -34,6 +38,12 @@ export class AnalysisCapabilityBody {
             "name": "capabilities",
             "baseName": "capabilities",
             "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
             "format": ""
         },
         {

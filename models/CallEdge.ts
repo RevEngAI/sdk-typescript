@@ -12,9 +12,17 @@
 import { HttpFile } from '../http/http';
 
 export class CallEdge {
+    /**
+    * The callee\'s address space. Absent for the binary\'s primary address space.
+    */
+    'calleeAddressSpace'?: string;
     'calleeFunctionId'?: number;
     'calleeName'?: string;
     'calleeVaddr': number;
+    /**
+    * The caller\'s address space. Absent for the binary\'s primary address space.
+    */
+    'callerAddressSpace'?: string;
     'callerFunctionId': number;
     'callerName'?: string;
     /**
@@ -38,6 +46,12 @@ export class CallEdge {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
+            "name": "calleeAddressSpace",
+            "baseName": "callee_address_space",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "calleeFunctionId",
             "baseName": "callee_function_id",
             "type": "number",
@@ -54,6 +68,12 @@ export class CallEdge {
             "baseName": "callee_vaddr",
             "type": "number",
             "format": "int64"
+        },
+        {
+            "name": "callerAddressSpace",
+            "baseName": "caller_address_space",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "callerFunctionId",

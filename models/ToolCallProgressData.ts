@@ -9,11 +9,13 @@
  * Do not edit the class manually.
  */
 
+import { EntityUpdate } from '../models/EntityUpdate';
 import { HttpFile } from '../http/http';
 
 export class ToolCallProgressData {
     'message'?: string;
     'toolCallId'?: string;
+    'updated'?: Array<EntityUpdate> | null;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -30,6 +32,12 @@ export class ToolCallProgressData {
             "name": "toolCallId",
             "baseName": "tool_call_id",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "updated",
+            "baseName": "updated",
+            "type": "Array<EntityUpdate>",
             "format": ""
         }    ];
 

@@ -12,6 +12,10 @@
 import { HttpFile } from '../http/http';
 
 export class ImportedFunctionCallerEntry {
+    /**
+    * The caller\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
     'functionId': number;
     'functionName': string;
     'functionVaddr': number;
@@ -25,6 +29,12 @@ export class ImportedFunctionCallerEntry {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "functionId",
             "baseName": "function_id",

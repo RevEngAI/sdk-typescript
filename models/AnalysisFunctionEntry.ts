@@ -14,6 +14,10 @@ import { HttpFile } from '../http/http';
 export class AnalysisFunctionEntry {
     'binaryId': number;
     'debug': boolean;
+    /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
     'functionId': number;
     'functionName': string;
     'functionSize': number;
@@ -45,6 +49,12 @@ export class AnalysisFunctionEntry {
             "name": "debug",
             "baseName": "debug",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
             "format": ""
         },
         {
