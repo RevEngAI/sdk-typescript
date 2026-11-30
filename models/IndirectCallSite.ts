@@ -18,6 +18,10 @@ export class IndirectCallSite {
     */
     'instVaddr': number;
     'isExternal': boolean;
+    /**
+    * The target\'s address space. Absent for the binary\'s primary address space.
+    */
+    'targetAddressSpace'?: string;
     'targetName'?: string;
     /**
     * Resolved call target vaddr.
@@ -45,6 +49,12 @@ export class IndirectCallSite {
             "name": "isExternal",
             "baseName": "is_external",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "targetAddressSpace",
+            "baseName": "target_address_space",
+            "type": "string",
             "format": ""
         },
         {

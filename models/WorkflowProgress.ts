@@ -10,6 +10,7 @@
  */
 
 import { ProgressMessage } from '../models/ProgressMessage';
+import { ProgressPass } from '../models/ProgressPass';
 import { HttpFile } from '../http/http';
 
 export class WorkflowProgress {
@@ -17,6 +18,10 @@ export class WorkflowProgress {
     * Log messages emitted during execution
     */
     'messages': Array<ProgressMessage> | null;
+    /**
+    * Conditional sub-units of a step, in planned order, including ones that were skipped. Absent when the workflow reports none.
+    */
+    'passes'?: Array<ProgressPass> | null;
     /**
     * Overall completion as a percentage, weighted by step duration
     */
@@ -63,6 +68,12 @@ export class WorkflowProgress {
             "name": "messages",
             "baseName": "messages",
             "type": "Array<ProgressMessage>",
+            "format": ""
+        },
+        {
+            "name": "passes",
+            "baseName": "passes",
+            "type": "Array<ProgressPass>",
             "format": ""
         },
         {

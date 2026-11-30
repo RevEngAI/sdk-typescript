@@ -4,19 +4,105 @@ All URIs are relative to *https://api.reveng.ai*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**v3AnalyseInvestigationEvidence**](InvestigationsApi.md#v3AnalyseInvestigationEvidence) | **POST** /v3/investigations/{investigation_id}/evidence/{evidence_id}/analyse | Analyse a file held as evidence of an investigation.
 [**v3CreateInvestigation**](InvestigationsApi.md#v3CreateInvestigation) | **POST** /v3/investigations | Create an investigation.
 [**v3CreateInvestigationConversation**](InvestigationsApi.md#v3CreateInvestigationConversation) | **POST** /v3/investigations/{investigation_id}/conversations | Start a conversation in an investigation.
 [**v3DeleteInvestigation**](InvestigationsApi.md#v3DeleteInvestigation) | **DELETE** /v3/investigations/{investigation_id} | Delete an investigation.
+[**v3DeleteInvestigationEvidence**](InvestigationsApi.md#v3DeleteInvestigationEvidence) | **DELETE** /v3/investigations/{investigation_id}/evidence/{evidence_id} | Remove a piece of evidence from an investigation.
+[**v3DownloadInvestigationEvidence**](InvestigationsApi.md#v3DownloadInvestigationEvidence) | **GET** /v3/investigations/{investigation_id}/evidence/{evidence_id}/download | Download a piece of evidence of an investigation.
 [**v3GetInvestigation**](InvestigationsApi.md#v3GetInvestigation) | **GET** /v3/investigations/{investigation_id} | Get an investigation.
 [**v3GetInvestigationFinding**](InvestigationsApi.md#v3GetInvestigationFinding) | **GET** /v3/investigations/{investigation_id}/findings/{finding_id} | Get a finding of an investigation.
 [**v3ListInvestigationAgentRuns**](InvestigationsApi.md#v3ListInvestigationAgentRuns) | **GET** /v3/investigations/agent-runs | List agent runs on investigations.
 [**v3ListInvestigationConversations**](InvestigationsApi.md#v3ListInvestigationConversations) | **GET** /v3/investigations/{investigation_id}/conversations | List the conversations of an investigation.
+[**v3ListInvestigationEvidence**](InvestigationsApi.md#v3ListInvestigationEvidence) | **GET** /v3/investigations/{investigation_id}/evidence | List the evidence of an investigation.
 [**v3ListInvestigationFindings**](InvestigationsApi.md#v3ListInvestigationFindings) | **GET** /v3/investigations/{investigation_id}/findings | List the findings of an investigation.
 [**v3ListInvestigationSpend**](InvestigationsApi.md#v3ListInvestigationSpend) | **GET** /v3/investigations/{investigation_id}/spend | List what an investigation spent.
 [**v3ListInvestigations**](InvestigationsApi.md#v3ListInvestigations) | **GET** /v3/investigations | List investigations.
 [**v3PatchInvestigation**](InvestigationsApi.md#v3PatchInvestigation) | **PATCH** /v3/investigations/{investigation_id} | Update an investigation.
 [**v3SetInvestigationBudget**](InvestigationsApi.md#v3SetInvestigationBudget) | **PUT** /v3/investigations/{investigation_id}/budget | Set the budget of an investigation.
+[**v3UploadInvestigationEvidence**](InvestigationsApi.md#v3UploadInvestigationEvidence) | **POST** /v3/investigations/{investigation_id}/evidence | Upload a file as evidence of an investigation.
 
+
+# **v3AnalyseInvestigationEvidence**
+> EvidenceBody v3AnalyseInvestigationEvidence(analyseEvidenceRequest)
+
+Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+
+### Example
+
+
+```typescript
+import { createConfiguration, InvestigationsApi } from '@revengai/sdk';
+import type { InvestigationsApiV3AnalyseInvestigationEvidenceRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new InvestigationsApi(configuration);
+
+const request: InvestigationsApiV3AnalyseInvestigationEvidenceRequest = {
+  
+  investigationId: 1,
+  
+  evidenceId: 1,
+  
+  analyseEvidenceRequest: {
+    analysisScope: "PRIVATE",
+    operations: [
+      {
+        config: {
+          archiveEntryPath: "archiveEntryPath_example",
+          archivePassword: "archivePassword_example",
+          commandLineArgs: "commandLineArgs_example",
+          startMethod: "standard_user_process",
+          timeout: 120,
+        },
+        operation: "static-analysis",
+      },
+    ],
+  },
+};
+
+const data = await apiInstance.v3AnalyseInvestigationEvidence(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **analyseEvidenceRequest** | **AnalyseEvidenceRequest**|  |
+ **investigationId** | [**number**] |  | defaults to undefined
+ **evidenceId** | [**number**] |  | defaults to undefined
+
+
+### Return type
+
+**EvidenceBody**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+**400** | Bad Request |  -  |
+**402** | Payment Required |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**409** | Conflict |  -  |
+**413** | Request Entity Too Large |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 
 # **v3CreateInvestigation**
 > InvestigationBody v3CreateInvestigation(createInvestigationInputBody)
@@ -197,6 +283,126 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
 
+# **v3DeleteInvestigationEvidence**
+> void v3DeleteInvestigationEvidence()
+
+Takes an analysis or file out of the investigation. The analysis and the file\'s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+
+### Example
+
+
+```typescript
+import { createConfiguration, InvestigationsApi } from '@revengai/sdk';
+import type { InvestigationsApiV3DeleteInvestigationEvidenceRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new InvestigationsApi(configuration);
+
+const request: InvestigationsApiV3DeleteInvestigationEvidenceRequest = {
+  
+  investigationId: 1,
+  
+  evidenceId: 1,
+};
+
+const data = await apiInstance.v3DeleteInvestigationEvidence(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigationId** | [**number**] |  | defaults to undefined
+ **evidenceId** | [**number**] |  | defaults to undefined
+
+
+### Return type
+
+**void**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | No Content |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **v3DownloadInvestigationEvidence**
+> void v3DownloadInvestigationEvidence()
+
+Streams the evidence\'s content as a zip protected with the password `infected`, holding one entry named after the file or the analysis\'s binary. A file can be downloaded by anyone who can see the investigation. An analysis\'s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+
+### Example
+
+
+```typescript
+import { createConfiguration, InvestigationsApi } from '@revengai/sdk';
+import type { InvestigationsApiV3DownloadInvestigationEvidenceRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new InvestigationsApi(configuration);
+
+const request: InvestigationsApiV3DownloadInvestigationEvidenceRequest = {
+  
+  investigationId: 1,
+  
+  evidenceId: 1,
+};
+
+const data = await apiInstance.v3DownloadInvestigationEvidence(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigationId** | [**number**] |  | defaults to undefined
+ **evidenceId** | [**number**] |  | defaults to undefined
+
+
+### Return type
+
+**void**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
 # **v3GetInvestigation**
 > GetInvestigationOutputBody v3GetInvestigation()
 
@@ -256,7 +462,7 @@ Name | Type | Description  | Notes
 # **v3GetInvestigationFinding**
 > GetFindingOutputBody v3GetInvestigationFinding()
 
-Gets a single finding, including the IDs of the analyses it was derived from that the caller may see.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+Gets a single finding, including the IDs of the evidence it cites and of the analyses it was derived from. Both include analyses the caller could not see on their own; opening such an analysis still requires access to it.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
 
 ### Example
 
@@ -432,6 +638,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 **ListConversationsOutputBody**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **v3ListInvestigationEvidence**
+> ListEvidenceOutputBody v3ListInvestigationEvidence()
+
+Lists every analysis and file held as evidence by the investigation, in the order they were added. Visible to anyone who can see the investigation, including analyses they could not see on their own; opening such an analysis still requires access to it. Deleted analyses are left out. Not paginated.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+
+```typescript
+import { createConfiguration, InvestigationsApi } from '@revengai/sdk';
+import type { InvestigationsApiV3ListInvestigationEvidenceRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new InvestigationsApi(configuration);
+
+const request: InvestigationsApiV3ListInvestigationEvidenceRequest = {
+  
+  investigationId: 1,
+};
+
+const data = await apiInstance.v3ListInvestigationEvidence(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigationId** | [**number**] |  | defaults to undefined
+
+
+### Return type
+
+**ListEvidenceOutputBody**
 
 ### Authorization
 
@@ -797,6 +1059,68 @@ Name | Type | Description  | Notes
 **200** | OK |  -  |
 **403** | Forbidden |  -  |
 **404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **v3UploadInvestigationEvidence**
+> EvidenceBody v3UploadInvestigationEvidence()
+
+Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+
+### Example
+
+
+```typescript
+import { createConfiguration, InvestigationsApi } from '@revengai/sdk';
+import type { InvestigationsApiV3UploadInvestigationEvidenceRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new InvestigationsApi(configuration);
+
+const request: InvestigationsApiV3UploadInvestigationEvidenceRequest = {
+  
+  investigationId: 1,
+    // The file\\\'s raw bytes. Its filename becomes the evidence\\\'s name.
+  file: { data: Buffer.from(fs.readFileSync('/path/to/file', 'utf-8')), name: '/path/to/file' },
+};
+
+const data = await apiInstance.v3UploadInvestigationEvidence(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **investigationId** | [**number**] |  | defaults to undefined
+ **file** | [**HttpFile**] | The file\\\&#39;s raw bytes. Its filename becomes the evidence\\\&#39;s name. | defaults to undefined
+
+
+### Return type
+
+**EvidenceBody**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: multipart/form-data
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created |  -  |
+**400** | Bad Request |  -  |
+**403** | Forbidden |  -  |
+**404** | Not Found |  -  |
+**413** | Request Entity Too Large |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |
 

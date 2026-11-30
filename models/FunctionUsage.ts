@@ -13,6 +13,10 @@ import { HttpFile } from '../http/http';
 
 export class FunctionUsage {
     'decompLines': Array<number> | null;
+    /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
     'functionId': number;
     'functionName': string;
     'functionVaddr': number;
@@ -28,6 +32,12 @@ export class FunctionUsage {
             "baseName": "decomp_lines",
             "type": "Array<number>",
             "format": "int32"
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "functionId",

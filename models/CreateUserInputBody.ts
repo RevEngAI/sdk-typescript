@@ -13,7 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class CreateUserInputBody {
     /**
-    * Initial credit balance in credits (1 credit = 1000 units); defaults to 10 credits
+    * Initial credit balance in credits (1 credit = 1000 units); defaults to 100 credits
     */
     'credits'?: number;
     /**

@@ -12,6 +12,10 @@
 import { HttpFile } from '../http/http';
 
 export class AnalysisStringFunction {
+    /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
     'functionId': number | null;
     'functionVaddr': number;
 
@@ -20,6 +24,12 @@ export class AnalysisStringFunction {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "functionId",
             "baseName": "function_id",

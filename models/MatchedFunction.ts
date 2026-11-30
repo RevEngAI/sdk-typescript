@@ -33,6 +33,10 @@ export class MatchedFunction {
     */
     'debug': boolean;
     /**
+    * The candidate\'s address space. Absent for its binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
+    /**
     * Candidate function ID
     */
     'functionId': number;
@@ -90,6 +94,12 @@ export class MatchedFunction {
             "name": "debug",
             "baseName": "debug",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
+            "type": "string",
             "format": ""
         },
         {

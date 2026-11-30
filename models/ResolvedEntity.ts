@@ -13,6 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class ResolvedEntity {
     'addrToken': string | null;
+    'addressSpace'?: string | null;
     'allAddrTokens': Array<string> | null;
     'bitOffset': number | null;
     'byteOffset': number | null;
@@ -48,6 +49,12 @@ export class ResolvedEntity {
         {
             "name": "addrToken",
             "baseName": "addr_token",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "addressSpace",
+            "baseName": "address_space",
             "type": "string",
             "format": ""
         },

@@ -9,22 +9,11 @@
  * Do not edit the class manually.
  */
 
+import { EvidenceBody } from '../models/EvidenceBody';
 import { HttpFile } from '../http/http';
 
-export class Created {
-    /**
-    * The ID corresponding to the newly created analysis
-    */
-    'analysisId': number;
-    /**
-    * The ID corresponding to the binary that was created
-    */
-    'binaryId': number;
-    /**
-    * Deprecated will always be empty string
-    * @deprecated
-    */
-    'reference': string;
+export class ListEvidenceOutputBody {
+    'results': Array<EvidenceBody>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -32,26 +21,14 @@ export class Created {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "analysisId",
-            "baseName": "analysis_id",
-            "type": "number",
-            "format": ""
-        },
-        {
-            "name": "binaryId",
-            "baseName": "binary_id",
-            "type": "number",
-            "format": ""
-        },
-        {
-            "name": "reference",
-            "baseName": "reference",
-            "type": "string",
+            "name": "results",
+            "baseName": "results",
+            "type": "Array<EvidenceBody>",
             "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return Created.attributeTypeMap;
+        return ListEvidenceOutputBody.attributeTypeMap;
     }
 
     public constructor() {

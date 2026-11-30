@@ -21,6 +21,10 @@ export class Capability {
     */
     'description': string;
     /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
+    /**
     * ID of the function
     */
     'functionId': number;
@@ -51,6 +55,12 @@ export class Capability {
         {
             "name": "description",
             "baseName": "description",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
             "type": "string",
             "format": ""
         },

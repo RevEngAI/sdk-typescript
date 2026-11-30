@@ -13,7 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class GetFindingOutputBody {
     /**
-    * Analyses the finding was derived from that you are permitted to see.
+    * Analyses the finding was derived from, including analyses you could not see on your own. Deleted analyses are left out.
     */
     'analysisIds': Array<number>;
     'createdAt': Date;
@@ -21,6 +21,10 @@ export class GetFindingOutputBody {
     * Fields specific to the finding type. An IOC has kind and value, a capability has name, a vulnerability has optional cve, cwe and location, and a cross-file flow has steps.
     */
     'details': any;
+    /**
+    * Evidence the finding cites, including analyses you could not see on your own. Deleted analyses are left out.
+    */
+    'evidenceIds': Array<number>;
     'findingId': number;
     'findingType': GetFindingOutputBodyFindingTypeEnum;
     'investigationId': number;
@@ -54,6 +58,12 @@ export class GetFindingOutputBody {
             "baseName": "details",
             "type": "any",
             "format": ""
+        },
+        {
+            "name": "evidenceIds",
+            "baseName": "evidence_ids",
+            "type": "Array<number>",
+            "format": "int64"
         },
         {
             "name": "findingId",

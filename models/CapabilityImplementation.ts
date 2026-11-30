@@ -17,9 +17,25 @@ export class CapabilityImplementation {
     */
     'capability': string;
     /**
+    * Lines of the listing that implement this capability. Absent when the run did not record a snippet.
+    */
+    'code'?: string;
+    /**
+    * Last line of the snippet in its listing, 1-based and inclusive. Absent when the run did not record a snippet.
+    */
+    'finishLine'?: number;
+    /**
+    * First line of the snippet in its listing, 1-based. Absent when the run did not record a snippet.
+    */
+    'startingLine'?: number;
+    /**
     * How the function implements this capability
     */
     'summary': string;
+    /**
+    * Listing the snippet was taken from. Absent when the run did not record a snippet.
+    */
+    'type'?: CapabilityImplementationTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -33,9 +49,33 @@ export class CapabilityImplementation {
             "format": ""
         },
         {
+            "name": "code",
+            "baseName": "code",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "finishLine",
+            "baseName": "finish_line",
+            "type": "number",
+            "format": "int64"
+        },
+        {
+            "name": "startingLine",
+            "baseName": "starting_line",
+            "type": "number",
+            "format": "int64"
+        },
+        {
             "name": "summary",
             "baseName": "summary",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "type",
+            "baseName": "type",
+            "type": "CapabilityImplementationTypeEnum",
             "format": ""
         }    ];
 
@@ -46,3 +86,10 @@ export class CapabilityImplementation {
     public constructor() {
     }
 }
+
+export enum CapabilityImplementationTypeEnum {
+    Disassembly = 'disassembly',
+    AiDecomp = 'ai-decomp',
+    UnknownDefaultOpenApi = '11184809'
+}
+

@@ -18,6 +18,10 @@ export class TriageFunction {
     */
     'address': number;
     /**
+    * The function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'addressSpace'?: string;
+    /**
     * Capability categories the function exhibits
     */
     'capabilities': Array<string> | null;
@@ -48,6 +52,12 @@ export class TriageFunction {
             "baseName": "address",
             "type": "number",
             "format": "int64"
+        },
+        {
+            "name": "addressSpace",
+            "baseName": "address_space",
+            "type": "string",
+            "format": ""
         },
         {
             "name": "capabilities",

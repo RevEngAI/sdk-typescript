@@ -25,6 +25,10 @@ export class Technique {
     */
     'functionAddr': string;
     /**
+    * The containing function\'s address space. Absent for the binary\'s primary address space.
+    */
+    'functionAddressSpace'?: string;
+    /**
     * ID of the containing function
     */
     'functionId': number;
@@ -73,6 +77,12 @@ export class Technique {
         {
             "name": "functionAddr",
             "baseName": "function_addr",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "functionAddressSpace",
+            "baseName": "function_address_space",
             "type": "string",
             "format": ""
         },

@@ -13,11 +13,15 @@ import { HttpFile } from '../http/http';
 
 export class GetFunctionMapsOutputBody {
     /**
+    * Function ID (as a string key) to address space, for functions outside the primary space only. Omitted when every function is in the primary space.
+    */
+    'addressSpaceMap'?: { [key: string]: string; };
+    /**
     * Function ID (as a string key) to virtual address, for every function in the analysis\'s binary.
     */
     'functionMap': { [key: string]: number; };
     /**
-    * Virtual address (as a string key) to function ID — the inverse of function_map.
+    * Virtual address (as a string key) to function ID. Where functions in several address spaces share an address, it maps to the primary-space one, or is left out if none is.
     */
     'inverseFunctionMap': { [key: string]: number; };
     /**
@@ -30,6 +34,12 @@ export class GetFunctionMapsOutputBody {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "addressSpaceMap",
+            "baseName": "address_space_map",
+            "type": "{ [key: string]: string; }",
+            "format": ""
+        },
         {
             "name": "functionMap",
             "baseName": "function_map",
