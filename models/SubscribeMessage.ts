@@ -9,22 +9,15 @@
  * Do not edit the class manually.
  */
 
-import { GlobalVariable } from '../models/GlobalVariable';
 import { HttpFile } from '../http/http';
 
-export class GlobalHistoryEntry {
+export class SubscribeMessage {
     /**
-    * The global as it stood before that edit.
+    * Send events with a seq greater than this. Pass the last seq the client has, or the investigation\'s head_seq to receive only new events.
     */
-    'previous': GlobalVariable;
-    /**
-    * When the value below was replaced.
-    */
-    'replacedAt': Date;
-    /**
-    * Who replaced it.
-    */
-    'replacedByUserId': number;
+    'afterSeq': number;
+    'investigationId': number;
+    'type': SubscribeMessageTypeEnum;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -32,28 +25,34 @@ export class GlobalHistoryEntry {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "previous",
-            "baseName": "previous",
-            "type": "GlobalVariable",
-            "format": ""
-        },
-        {
-            "name": "replacedAt",
-            "baseName": "replaced_at",
-            "type": "Date",
-            "format": "date-time"
-        },
-        {
-            "name": "replacedByUserId",
-            "baseName": "replaced_by_user_id",
+            "name": "afterSeq",
+            "baseName": "after_seq",
             "type": "number",
             "format": "int64"
+        },
+        {
+            "name": "investigationId",
+            "baseName": "investigation_id",
+            "type": "number",
+            "format": "int64"
+        },
+        {
+            "name": "type",
+            "baseName": "type",
+            "type": "SubscribeMessageTypeEnum",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {
-        return GlobalHistoryEntry.attributeTypeMap;
+        return SubscribeMessage.attributeTypeMap;
     }
 
     public constructor() {
     }
 }
+
+export enum SubscribeMessageTypeEnum {
+    Subscribe = 'subscribe',
+    UnknownDefaultOpenApi = '11184809'
+}
+

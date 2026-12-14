@@ -13,7 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class TriggerRenameUnnamedFunctionsInputBody {
     /**
-    * Stop after this many functions. Omit to process every unnamed function in the analysis.
+    * Stop after this many functions. Omit it by sending an empty object to process every unnamed function in the analysis.
     */
     'limit'?: number;
 

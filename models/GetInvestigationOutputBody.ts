@@ -21,6 +21,10 @@ export class GetInvestigationOutputBody {
     'budget': BudgetBody;
     'caseType': GetInvestigationOutputBodyCaseTypeEnum;
     'createdAt': Date;
+    /**
+    * Highest seq of the investigation\'s event stream, or 0 when it has none. Subscribe to live events after it.
+    */
+    'headSeq': number;
     'investigationId': number;
     'name': string;
     'ownerId': number;
@@ -63,6 +67,12 @@ export class GetInvestigationOutputBody {
             "baseName": "created_at",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "headSeq",
+            "baseName": "head_seq",
+            "type": "number",
+            "format": "int64"
         },
         {
             "name": "investigationId",

@@ -15,6 +15,10 @@ import { HttpFile } from '../http/http';
 
 export class FunctionSignatureVersion {
     /**
+    * ID of the analysis the source function belongs to, when it could be resolved.
+    */
+    'sourceAnalysisId'?: number;
+    /**
     * When this version was written. Absent on a version that predates the recorded history.
     */
     'updatedAt'?: Date;
@@ -32,6 +36,12 @@ export class FunctionSignatureVersion {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "sourceAnalysisId",
+            "baseName": "source_analysis_id",
+            "type": "number",
+            "format": "int64"
+        },
         {
             "name": "updatedAt",
             "baseName": "updated_at",

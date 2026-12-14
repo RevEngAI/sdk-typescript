@@ -27,7 +27,7 @@ export class RollupBody {
     */
     'agents': Array<AgentBody>;
     /**
-    * Files in the investigation, analyses and stored files alike, including analyses you could not see on your own.
+    * Files in the investigation, analyses and other files alike, including analyses you could not see on your own.
     */
     'fileCount': number;
     'findings': FindingCountsBody;
