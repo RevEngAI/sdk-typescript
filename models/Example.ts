@@ -37,6 +37,14 @@ export class Example {
     */
     'creation': Date;
     /**
+    * Detected instruction-set architecture; empty when unavailable
+    */
+    'detectedArchitecture': string;
+    /**
+    * Detected operating-system platform; empty when unavailable
+    */
+    'detectedBinaryType': string;
+    /**
     * True when the caller owns the analysis
     */
     'isOwner': boolean;
@@ -45,6 +53,10 @@ export class Example {
     */
     'modelId': number;
     /**
+    * Model name
+    */
+    'modelName': string;
+    /**
     * SHA-256 hash of the binary
     */
     'sha256Hash': string;
@@ -52,6 +64,14 @@ export class Example {
     * Analysis status
     */
     'status': string;
+    /**
+    * User-supplied instruction-set architecture; \"AUTO\" when not overridden
+    */
+    'suppliedArchitecture': string;
+    /**
+    * User-supplied operating-system platform; \"AUTO\" when not overridden
+    */
+    'suppliedBinaryType': string;
     /**
     * Tags associated with this binary
     */
@@ -103,6 +123,18 @@ export class Example {
             "format": "date-time"
         },
         {
+            "name": "detectedArchitecture",
+            "baseName": "detected_architecture",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "detectedBinaryType",
+            "baseName": "detected_binary_type",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "isOwner",
             "baseName": "is_owner",
             "type": "boolean",
@@ -115,6 +147,12 @@ export class Example {
             "format": "int64"
         },
         {
+            "name": "modelName",
+            "baseName": "model_name",
+            "type": "string",
+            "format": ""
+        },
+        {
             "name": "sha256Hash",
             "baseName": "sha_256_hash",
             "type": "string",
@@ -123,6 +161,18 @@ export class Example {
         {
             "name": "status",
             "baseName": "status",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "suppliedArchitecture",
+            "baseName": "supplied_architecture",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "suppliedBinaryType",
+            "baseName": "supplied_binary_type",
             "type": "string",
             "format": ""
         },

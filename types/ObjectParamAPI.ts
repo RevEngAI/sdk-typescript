@@ -27,6 +27,8 @@ import { AgentRunUpdateAgent } from '../models/AgentRunUpdateAgent';
 import { AgentRunUpdateCard } from '../models/AgentRunUpdateCard';
 import { AgentRunUpdateData } from '../models/AgentRunUpdateData';
 import { AgentRunUpdateIOC } from '../models/AgentRunUpdateIOC';
+import { AgentRunUpdatedData } from '../models/AgentRunUpdatedData';
+import { AgentRunUpdatedEvent } from '../models/AgentRunUpdatedEvent';
 import { AgentStatusCountsBody } from '../models/AgentStatusCountsBody';
 import { AgentWorkflowUsageOutputBody } from '../models/AgentWorkflowUsageOutputBody';
 import { AiDecompilationRating } from '../models/AiDecompilationRating';
@@ -235,6 +237,7 @@ import { CreateConversationRequest } from '../models/CreateConversationRequest';
 import { CreateDataTypeEntry } from '../models/CreateDataTypeEntry';
 import { CreateEnumDataType } from '../models/CreateEnumDataType';
 import { CreateFunctionDataType } from '../models/CreateFunctionDataType';
+import { CreateFunctionGroupInputBody } from '../models/CreateFunctionGroupInputBody';
 import { CreateGroupInputBody } from '../models/CreateGroupInputBody';
 import { CreateIdentityInputBody } from '../models/CreateIdentityInputBody';
 import { CreateInvestigationInputBody } from '../models/CreateInvestigationInputBody';
@@ -309,15 +312,18 @@ import { EntrypointModel } from '../models/EntrypointModel';
 import { EnumDataType } from '../models/EnumDataType';
 import { EnumDefinition } from '../models/EnumDefinition';
 import { ErrorBody } from '../models/ErrorBody';
+import { ErrorMessage } from '../models/ErrorMessage';
 import { ErrorModel } from '../models/ErrorModel';
 import { Event } from '../models/Event';
 import { EventAGENTRUNUPDATE } from '../models/EventAGENTRUNUPDATE';
+import { EventActorBody } from '../models/EventActorBody';
 import { EventAttemptFailed } from '../models/EventAttemptFailed';
 import { EventAttemptStarted } from '../models/EventAttemptStarted';
 import { EventCONTEXTCOMPACTED } from '../models/EventCONTEXTCOMPACTED';
 import { EventData } from '../models/EventData';
 import { EventDecompFailed } from '../models/EventDecompFailed';
 import { EventDecompFinished } from '../models/EventDecompFinished';
+import { EventMessage } from '../models/EventMessage';
 import { EventNamesFinished } from '../models/EventNamesFinished';
 import { EventProse } from '../models/EventProse';
 import { EventRUNCANCELLED } from '../models/EventRUNCANCELLED';
@@ -357,6 +363,7 @@ import { ExecutionScanMetadata } from '../models/ExecutionScanMetadata';
 import { ExecutionScanResult } from '../models/ExecutionScanResult';
 import { ExecutionVerification } from '../models/ExecutionVerification';
 import { ExportModel } from '../models/ExportModel';
+import { ExtractEvidenceInputBody } from '../models/ExtractEvidenceInputBody';
 import { ExtractedBinary } from '../models/ExtractedBinary';
 import { ExtractedURL } from '../models/ExtractedURL';
 import { ExtractionFailure } from '../models/ExtractionFailure';
@@ -390,6 +397,9 @@ import { FunctionCapabilityResponse } from '../models/FunctionCapabilityResponse
 import { FunctionDataType } from '../models/FunctionDataType';
 import { FunctionDetailsOutputBody } from '../models/FunctionDetailsOutputBody';
 import { FunctionGlobalVariable } from '../models/FunctionGlobalVariable';
+import { FunctionGroupBody } from '../models/FunctionGroupBody';
+import { FunctionGroupFunctionsInputBody } from '../models/FunctionGroupFunctionsInputBody';
+import { FunctionGroupMemberBody } from '../models/FunctionGroupMemberBody';
 import { FunctionListItem } from '../models/FunctionListItem';
 import { FunctionLocalVariableResponse } from '../models/FunctionLocalVariableResponse';
 import { FunctionMapping } from '../models/FunctionMapping';
@@ -427,6 +437,7 @@ import { GetCreditEstimatesOutputBody } from '../models/GetCreditEstimatesOutput
 import { GetDataTypeHistoryBody } from '../models/GetDataTypeHistoryBody';
 import { GetDieInfoOutputBody } from '../models/GetDieInfoOutputBody';
 import { GetFindingOutputBody } from '../models/GetFindingOutputBody';
+import { GetFunctionGroupOutputBody } from '../models/GetFunctionGroupOutputBody';
 import { GetFunctionMapsOutputBody } from '../models/GetFunctionMapsOutputBody';
 import { GetFunctionSignatureHistoryBody } from '../models/GetFunctionSignatureHistoryBody';
 import { GetGlobalHistoryOutputBody } from '../models/GetGlobalHistoryOutputBody';
@@ -442,8 +453,8 @@ import { GetRelatedStatusOutputBody } from '../models/GetRelatedStatusOutputBody
 import { GetSubscriptionOutputBody } from '../models/GetSubscriptionOutputBody';
 import { GetTokensResponse } from '../models/GetTokensResponse';
 import { GetUserActivityOutputBody } from '../models/GetUserActivityOutputBody';
-import { GlobalHistoryEntry } from '../models/GlobalHistoryEntry';
 import { GlobalVariable } from '../models/GlobalVariable';
+import { GlobalVariableVersion } from '../models/GlobalVariableVersion';
 import { GrantAccessInputBody } from '../models/GrantAccessInputBody';
 import { HardcodedSecretEvidence } from '../models/HardcodedSecretEvidence';
 import { HistoryActor } from '../models/HistoryActor';
@@ -466,10 +477,26 @@ import { InlineComment } from '../models/InlineComment';
 import { InputBody } from '../models/InputBody';
 import { InsertAnalysisLogRequest } from '../models/InsertAnalysisLogRequest';
 import { InvestigationBody } from '../models/InvestigationBody';
+import { InvestigationCaseTypeChangedData } from '../models/InvestigationCaseTypeChangedData';
+import { InvestigationCaseTypeChangedEvent } from '../models/InvestigationCaseTypeChangedEvent';
+import { InvestigationCreatedData } from '../models/InvestigationCreatedData';
+import { InvestigationCreatedEvent } from '../models/InvestigationCreatedEvent';
+import { InvestigationEventItem } from '../models/InvestigationEventItem';
+import { InvestigationExportMetadata } from '../models/InvestigationExportMetadata';
+import { InvestigationExportResult } from '../models/InvestigationExportResult';
 import { InvestigationListItemBody } from '../models/InvestigationListItemBody';
+import { InvestigationNameChangedData } from '../models/InvestigationNameChangedData';
+import { InvestigationNameChangedEvent } from '../models/InvestigationNameChangedEvent';
+import { InvestigationScopeChangedData } from '../models/InvestigationScopeChangedData';
+import { InvestigationScopeChangedEvent } from '../models/InvestigationScopeChangedEvent';
+import { InvestigationSeverityChangedData } from '../models/InvestigationSeverityChangedData';
+import { InvestigationSeverityChangedEvent } from '../models/InvestigationSeverityChangedEvent';
+import { InvestigationStatusChangedData } from '../models/InvestigationStatusChangedData';
+import { InvestigationStatusChangedEvent } from '../models/InvestigationStatusChangedEvent';
 import { InviteUserInputBody } from '../models/InviteUserInputBody';
 import { IssuerAllowedDomain } from '../models/IssuerAllowedDomain';
 import { KnownConstantEvidence } from '../models/KnownConstantEvidence';
+import { Library } from '../models/Library';
 import { LineAttributionsData } from '../models/LineAttributionsData';
 import { ListAccessRulesOutputBody } from '../models/ListAccessRulesOutputBody';
 import { ListAgentRunsOutputBody } from '../models/ListAgentRunsOutputBody';
@@ -484,15 +511,18 @@ import { ListCollectionsOutputBody } from '../models/ListCollectionsOutputBody';
 import { ListConversationsOutputBody } from '../models/ListConversationsOutputBody';
 import { ListDataTypeFunctionsBody } from '../models/ListDataTypeFunctionsBody';
 import { ListDynamicExecutionRunsOutputBody } from '../models/ListDynamicExecutionRunsOutputBody';
+import { ListEventsOutputBody } from '../models/ListEventsOutputBody';
 import { ListEvidenceOutputBody } from '../models/ListEvidenceOutputBody';
 import { ListExampleAnalysesOutputBody } from '../models/ListExampleAnalysesOutputBody';
 import { ListFindingsOutputBody } from '../models/ListFindingsOutputBody';
 import { ListFunctionGlobalsOutputBody } from '../models/ListFunctionGlobalsOutputBody';
+import { ListFunctionGroupsOutputBody } from '../models/ListFunctionGroupsOutputBody';
 import { ListFunctionSignaturesOutputBody } from '../models/ListFunctionSignaturesOutputBody';
 import { ListFunctionStringsOutputBody } from '../models/ListFunctionStringsOutputBody';
 import { ListGlobalFunctionsOutputBody } from '../models/ListGlobalFunctionsOutputBody';
 import { ListImportedFunctionsOutputBody } from '../models/ListImportedFunctionsOutputBody';
 import { ListInvestigationsOutputBody } from '../models/ListInvestigationsOutputBody';
+import { ListLibrariesOutputBody } from '../models/ListLibrariesOutputBody';
 import { ListMalwareFamiliesOutputBody } from '../models/ListMalwareFamiliesOutputBody';
 import { ListOperationPrerequisitesOutputBody } from '../models/ListOperationPrerequisitesOutputBody';
 import { ListPrincipalsOutputBody } from '../models/ListPrincipalsOutputBody';
@@ -500,6 +530,8 @@ import { ListPublicUsersOutputBody } from '../models/ListPublicUsersOutputBody';
 import { ListSecretStoreOutputBody } from '../models/ListSecretStoreOutputBody';
 import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { ListTeamsOutputBody } from '../models/ListTeamsOutputBody';
+import { ListTopFamiliesOutputBody } from '../models/ListTopFamiliesOutputBody';
+import { ListTopLibrariesOutputBody } from '../models/ListTopLibrariesOutputBody';
 import { ListUserCreditTransactionsOutputBody } from '../models/ListUserCreditTransactionsOutputBody';
 import { ListUsersOutputBody } from '../models/ListUsersOutputBody';
 import { LocationOutputBody } from '../models/LocationOutputBody';
@@ -546,6 +578,7 @@ import { OperationExecutionExplainMetadataExecutionExplainResult } from '../mode
 import { OperationExecutionScanMetadataExecutionScanResult } from '../models/OperationExecutionScanMetadataExecutionScanResult';
 import { OperationFilesystemAnalyseMetadataFilesystemAnalyseResult } from '../models/OperationFilesystemAnalyseMetadataFilesystemAnalyseResult';
 import { OperationFilesystemScanMetadataFilesystemScanResult } from '../models/OperationFilesystemScanMetadataFilesystemScanResult';
+import { OperationInvestigationExportMetadataInvestigationExportResult } from '../models/OperationInvestigationExportMetadataInvestigationExportResult';
 import { OperationMetadataCapabilitiesResult } from '../models/OperationMetadataCapabilitiesResult';
 import { OperationMetadataRemediationResult } from '../models/OperationMetadataRemediationResult';
 import { OperationMetadataReportResult } from '../models/OperationMetadataReportResult';
@@ -737,6 +770,8 @@ import { SubmitFeedbackBody } from '../models/SubmitFeedbackBody';
 import { SubmitFeedbackInputBody } from '../models/SubmitFeedbackInputBody';
 import { SubmitFeedbackOutputBody } from '../models/SubmitFeedbackOutputBody';
 import { SubmitUserFeedbackRequest } from '../models/SubmitUserFeedbackRequest';
+import { SubscribeMessage } from '../models/SubscribeMessage';
+import { SubscribedMessage } from '../models/SubscribedMessage';
 import { SuggestedHole } from '../models/SuggestedHole';
 import { SuggestedMemberView } from '../models/SuggestedMemberView';
 import { SuggestedTypeView } from '../models/SuggestedTypeView';
@@ -769,6 +804,7 @@ import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
+import { TopFamily } from '../models/TopFamily';
 import { TraceTruncationResult } from '../models/TraceTruncationResult';
 import { TriageFunction } from '../models/TriageFunction';
 import { TriageFunctionResponse } from '../models/TriageFunctionResponse';
@@ -792,6 +828,8 @@ import { TypesSuggestedEvent } from '../models/TypesSuggestedEvent';
 import { UnionDataType } from '../models/UnionDataType';
 import { UnionDefinition } from '../models/UnionDefinition';
 import { UnknownDataType } from '../models/UnknownDataType';
+import { UnsubscribeMessage } from '../models/UnsubscribeMessage';
+import { UnsubscribedMessage } from '../models/UnsubscribedMessage';
 import { UpdateAnalysisDataTypesInputBody } from '../models/UpdateAnalysisDataTypesInputBody';
 import { UpdateAnalysisGlobalInputBody } from '../models/UpdateAnalysisGlobalInputBody';
 import { UpdateAnalysisInputBody } from '../models/UpdateAnalysisInputBody';
@@ -833,6 +871,8 @@ import { UserProfile } from '../models/UserProfile';
 import { VaddrRange } from '../models/VaddrRange';
 import { VirusTotalScanMetadata } from '../models/VirusTotalScanMetadata';
 import { VirusTotalScanResult } from '../models/VirusTotalScanResult';
+import { WSClientMessage } from '../models/WSClientMessage';
+import { WSServerMessage } from '../models/WSServerMessage';
 import { WarningEvent } from '../models/WarningEvent';
 import { WorkflowDayBody } from '../models/WorkflowDayBody';
 import { WorkflowProgress } from '../models/WorkflowProgress';
@@ -1315,7 +1355,7 @@ export interface AgentApiV3RunCryptoScanRequest {
      * @type TriggerCryptoScanInputBody
      * @memberof AgentApiv3RunCryptoScan
      */
-    triggerCryptoScanInputBody: TriggerCryptoScanInputBody
+    triggerCryptoScanInputBody?: TriggerCryptoScanInputBody
 }
 
 export interface AgentApiV3RunCryptographyRequest {
@@ -1360,7 +1400,7 @@ export interface AgentApiV3RunExecutionScanRequest {
      * @type TriggerExecutionScanInputBody
      * @memberof AgentApiv3RunExecutionScan
      */
-    triggerExecutionScanInputBody: TriggerExecutionScanInputBody
+    triggerExecutionScanInputBody?: TriggerExecutionScanInputBody
 }
 
 export interface AgentApiV3RunFilesystemAnalyseRequest {
@@ -1394,7 +1434,7 @@ export interface AgentApiV3RunFilesystemScanRequest {
      * @type TriggerFilesystemScanInputBody
      * @memberof AgentApiv3RunFilesystemScan
      */
-    triggerFilesystemScanInputBody: TriggerFilesystemScanInputBody
+    triggerFilesystemScanInputBody?: TriggerFilesystemScanInputBody
 }
 
 export interface AgentApiV3RunNetworkingExplainRequest {
@@ -1428,7 +1468,7 @@ export interface AgentApiV3RunNetworkingScanRequest {
      * @type TriggerNetworkingScanInputBody
      * @memberof AgentApiv3RunNetworkingScan
      */
-    triggerNetworkingScanInputBody: TriggerNetworkingScanInputBody
+    triggerNetworkingScanInputBody?: TriggerNetworkingScanInputBody
 }
 
 export interface AgentApiV3RunProtocolsRequest {
@@ -2280,7 +2320,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the crypto-explain agent.
      * @param param the request object
      */
@@ -2289,7 +2329,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the cryptography the function implements, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the crypto-explain agent.
      * @param param the request object
      */
@@ -2298,7 +2338,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the crypto-scan agent.
      * @param param the request object
      */
@@ -2307,7 +2347,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known crypto-library APIs, and returns the operation to poll for its outcome. Purely name-based — never triggers AI decompilation, so it costs no credits and runs in seconds. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the crypto-scan agent.
      * @param param the request object
      */
@@ -2334,7 +2374,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the execution-explain agent.
      * @param param the request object
      */
@@ -2343,7 +2383,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the code execution the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the execution-explain agent.
      * @param param the request object
      */
@@ -2352,7 +2392,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the execution-scan agent.
      * @param param the request object
      */
@@ -2361,7 +2401,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known code-execution APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the execution-scan agent.
      * @param param the request object
      */
@@ -2370,7 +2410,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the filesystem-analyse agent.
      * @param param the request object
      */
@@ -2379,7 +2419,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the filesystem/system access the function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the filesystem-analyse agent.
      * @param param the request object
      */
@@ -2388,7 +2428,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the filesystem-scan agent.
      * @param param the request object
      */
@@ -2397,7 +2437,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known filesystem/system APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the filesystem-scan agent.
      * @param param the request object
      */
@@ -2406,7 +2446,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the networking-explain agent.
      * @param param the request object
      */
@@ -2415,7 +2455,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Starts an agent that explains the network communication a function performs, and returns the operation to poll for its outcome. Requires credits. Returns 409 while a run is already in progress for this function. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the networking-explain agent.
      * @param param the request object
      */
@@ -2424,7 +2464,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the networking-scan agent.
      * @param param the request object
      */
@@ -2433,7 +2473,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that name-matches the analysis\' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that name-matches the analysis\' functions and their callees against known networking APIs, and returns the operation to poll for its outcome. Returns 409 until the analysis is Complete. Requires the analysis\' latest rename-unnamed-functions run to have completed: until it has, including when that run failed, returns 409 `OPERATION_PREREQUISITE_NOT_MET`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the networking-scan agent.
      * @param param the request object
      */
@@ -2514,7 +2554,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that decompiles the analysis\' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that decompiles the analysis\' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"max_functions_to_scan\": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the security-scan agent.
      * @param param the request object
      */
@@ -2523,7 +2563,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that decompiles the analysis\' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `max_functions_to_scan` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that decompiles the analysis\' functions and runs a security scan over the decompiled source, and returns the operation to poll for its outcome. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"max_functions_to_scan\": n}` to bound the run to n functions, or `{}` to process every function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the security-scan agent.
      * @param param the request object
      */
@@ -2550,7 +2590,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that renames the analysis\' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that renames the analysis\' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"limit\": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the rename-unnamed-functions agent.
      * @param param the request object
      */
@@ -2559,7 +2599,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Starts an agent that renames the analysis\' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive — use `limit` to bound it. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Starts an agent that renames the analysis\' unnamed functions from their AI decompilations. Each function costs an AI decompilation, so a whole-analysis run can be expensive. The request body is required: send `{\"limit\": n}` to bound the run to n functions, or `{}` to process every unnamed function. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Run the rename-unnamed-functions agent.
      * @param param the request object
      */
@@ -4622,8 +4662,8 @@ export class ObjectAnalysesCoreApi {
     }
 
     /**
-     * Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
-     * List a global variable\'s replaced values.
+     * Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * List a global variable\'s versions.
      * @param param the request object
      */
     public v3GetAnalysisGlobalHistoryWithHttpInfo(param: AnalysesCoreApiV3GetAnalysisGlobalHistoryRequest, options?: ConfigurationOptions): Promise<HttpInfo<GetGlobalHistoryOutputBody>> {
@@ -4631,8 +4671,8 @@ export class ObjectAnalysesCoreApi {
     }
 
     /**
-     * Returns what the global held before each edit, oldest first. A global nobody has edited returns an empty list.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
-     * List a global variable\'s replaced values.
+     * Returns every version of the global, newest first, each with when and by whom it was written. The first element is the current value; a global nobody has edited returns that one element only.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * List a global variable\'s versions.
      * @param param the request object
      */
     public v3GetAnalysisGlobalHistory(param: AnalysesCoreApiV3GetAnalysisGlobalHistoryRequest, options?: ConfigurationOptions): Promise<GetGlobalHistoryOutputBody> {
@@ -6133,6 +6173,16 @@ export interface BinariesApiV3GetBinaryRelatedStatusRequest {
     binaryId: number
 }
 
+export interface BinariesApiV3ListLibrariesRequest {
+    /**
+     * Binaries to look up, typically those a function-matching run found in the library corpus.
+     * Defaults to: undefined
+     * @type Array&lt;number&gt;
+     * @memberof BinariesApiv3ListLibraries
+     */
+    binaryIds: Array<number>
+}
+
 export interface BinariesApiV3ListMalwareFamiliesRequest {
     /**
      * Binaries to look up, typically those a function-matching run found in the malware corpus.
@@ -6143,6 +6193,30 @@ export interface BinariesApiV3ListMalwareFamiliesRequest {
     binaryIds: Array<number>
 }
 
+export interface BinariesApiV3ListTopLibrariesRequest {
+    /**
+     * Number of families to return.
+     * Minimum: 1
+     * Maximum: 50
+     * Defaults to: 8
+     * @type number
+     * @memberof BinariesApiv3ListTopLibraries
+     */
+    limit?: number
+}
+
+export interface BinariesApiV3ListTopMalwareFamiliesRequest {
+    /**
+     * Number of families to return.
+     * Minimum: 1
+     * Maximum: 50
+     * Defaults to: 8
+     * @type number
+     * @memberof BinariesApiv3ListTopMalwareFamilies
+     */
+    limit?: number
+}
+
 export interface BinariesApiV3SearchBinariesRequest {
     /**
      * Partial or full binary name to search for
@@ -6151,6 +6225,13 @@ export interface BinariesApiV3SearchBinariesRequest {
      * @memberof BinariesApiv3SearchBinaries
      */
     partialName?: string
+    /**
+     * Full binary name to match, ignoring case
+     * Defaults to: undefined
+     * @type string
+     * @memberof BinariesApiv3SearchBinaries
+     */
+    exactName?: string
     /**
      * Partial or full SHA-256 hash to search for
      * Defaults to: undefined
@@ -6292,7 +6373,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the status of the additional-details extraction task. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the additional-details extraction task. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the additional-details extraction status for a binary.
      * @param param the request object
      */
@@ -6301,7 +6382,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the status of the additional-details extraction task. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the additional-details extraction task. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the additional-details extraction status for a binary.
      * @param param the request object
      */
@@ -6310,7 +6391,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns `null` for `details` when the pipeline has not yet run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns `null` for `details` when the pipeline has not yet run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get additional details for a binary.
      * @param param the request object
      */
@@ -6319,7 +6400,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns `null` for `details` when the pipeline has not yet run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns structured metadata extracted by the additional-details pipeline for the given binary. Returns `null` for `details` when the pipeline has not yet run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get additional details for a binary.
      * @param param the request object
      */
@@ -6408,7 +6489,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Streams the binary\'s uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary\'s owner, or an admin/superadmin, may download it; an internally-managed account\'s binary can only be downloaded by a superadmin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the binary\'s uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account\'s binary can only be downloaded by a superadmin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Download a binary as a password-protected zip.
      * @param param the request object
      */
@@ -6417,7 +6498,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Streams the binary\'s uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Only the binary\'s owner, or an admin/superadmin, may download it; an internally-managed account\'s binary can only be downloaded by a superadmin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the binary\'s uploaded file back as a zip archive, encrypted with a fixed password (`infected`) that deters antivirus scanning in transit rather than protecting confidentiality. Callers who cannot read the binary get 404, as if it did not exist. Of those who can read it, only its owner or an admin/superadmin may download it; an internally-managed account\'s binary can only be downloaded by a superadmin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Download a binary as a password-protected zip.
      * @param param the request object
      */
@@ -6426,7 +6507,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get Detect It Easy matches for a binary.
      * @param param the request object
      */
@@ -6435,7 +6516,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the signatures Detect It Easy recognised in the binary — packers, compilers and file types — with the version it could extract. Empty when detection has not run or recognised nothing.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get Detect It Easy matches for a binary.
      * @param param the request object
      */
@@ -6444,7 +6525,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns VirusTotal and MalwareBazaar lookup results for the binary\'s content hash. `externals` is null until at least one lookup has run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns VirusTotal and MalwareBazaar lookup results for the binary\'s content hash. `externals` is null until at least one lookup has run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get third-party threat-intel lookups for a binary.
      * @param param the request object
      */
@@ -6453,7 +6534,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns VirusTotal and MalwareBazaar lookup results for the binary\'s content hash. `externals` is null until at least one lookup has run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns VirusTotal and MalwareBazaar lookup results for the binary\'s content hash. `externals` is null until at least one lookup has run.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get third-party threat-intel lookups for a binary.
      * @param param the request object
      */
@@ -6462,7 +6543,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null `analysis_id`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null `analysis_id`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the binaries related to this one by unpacking.
      * @param param the request object
      */
@@ -6471,7 +6552,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null `analysis_id`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the binaries unpacked out of this one, and the archive it came out of when it was not uploaded directly. A related binary that has never been analysed carries a null `analysis_id`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the binaries related to this one by unpacking.
      * @param param the request object
      */
@@ -6480,7 +6561,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the archive-unpacking status for a binary.
      * @param param the request object
      */
@@ -6489,7 +6570,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the status of the task that unpacks an archive into its contents, which is what decides whether the related-binary list is still filling up. One of `UNINITIALISED`, `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the archive-unpacking status for a binary.
      * @param param the request object
      */
@@ -6498,7 +6579,25 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+     * Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (`.dll`, `.so`, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+     * Look up the libraries of binaries in the RevEng.AI library corpus.
+     * @param param the request object
+     */
+    public v3ListLibrariesWithHttpInfo(param: BinariesApiV3ListLibrariesRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListLibrariesOutputBody>> {
+        return this.api.v3ListLibrariesWithHttpInfo(param.binaryIds,  options).toPromise();
+    }
+
+    /**
+     * Returns the library of each given binary that belongs to the RevEng.AI library corpus, with every corpus binary of that library. Library names are derived from binary names: lowercased, without directory, extension (`.dll`, `.so`, …), version or platform tags, with underscores as hyphens. Binaries outside the corpus are ignored.
+     * Look up the libraries of binaries in the RevEng.AI library corpus.
+     * @param param the request object
+     */
+    public v3ListLibraries(param: BinariesApiV3ListLibrariesRequest, options?: ConfigurationOptions): Promise<ListLibrariesOutputBody> {
+        return this.api.v3ListLibraries(param.binaryIds,  options).toPromise();
+    }
+
+    /**
+     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
      * Look up the malware families of binaries in the RevEng.AI malware corpus.
      * @param param the request object
      */
@@ -6507,7 +6606,7 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Family names are lowercase without punctuation, with known aliases merged. Binaries outside the corpus or without a family are ignored.
+     * Returns the malware family of each given binary that belongs to the RevEng.AI malware corpus, with every corpus binary in that family. Families come from the tag each corpus binary was ingested with. Binaries outside the corpus or without a family are ignored.
      * Look up the malware families of binaries in the RevEng.AI malware corpus.
      * @param param the request object
      */
@@ -6516,21 +6615,57 @@ export class ObjectBinariesApi {
     }
 
     /**
-     * Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Ranks the libraries of the RevEng.AI library corpus by how many analyses\' function matching found them in the last 7 days, counting each analysis once per library and only matches in the \"match\" confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no library has matches.
+     * List the libraries most matched in the last 7 days.
+     * @param param the request object
+     */
+    public v3ListTopLibrariesWithHttpInfo(param: BinariesApiV3ListTopLibrariesRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<ListTopLibrariesOutputBody>> {
+        return this.api.v3ListTopLibrariesWithHttpInfo(param.limit,  options).toPromise();
+    }
+
+    /**
+     * Ranks the libraries of the RevEng.AI library corpus by how many analyses\' function matching found them in the last 7 days, counting each analysis once per library and only matches in the \"match\" confidence band or above. Analyses of library corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no library has matches.
+     * List the libraries most matched in the last 7 days.
+     * @param param the request object
+     */
+    public v3ListTopLibraries(param: BinariesApiV3ListTopLibrariesRequest = {}, options?: ConfigurationOptions): Promise<ListTopLibrariesOutputBody> {
+        return this.api.v3ListTopLibraries(param.limit,  options).toPromise();
+    }
+
+    /**
+     * Ranks the families of the RevEng.AI malware corpus by how many analyses\' function matching found them in the last 7 days, counting each analysis once per family and only matches in the \"match\" confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no family has matches.
+     * List the malware families most matched in the last 7 days.
+     * @param param the request object
+     */
+    public v3ListTopMalwareFamiliesWithHttpInfo(param: BinariesApiV3ListTopMalwareFamiliesRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<ListTopFamiliesOutputBody>> {
+        return this.api.v3ListTopMalwareFamiliesWithHttpInfo(param.limit,  options).toPromise();
+    }
+
+    /**
+     * Ranks the families of the RevEng.AI malware corpus by how many analyses\' function matching found them in the last 7 days, counting each analysis once per family and only matches in the \"match\" confidence band or above. Analyses of malware corpus binaries do not count. Figures are recomputed daily; `computed_at` says when, and is null when no family has matches.
+     * List the malware families most matched in the last 7 days.
+     * @param param the request object
+     */
+    public v3ListTopMalwareFamilies(param: BinariesApiV3ListTopMalwareFamiliesRequest = {}, options?: ConfigurationOptions): Promise<ListTopFamiliesOutputBody> {
+        return this.api.v3ListTopMalwareFamilies(param.limit,  options).toPromise();
+    }
+
+    /**
+     * Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Search binaries
      * @param param the request object
      */
     public v3SearchBinariesWithHttpInfo(param: BinariesApiV3SearchBinariesRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<SearchBinariesOutputBody>> {
-        return this.api.v3SearchBinariesWithHttpInfo(param.partialName, param.partialSha256, param.tags, param.modelName, param.userFilesOnly, param.excludeBinaryId, param.userIds, param.limit, param.offset,  options).toPromise();
+        return this.api.v3SearchBinariesWithHttpInfo(param.partialName, param.exactName, param.partialSha256, param.tags, param.modelName, param.userFilesOnly, param.excludeBinaryId, param.userIds, param.limit, param.offset,  options).toPromise();
     }
 
     /**
-     * Searches for binaries visible to the caller. At least one of partial_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Searches for binaries visible to the caller. At least one of partial_name, exact_name, partial_sha256, tags, or model_name must be provided.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Search binaries
      * @param param the request object
      */
     public v3SearchBinaries(param: BinariesApiV3SearchBinariesRequest = {}, options?: ConfigurationOptions): Promise<SearchBinariesOutputBody> {
-        return this.api.v3SearchBinaries(param.partialName, param.partialSha256, param.tags, param.modelName, param.userFilesOnly, param.excludeBinaryId, param.userIds, param.limit, param.offset,  options).toPromise();
+        return this.api.v3SearchBinaries(param.partialName, param.exactName, param.partialSha256, param.tags, param.modelName, param.userFilesOnly, param.excludeBinaryId, param.userIds, param.limit, param.offset,  options).toPromise();
     }
 
     /**
@@ -6802,6 +6937,111 @@ export interface CollectionsApiV3GetCollectionRequest {
      * @memberof CollectionsApiv3GetCollection
      */
     binarySearchStr?: string
+}
+
+export interface CollectionsApiV3ListCollectionAnalysesRequest {
+    /**
+     * Collection ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    collectionId: number
+    /**
+     * 
+     * Defaults to: undefined
+     * @type string
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    searchTerm?: string
+    /**
+     * Leave empty to search your own, your team\&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+     * Defaults to: undefined
+     * @type Array&lt;&#39;PRIVATE&#39; | &#39;PUBLIC&#39; | &#39;TEAM&#39; | &#39;SHARED_WITH_ME&#39;&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    analysisScope?: Array<'PRIVATE' | 'PUBLIC' | 'TEAM' | 'SHARED_WITH_ME'>
+    /**
+     * 
+     * Defaults to: undefined
+     * @type Array&lt;&#39;Uploaded&#39; | &#39;Queued&#39; | &#39;Complete&#39; | &#39;Error&#39; | &#39;Processing&#39;&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    status?: Array<'Uploaded' | 'Queued' | 'Complete' | 'Error' | 'Processing'>
+    /**
+     * 
+     * Defaults to: undefined
+     * @type Array&lt;string&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    modelName?: Array<string>
+    /**
+     * 
+     * Defaults to: undefined
+     * @type Array&lt;string&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    usernames?: Array<string>
+    /**
+     * 
+     * Defaults to: undefined
+     * @type string
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    sha256Hash?: string
+    /**
+     * Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    binaryId?: number
+    /**
+     * Restrict to binaries running on one of these operating-system platforms. Matches the uploader\&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+     * Defaults to: undefined
+     * @type Array&lt;&#39;windows&#39; | &#39;linux&#39; | &#39;android&#39;&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    platform?: Array<'windows' | 'linux' | 'android'>
+    /**
+     * Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+     * Defaults to: undefined
+     * @type Array&lt;&#39;x86_64&#39; | &#39;x86_32&#39; | &#39;arm_64&#39;&gt;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    architecture?: Array<'x86_64' | 'x86_32' | 'arm_64'>
+    /**
+     * 
+     * Minimum: 1
+     * Maximum: 50
+     * Defaults to: 20
+     * @type number
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    pageSize?: number
+    /**
+     * Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+     * Defaults to: undefined
+     * @type string
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    nextPageToken?: string
+    /**
+     * 
+     * Defaults to: &#39;created&#39;
+     * @type &#39;created&#39; | &#39;binary_name&#39; | &#39;binary_size&#39;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    orderBy?: 'created' | 'binary_name' | 'binary_size'
+    /**
+     * 
+     * Defaults to: &#39;DESC&#39;
+     * @type &#39;ASC&#39; | &#39;DESC&#39;
+     * @memberof CollectionsApiv3ListCollectionAnalyses
+     */
+    order?: 'ASC' | 'DESC'
 }
 
 export interface CollectionsApiV3ListCollectionsRequest {
@@ -7154,6 +7394,24 @@ export class ObjectCollectionsApi {
     }
 
     /**
+     * Returns a page of the analyses of the collection\'s binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List the analyses in a collection
+     * @param param the request object
+     */
+    public v3ListCollectionAnalysesWithHttpInfo(param: CollectionsApiV3ListCollectionAnalysesRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListAnalysesOutputBody>> {
+        return this.api.v3ListCollectionAnalysesWithHttpInfo(param.collectionId, param.searchTerm, param.analysisScope, param.status, param.modelName, param.usernames, param.sha256Hash, param.binaryId, param.platform, param.architecture, param.pageSize, param.nextPageToken, param.orderBy, param.order,  options).toPromise();
+    }
+
+    /**
+     * Returns a page of the analyses of the collection\'s binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List the analyses in a collection
+     * @param param the request object
+     */
+    public v3ListCollectionAnalyses(param: CollectionsApiV3ListCollectionAnalysesRequest, options?: ConfigurationOptions): Promise<ListAnalysesOutputBody> {
+        return this.api.v3ListCollectionAnalyses(param.collectionId, param.searchTerm, param.analysisScope, param.status, param.modelName, param.usernames, param.sha256Hash, param.binaryId, param.platform, param.architecture, param.pageSize, param.nextPageToken, param.orderBy, param.order,  options).toPromise();
+    }
+
+    /**
      * Lists collections accessible to the authenticated user. Supports search by collection name, contained binary name/SHA-256, tags, owner, filtering, ordering, and pagination.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * List collections.
      * @param param the request object
@@ -7502,7 +7760,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Sends a user message to the conversation and kicks off an agentic processing loop in the background. Returns immediately with 202 Accepted. Subscribe to `/v2/conversations/{id}/events` via SSE to receive real-time updates including text deltas, tool calls, and run lifecycle events.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `402` [`INVESTIGATION_BUDGET_SPENT`](/errors/INVESTIGATION_BUDGET_SPENT) — Investigation Budget Spent - `409` [`RUN_ALREADY_ACTIVE`](/errors/RUN_ALREADY_ACTIVE) — Run Already Active
+     * Sends a user message to the conversation and kicks off an agentic processing loop in the background. Returns immediately with 202 Accepted. Subscribe to `/v2/conversations/{id}/events` via SSE to receive real-time updates including text deltas, tool calls, and run lifecycle events. Returns 409 while the analysis in the context is not Complete.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `402` [`INVESTIGATION_BUDGET_SPENT`](/errors/INVESTIGATION_BUDGET_SPENT) — Investigation Budget Spent - `409` [`RUN_ALREADY_ACTIVE`](/errors/RUN_ALREADY_ACTIVE) — Run Already Active - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Send a message and start an agentic run
      * @param param the request object
      */
@@ -7511,7 +7769,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Sends a user message to the conversation and kicks off an agentic processing loop in the background. Returns immediately with 202 Accepted. Subscribe to `/v2/conversations/{id}/events` via SSE to receive real-time updates including text deltas, tool calls, and run lifecycle events.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `402` [`INVESTIGATION_BUDGET_SPENT`](/errors/INVESTIGATION_BUDGET_SPENT) — Investigation Budget Spent - `409` [`RUN_ALREADY_ACTIVE`](/errors/RUN_ALREADY_ACTIVE) — Run Already Active
+     * Sends a user message to the conversation and kicks off an agentic processing loop in the background. Returns immediately with 202 Accepted. Subscribe to `/v2/conversations/{id}/events` via SSE to receive real-time updates including text deltas, tool calls, and run lifecycle events. Returns 409 while the analysis in the context is not Complete.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `402` [`INVESTIGATION_BUDGET_SPENT`](/errors/INVESTIGATION_BUDGET_SPENT) — Investigation Budget Spent - `409` [`RUN_ALREADY_ACTIVE`](/errors/RUN_ALREADY_ACTIVE) — Run Already Active - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Send a message and start an agentic run
      * @param param the request object
      */
@@ -7832,7 +8090,7 @@ export class ObjectDataTypesApi {
     }
 
     /**
-     * Replaces each target function\'s signature with a copy of its source\'s parameters, return type and calling convention. Every target must belong to this analysis; a source may belong to any analysis the caller can read. The whole request is rejected if any pair is invalid.  A `data_type_id` means nothing outside the analysis that issued it, so the types a copied signature needs are resolved against this analysis by namespace, name and kind. A type this analysis already has under that key has its definition replaced by the source\'s; a type it lacks is created. Copied signatures get a `source_type` of `USER` and a `source_function_id`, and their previous value is retained. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Replaces each target function\'s signature with a copy of its source\'s parameters, return type and calling convention. Every target must belong to this analysis; a source may belong to any analysis the caller can read. The whole request is rejected if any pair is invalid.  A `data_type_id` means nothing outside the analysis that issued it, so the types a copied signature needs are resolved against this analysis by namespace, name and kind. A type this analysis already has under that key has its definition replaced by the source\'s; a type it lacks is created. Copied signatures get a `source_type` of `USER` and a `source_function_id`, and their previous value is retained. Returns 409 until the analysis and the analysis of every source function are Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Copy function signatures
      * @param param the request object
      */
@@ -7841,7 +8099,7 @@ export class ObjectDataTypesApi {
     }
 
     /**
-     * Replaces each target function\'s signature with a copy of its source\'s parameters, return type and calling convention. Every target must belong to this analysis; a source may belong to any analysis the caller can read. The whole request is rejected if any pair is invalid.  A `data_type_id` means nothing outside the analysis that issued it, so the types a copied signature needs are resolved against this analysis by namespace, name and kind. A type this analysis already has under that key has its definition replaced by the source\'s; a type it lacks is created. Copied signatures get a `source_type` of `USER` and a `source_function_id`, and their previous value is retained. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Replaces each target function\'s signature with a copy of its source\'s parameters, return type and calling convention. Every target must belong to this analysis; a source may belong to any analysis the caller can read. The whole request is rejected if any pair is invalid.  A `data_type_id` means nothing outside the analysis that issued it, so the types a copied signature needs are resolved against this analysis by namespace, name and kind. A type this analysis already has under that key has its definition replaced by the source\'s; a type it lacks is created. Copied signatures get a `source_type` of `USER` and a `source_function_id`, and their previous value is retained. Returns 409 until the analysis and the analysis of every source function are Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Copy function signatures
      * @param param the request object
      */
@@ -8064,7 +8322,7 @@ export class ObjectExternalSourcesApi {
     }
 
     /**
-     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get a VirusTotal scan operation.
      * @param param the request object
      */
@@ -8073,7 +8331,7 @@ export class ObjectExternalSourcesApi {
     }
 
     /**
-     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the current state of the most recently triggered VirusTotal lookup for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get a VirusTotal scan operation.
      * @param param the request object
      */
@@ -8082,7 +8340,7 @@ export class ObjectExternalSourcesApi {
     }
 
     /**
-     * Starts a lookup of the binary\'s content hash against VirusTotal, using the team\'s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+     * Starts a lookup of the binary\'s content hash against VirusTotal, using the team\'s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
      * Trigger a VirusTotal lookup for a binary.
      * @param param the request object
      */
@@ -8091,12 +8349,234 @@ export class ObjectExternalSourcesApi {
     }
 
     /**
-     * Starts a lookup of the binary\'s content hash against VirusTotal, using the team\'s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
+     * Starts a lookup of the binary\'s content hash against VirusTotal, using the team\'s registered API key, and returns the operation to poll for its outcome. Returns 403 if the team has no valid key registered, and 409 while a lookup is already in progress for this binary.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `403` [`NO_VIRUSTOTAL_KEY`](/errors/NO_VIRUSTOTAL_KEY) — No VirusTotal Key
      * Trigger a VirusTotal lookup for a binary.
      * @param param the request object
      */
     public v3RunVirustotalScan(param: ExternalSourcesApiV3RunVirustotalScanRequest, options?: ConfigurationOptions): Promise<OperationVirusTotalScanMetadataVirusTotalScanResult> {
         return this.api.v3RunVirustotalScan(param.binaryId,  options).toPromise();
+    }
+
+}
+
+import { ObservableFunctionGroupsApi } from "./ObservableAPI";
+import { FunctionGroupsApiRequestFactory, FunctionGroupsApiResponseProcessor} from "../apis/FunctionGroupsApi";
+
+export interface FunctionGroupsApiV3AddFunctionGroupFunctionsRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof FunctionGroupsApiv3AddFunctionGroupFunctions
+     */
+    functionGroupId: number
+    /**
+     * 
+     * @type FunctionGroupFunctionsInputBody
+     * @memberof FunctionGroupsApiv3AddFunctionGroupFunctions
+     */
+    functionGroupFunctionsInputBody: FunctionGroupFunctionsInputBody
+}
+
+export interface FunctionGroupsApiV3CreateFunctionGroupRequest {
+    /**
+     * 
+     * @type CreateFunctionGroupInputBody
+     * @memberof FunctionGroupsApiv3CreateFunctionGroup
+     */
+    createFunctionGroupInputBody: CreateFunctionGroupInputBody
+}
+
+export interface FunctionGroupsApiV3DeleteFunctionGroupRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof FunctionGroupsApiv3DeleteFunctionGroup
+     */
+    functionGroupId: number
+}
+
+export interface FunctionGroupsApiV3GetFunctionGroupRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof FunctionGroupsApiv3GetFunctionGroup
+     */
+    functionGroupId: number
+    /**
+     * Page number of members (1-indexed).
+     * Minimum: 1
+     * Defaults to: 1
+     * @type number
+     * @memberof FunctionGroupsApiv3GetFunctionGroup
+     */
+    page?: number
+    /**
+     * Number of members per page.
+     * Minimum: 1
+     * Maximum: 1000
+     * Defaults to: 100
+     * @type number
+     * @memberof FunctionGroupsApiv3GetFunctionGroup
+     */
+    pageSize?: number
+}
+
+export interface FunctionGroupsApiV3ListFunctionGroupsRequest {
+    /**
+     * Page number (1-indexed).
+     * Minimum: 1
+     * Defaults to: 1
+     * @type number
+     * @memberof FunctionGroupsApiv3ListFunctionGroups
+     */
+    page?: number
+    /**
+     * 
+     * Minimum: 1
+     * Maximum: 100
+     * Defaults to: 20
+     * @type number
+     * @memberof FunctionGroupsApiv3ListFunctionGroups
+     */
+    pageSize?: number
+}
+
+export interface FunctionGroupsApiV3RemoveFunctionGroupFunctionsRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof FunctionGroupsApiv3RemoveFunctionGroupFunctions
+     */
+    functionGroupId: number
+    /**
+     * 
+     * @type FunctionGroupFunctionsInputBody
+     * @memberof FunctionGroupsApiv3RemoveFunctionGroupFunctions
+     */
+    functionGroupFunctionsInputBody: FunctionGroupFunctionsInputBody
+}
+
+export class ObjectFunctionGroupsApi {
+    private api: ObservableFunctionGroupsApi
+
+    public constructor(configuration: Configuration, requestFactory?: FunctionGroupsApiRequestFactory, responseProcessor?: FunctionGroupsApiResponseProcessor) {
+        this.api = new ObservableFunctionGroupsApi(configuration, requestFactory, responseProcessor);
+    }
+
+    /**
+     * Adds functions to one of the caller\'s function groups. Functions already in the group are ignored. If any function does not exist or the caller cannot read it, nothing is added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Add functions to a function group.
+     * @param param the request object
+     */
+    public v3AddFunctionGroupFunctionsWithHttpInfo(param: FunctionGroupsApiV3AddFunctionGroupFunctionsRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3AddFunctionGroupFunctionsWithHttpInfo(param.functionGroupId, param.functionGroupFunctionsInputBody,  options).toPromise();
+    }
+
+    /**
+     * Adds functions to one of the caller\'s function groups. Functions already in the group are ignored. If any function does not exist or the caller cannot read it, nothing is added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Add functions to a function group.
+     * @param param the request object
+     */
+    public v3AddFunctionGroupFunctions(param: FunctionGroupsApiV3AddFunctionGroupFunctionsRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3AddFunctionGroupFunctions(param.functionGroupId, param.functionGroupFunctionsInputBody,  options).toPromise();
+    }
+
+    /**
+     * Creates an empty function group owned by the caller. Only the owner can read, change or delete it.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Create a function group.
+     * @param param the request object
+     */
+    public v3CreateFunctionGroupWithHttpInfo(param: FunctionGroupsApiV3CreateFunctionGroupRequest, options?: ConfigurationOptions): Promise<HttpInfo<FunctionGroupBody>> {
+        return this.api.v3CreateFunctionGroupWithHttpInfo(param.createFunctionGroupInputBody,  options).toPromise();
+    }
+
+    /**
+     * Creates an empty function group owned by the caller. Only the owner can read, change or delete it.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Create a function group.
+     * @param param the request object
+     */
+    public v3CreateFunctionGroup(param: FunctionGroupsApiV3CreateFunctionGroupRequest, options?: ConfigurationOptions): Promise<FunctionGroupBody> {
+        return this.api.v3CreateFunctionGroup(param.createFunctionGroupInputBody,  options).toPromise();
+    }
+
+    /**
+     * Deletes one of the caller\'s function groups and its memberships. The functions themselves are not deleted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Delete a function group.
+     * @param param the request object
+     */
+    public v3DeleteFunctionGroupWithHttpInfo(param: FunctionGroupsApiV3DeleteFunctionGroupRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3DeleteFunctionGroupWithHttpInfo(param.functionGroupId,  options).toPromise();
+    }
+
+    /**
+     * Deletes one of the caller\'s function groups and its memberships. The functions themselves are not deleted.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Delete a function group.
+     * @param param the request object
+     */
+    public v3DeleteFunctionGroup(param: FunctionGroupsApiV3DeleteFunctionGroupRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3DeleteFunctionGroup(param.functionGroupId,  options).toPromise();
+    }
+
+    /**
+     * Gets one of the caller\'s function groups with a page of its members, each with when it was added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get a function group.
+     * @param param the request object
+     */
+    public v3GetFunctionGroupWithHttpInfo(param: FunctionGroupsApiV3GetFunctionGroupRequest, options?: ConfigurationOptions): Promise<HttpInfo<GetFunctionGroupOutputBody>> {
+        return this.api.v3GetFunctionGroupWithHttpInfo(param.functionGroupId, param.page, param.pageSize,  options).toPromise();
+    }
+
+    /**
+     * Gets one of the caller\'s function groups with a page of its members, each with when it was added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get a function group.
+     * @param param the request object
+     */
+    public v3GetFunctionGroup(param: FunctionGroupsApiV3GetFunctionGroupRequest, options?: ConfigurationOptions): Promise<GetFunctionGroupOutputBody> {
+        return this.api.v3GetFunctionGroup(param.functionGroupId, param.page, param.pageSize,  options).toPromise();
+    }
+
+    /**
+     * Lists the caller\'s function groups, paged.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * List function groups.
+     * @param param the request object
+     */
+    public v3ListFunctionGroupsWithHttpInfo(param: FunctionGroupsApiV3ListFunctionGroupsRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<ListFunctionGroupsOutputBody>> {
+        return this.api.v3ListFunctionGroupsWithHttpInfo(param.page, param.pageSize,  options).toPromise();
+    }
+
+    /**
+     * Lists the caller\'s function groups, paged.  **Error codes:** - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * List function groups.
+     * @param param the request object
+     */
+    public v3ListFunctionGroups(param: FunctionGroupsApiV3ListFunctionGroupsRequest = {}, options?: ConfigurationOptions): Promise<ListFunctionGroupsOutputBody> {
+        return this.api.v3ListFunctionGroups(param.page, param.pageSize,  options).toPromise();
+    }
+
+    /**
+     * Removes functions from one of the caller\'s function groups. Functions not in the group are ignored.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Remove functions from a function group.
+     * @param param the request object
+     */
+    public v3RemoveFunctionGroupFunctionsWithHttpInfo(param: FunctionGroupsApiV3RemoveFunctionGroupFunctionsRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3RemoveFunctionGroupFunctionsWithHttpInfo(param.functionGroupId, param.functionGroupFunctionsInputBody,  options).toPromise();
+    }
+
+    /**
+     * Removes functions from one of the caller\'s function groups. Functions not in the group are ignored.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Remove functions from a function group.
+     * @param param the request object
+     */
+    public v3RemoveFunctionGroupFunctions(param: FunctionGroupsApiV3RemoveFunctionGroupFunctionsRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3RemoveFunctionGroupFunctions(param.functionGroupId, param.functionGroupFunctionsInputBody,  options).toPromise();
     }
 
 }
@@ -8470,7 +8950,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Begins the AI decompilation process for a function. Charges team credits and starts the workflow. Replacing an existing completed decompilation requires write access to the analysis; any caller with read access can decompile a function that has no completed result.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Begins the AI decompilation process for a function. Charges team credits and starts the workflow. Replacing an existing completed decompilation requires write access to the analysis; any caller with read access can decompile a function that has no completed result. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Start AI decompilation
      * @param param the request object
      */
@@ -8479,7 +8959,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Begins the AI decompilation process for a function. Charges team credits and starts the workflow. Replacing an existing completed decompilation requires write access to the analysis; any caller with read access can decompile a function that has no completed result.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits
+     * Begins the AI decompilation process for a function. Charges team credits and starts the workflow. Replacing an existing completed decompilation requires write access to the analysis; any caller with read access can decompile a function that has no completed result. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Start AI decompilation
      * @param param the request object
      */
@@ -8488,7 +8968,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Removes the comment for the given line number. Requires write access to the analysis and comments to have been generated first.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Removes the comment for the given line number. Requires write access to the analysis and comments to have been generated first. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Delete a single inline comment
      * @param param the request object
      */
@@ -8497,7 +8977,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Removes the comment for the given line number. Requires write access to the analysis and comments to have been generated first.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Removes the comment for the given line number. Requires write access to the analysis and comments to have been generated first. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Delete a single inline comment
      * @param param the request object
      */
@@ -8630,7 +9110,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Merges a single line comment into the existing AI-generated inline comments. Requires write access to the analysis and comments to have been generated first.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Merges a single line comment into the existing AI-generated inline comments. Requires write access to the analysis and comments to have been generated first. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Update a single inline comment
      * @param param the request object
      */
@@ -8639,7 +9119,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Merges a single line comment into the existing AI-generated inline comments. Requires write access to the analysis and comments to have been generated first.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Merges a single line comment into the existing AI-generated inline comments. Requires write access to the analysis and comments to have been generated first. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Update a single inline comment
      * @param param the request object
      */
@@ -8648,7 +9128,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new inline comments generation workflow for the function. Requires write access to the analysis and an existing decompilation with a summary. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers the comments would reference. Poll the inline comments status endpoint, which reports PENDING until then.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Starts a new inline comments generation workflow for the function. Requires write access to the analysis and an existing decompilation with a summary. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers the comments would reference. Poll the inline comments status endpoint, which reports PENDING until then. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation inline comments
      * @param param the request object
      */
@@ -8657,7 +9137,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new inline comments generation workflow for the function. Requires write access to the analysis and an existing decompilation with a summary. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers the comments would reference. Poll the inline comments status endpoint, which reports PENDING until then.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Starts a new inline comments generation workflow for the function. Requires write access to the analysis and an existing decompilation with a summary. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers the comments would reference. Poll the inline comments status endpoint, which reports PENDING until then. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation inline comments
      * @param param the request object
      */
@@ -8666,7 +9146,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new summary generation workflow for the function. Requires write access to the analysis and an existing decompilation. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers a summary would describe. Poll the summary status endpoint, which reports PENDING until then.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Starts a new summary generation workflow for the function. Requires write access to the analysis and an existing decompilation. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers a summary would describe. Poll the summary status endpoint, which reports PENDING until then. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation summary
      * @param param the request object
      */
@@ -8675,7 +9155,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new summary generation workflow for the function. Requires write access to the analysis and an existing decompilation. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers a summary would describe. Poll the summary status endpoint, which reports PENDING until then.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Starts a new summary generation workflow for the function. Requires write access to the analysis and an existing decompilation. Rejected while a decompilation is running: its naming and type-suggestion passes are still changing the identifiers a summary would describe. Poll the summary status endpoint, which reports PENDING until then. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation summary
      * @param param the request object
      */
@@ -8718,7 +9198,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Stops the repair or refinement running on the function\'s decompilation. The pass in flight is cancelled, the passes after it are not run, and nothing they produced is stored, including a repair max mode was holding for its refinement: the function keeps the base decompilation, which stays charged. The status endpoint reports the stopped pass as `stopped` with reason `cancelled` and the passes after it as `skipped` with reason `stopped`. Accepted again while the run is still going, and accepted without effect once the last pass is being stored. Requires write access to the analysis. 409 when no decompilation is running for the function, or when the running one was started before post-processing could be stopped.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Stops the repair or refinement running on the function\'s decompilation. The pass in flight is cancelled, the passes after it are not run, and nothing they produced is stored, including a repair max mode was holding for its refinement: the function keeps the base decompilation, which stays charged. The status endpoint reports the stopped pass as `stopped` with reason `cancelled` and the passes after it as `skipped` with reason `stopped`. Accepted again while the run is still going, and accepted without effect once the last pass is being stored. Requires write access to the analysis. 409 when no decompilation is running for the function, or when the running one was started before post-processing could be stopped. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Stop AI decompilation post-processing
      * @param param the request object
      */
@@ -8727,7 +9207,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Stops the repair or refinement running on the function\'s decompilation. The pass in flight is cancelled, the passes after it are not run, and nothing they produced is stored, including a repair max mode was holding for its refinement: the function keeps the base decompilation, which stays charged. The status endpoint reports the stopped pass as `stopped` with reason `cancelled` and the passes after it as `skipped` with reason `stopped`. Accepted again while the run is still going, and accepted without effect once the last pass is being stored. Requires write access to the analysis. 409 when no decompilation is running for the function, or when the running one was started before post-processing could be stopped.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Stops the repair or refinement running on the function\'s decompilation. The pass in flight is cancelled, the passes after it are not run, and nothing they produced is stored, including a repair max mode was holding for its refinement: the function keeps the base decompilation, which stays charged. The status endpoint reports the stopped pass as `stopped` with reason `cancelled` and the passes after it as `skipped` with reason `stopped`. Accepted again while the run is still going, and accepted without effect once the last pass is being stored. Requires write access to the analysis. 409 when no decompilation is running for the function, or when the running one was started before post-processing could be stopped. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Stop AI decompilation post-processing
      * @param param the request object
      */
@@ -8736,7 +9216,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Stores the named type suggestions as data types of this function\'s analysis, with a `source_type` of `AI_DECOMP` and this function as their `source_function_id`.  Each suggestion is stored as the type suggestions endpoint renders it: a `STRUCT` where members were placed and a `TYPEDEF` where the suggestion is a name for a scalar. A suggestion nothing gave a shape to is left out, so `accepted` can be shorter than the keys requested. A member with no offset or width is left out and counted in `skipped_members`. A type expression a member names is matched against the analysis by name alone and created where nothing matches: `char *` creates a `char` `BASE` type and a `POINTER` type pointing at it, reusing either where the analysis already holds it. A member naming another suggestion accepted by the same request resolves to it. Only a trailing `*` is taken apart, so a name like `int &` stands for one type.  No size is stored: the widths a suggestion carries are lower bounds rather than the type\'s own. A suggestion the analysis already holds a type of that name and kind for resolves to it, so repeating a request stores nothing further.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Stores the named type suggestions as data types of this function\'s analysis, with a `source_type` of `AI_DECOMP` and this function as their `source_function_id`.  Each suggestion is stored as the type suggestions endpoint renders it: a `STRUCT` where members were placed and a `TYPEDEF` where the suggestion is a name for a scalar. A suggestion nothing gave a shape to is left out, so `accepted` can be shorter than the keys requested. A member with no offset or width is left out and counted in `skipped_members`. A type expression a member names is matched against the analysis by name alone and created where nothing matches: `char *` creates a `char` `BASE` type and a `POINTER` type pointing at it, reusing either where the analysis already holds it. A member naming another suggestion accepted by the same request resolves to it. Only a trailing `*` is taken apart, so a name like `int &` stands for one type.  No size is stored: the widths a suggestion carries are lower bounds rather than the type\'s own. A suggestion the analysis already holds a type of that name and kind for resolves to it, so repeating a request stores nothing further. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Accept AI decompilation type suggestions
      * @param param the request object
      */
@@ -8745,7 +9225,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Stores the named type suggestions as data types of this function\'s analysis, with a `source_type` of `AI_DECOMP` and this function as their `source_function_id`.  Each suggestion is stored as the type suggestions endpoint renders it: a `STRUCT` where members were placed and a `TYPEDEF` where the suggestion is a name for a scalar. A suggestion nothing gave a shape to is left out, so `accepted` can be shorter than the keys requested. A member with no offset or width is left out and counted in `skipped_members`. A type expression a member names is matched against the analysis by name alone and created where nothing matches: `char *` creates a `char` `BASE` type and a `POINTER` type pointing at it, reusing either where the analysis already holds it. A member naming another suggestion accepted by the same request resolves to it. Only a trailing `*` is taken apart, so a name like `int &` stands for one type.  No size is stored: the widths a suggestion carries are lower bounds rather than the type\'s own. A suggestion the analysis already holds a type of that name and kind for resolves to it, so repeating a request stores nothing further.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Stores the named type suggestions as data types of this function\'s analysis, with a `source_type` of `AI_DECOMP` and this function as their `source_function_id`.  Each suggestion is stored as the type suggestions endpoint renders it: a `STRUCT` where members were placed and a `TYPEDEF` where the suggestion is a name for a scalar. A suggestion nothing gave a shape to is left out, so `accepted` can be shorter than the keys requested. A member with no offset or width is left out and counted in `skipped_members`. A type expression a member names is matched against the analysis by name alone and created where nothing matches: `char *` creates a `char` `BASE` type and a `POINTER` type pointing at it, reusing either where the analysis already holds it. A member naming another suggestion accepted by the same request resolves to it. Only a trailing `*` is taken apart, so a name like `int &` stands for one type.  No size is stored: the widths a suggestion carries are lower bounds rather than the type\'s own. A suggestion the analysis already holds a type of that name and kind for resolves to it, so repeating a request stores nothing further. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Accept AI decompilation type suggestions
      * @param param the request object
      */
@@ -8844,7 +9324,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new type suggestion workflow for the function, discarding the suggestions already stored. Requires write access to the analysis and a successful decompilation; it re-runs only the type-naming pass, so it costs no decompilation credit. The regenerated types are stored as data types of the analysis unless `apply_types=false`; types a previous run stored are not removed. Rejected while a decompilation is running: it runs the same pass itself once its output settles. Poll the type-suggestions status endpoint, which reports PENDING until then, and read the result from the type-suggestions endpoint.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Starts a new type suggestion workflow for the function, discarding the suggestions already stored. Requires write access to the analysis and a successful decompilation; it re-runs only the type-naming pass, so it costs no decompilation credit. The regenerated types are stored as data types of the analysis unless `apply_types=false`; types a previous run stored are not removed. Rejected while a decompilation is running: it runs the same pass itself once its output settles. Poll the type-suggestions status endpoint, which reports PENDING until then, and read the result from the type-suggestions endpoint. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation type suggestions
      * @param param the request object
      */
@@ -8853,7 +9333,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Starts a new type suggestion workflow for the function, discarding the suggestions already stored. Requires write access to the analysis and a successful decompilation; it re-runs only the type-naming pass, so it costs no decompilation credit. The regenerated types are stored as data types of the analysis unless `apply_types=false`; types a previous run stored are not removed. Rejected while a decompilation is running: it runs the same pass itself once its output settles. Poll the type-suggestions status endpoint, which reports PENDING until then, and read the result from the type-suggestions endpoint.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Starts a new type suggestion workflow for the function, discarding the suggestions already stored. Requires write access to the analysis and a successful decompilation; it re-runs only the type-naming pass, so it costs no decompilation credit. The regenerated types are stored as data types of the analysis unless `apply_types=false`; types a previous run stored are not removed. Rejected while a decompilation is running: it runs the same pass itself once its output settles. Poll the type-suggestions status endpoint, which reports PENDING until then, and read the result from the type-suggestions endpoint. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Regenerate AI decompilation type suggestions
      * @param param the request object
      */
@@ -8862,7 +9342,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Applies user-provided name overrides to placeholder tokens in the decompilation. Requires write access to the analysis.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Applies user-provided name overrides to placeholder tokens in the decompilation. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Upsert variable/function name overrides
      * @param param the request object
      */
@@ -8871,7 +9351,7 @@ export class ObjectFunctionsAIDecompilationApi {
     }
 
     /**
-     * Applies user-provided name overrides to placeholder tokens in the decompilation. Requires write access to the analysis.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error
+     * Applies user-provided name overrides to placeholder tokens in the decompilation. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `500` [`INTERNAL_ERROR`](/errors/INTERNAL_ERROR) — Internal Server Error - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Upsert variable/function name overrides
      * @param param the request object
      */
@@ -9319,7 +9799,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Records an outgoing call edge from the given function to a callee.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Records an outgoing call edge from the given function to a callee. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Add a callee to a function
      * @param param the request object
      */
@@ -9328,7 +9808,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Records an outgoing call edge from the given function to a callee.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Records an outgoing call edge from the given function to a callee. Returns 409 until the analysis is Complete.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Add a callee to a function
      * @param param the request object
      */
@@ -9337,7 +9817,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Add a user-provided string to a function.
      * @param param the request object
      */
@@ -9346,7 +9826,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Attaches a user-provided string to a function at the given virtual address. The string is stored with source `USER` and complements strings discovered automatically during analysis. Requires write access to the analysis. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Add a user-provided string to a function.
      * @param param the request object
      */
@@ -9653,7 +10133,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Start function matching for an explicit set of functions
      * @param param the request object
      */
@@ -9662,7 +10142,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Dispatches the function-matching workflow against the provided function IDs. All IDs must belong to one analysis (400). An unknown or inaccessible ID fails the whole request (404). Returns immediately. Poll the status endpoint for progress; fetch results from the matches endpoint when status=COMPLETED. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Start function matching for an explicit set of functions
      * @param param the request object
      */
@@ -9671,7 +10151,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Accepts up to 25 raw function names and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
+     * Accepts up to 25 raw function names, 256 KiB in all, and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
      * Canonicalize a batch of function names
      * @param param the request object
      */
@@ -9680,7 +10160,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Accepts up to 25 raw function names and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
+     * Accepts up to 25 raw function names, 256 KiB in all, and returns their canonical forms in the same order. A name with no canonical form is returned unchanged.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed - `503` [`SERVICE_UNAVAILABLE`](/errors/SERVICE_UNAVAILABLE) — Service Unavailable
      * Canonicalize a batch of function names
      * @param param the request object
      */
@@ -9761,7 +10241,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Record feedback on a function.
      * @param param the request object
      */
@@ -9770,7 +10250,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Records how useful the caller found one kind of result for this function, with any context the client captured. Replaces any feedback they recorded previously. Returns 409 until the analysis is Complete.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
      * Record feedback on a function.
      * @param param the request object
      */
@@ -10201,6 +10681,49 @@ export interface InvestigationsApiV3DownloadInvestigationEvidenceRequest {
     evidenceId: number
 }
 
+export interface InvestigationsApiV3DownloadInvestigationExportRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3DownloadInvestigationExport
+     */
+    investigationId: number
+    /**
+     * Task ID returned by starting the export
+     * Defaults to: undefined
+     * @type string
+     * @memberof InvestigationsApiv3DownloadInvestigationExport
+     */
+    taskId: string
+}
+
+export interface InvestigationsApiV3ExtractInvestigationEvidenceRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3ExtractInvestigationEvidence
+     */
+    investigationId: number
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3ExtractInvestigationEvidence
+     */
+    evidenceId: number
+    /**
+     * 
+     * @type ExtractEvidenceInputBody
+     * @memberof InvestigationsApiv3ExtractInvestigationEvidence
+     */
+    extractEvidenceInputBody?: ExtractEvidenceInputBody
+}
+
 export interface InvestigationsApiV3GetInvestigationRequest {
     /**
      * 
@@ -10210,6 +10733,35 @@ export interface InvestigationsApiV3GetInvestigationRequest {
      * @memberof InvestigationsApiv3GetInvestigation
      */
     investigationId: number
+}
+
+export interface InvestigationsApiV3GetInvestigationEvidenceRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3GetInvestigationEvidence
+     */
+    investigationId: number
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3GetInvestigationEvidence
+     */
+    evidenceId: number
+}
+
+export interface InvestigationsApiV3GetInvestigationExportOperationRequest {
+    /**
+     * Task ID returned by starting the export
+     * Defaults to: undefined
+     * @type string
+     * @memberof InvestigationsApiv3GetInvestigationExportOperation
+     */
+    taskId: string
 }
 
 export interface InvestigationsApiV3GetInvestigationFindingRequest {
@@ -10313,6 +10865,34 @@ export interface InvestigationsApiV3ListInvestigationConversationsRequest {
      * @memberof InvestigationsApiv3ListInvestigationConversations
      */
     offset?: number
+}
+
+export interface InvestigationsApiV3ListInvestigationEventsRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3ListInvestigationEvents
+     */
+    investigationId: number
+    /**
+     * Return events with a seq greater than this. Pass the previous page\&#39;s next_after; 0 starts at the first event.
+     * Minimum: 0
+     * Defaults to: 0
+     * @type number
+     * @memberof InvestigationsApiv3ListInvestigationEvents
+     */
+    after?: number
+    /**
+     * Most events to return.
+     * Minimum: 1
+     * Maximum: 500
+     * Defaults to: 100
+     * @type number
+     * @memberof InvestigationsApiv3ListInvestigationEvents
+     */
+    limit?: number
 }
 
 export interface InvestigationsApiV3ListInvestigationEvidenceRequest {
@@ -10482,6 +11062,17 @@ export interface InvestigationsApiV3PatchInvestigationRequest {
     patchInvestigationInputBody: PatchInvestigationInputBody
 }
 
+export interface InvestigationsApiV3QueueInvestigationExportRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3QueueInvestigationExport
+     */
+    investigationId: number
+}
+
 export interface InvestigationsApiV3SetInvestigationBudgetRequest {
     /**
      * 
@@ -10517,6 +11108,15 @@ export interface InvestigationsApiV3UploadInvestigationEvidenceRequest {
     file: HttpFile
 }
 
+export interface InvestigationsApiV3WebsocketRequest {
+    /**
+     * 
+     * @type WSClientMessage
+     * @memberof InvestigationsApiv3Websocket
+     */
+    wSClientMessage?: WSClientMessage
+}
+
 export class ObjectInvestigationsApi {
     private api: ObservableInvestigationsApi
 
@@ -10525,7 +11125,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
      * Analyse a file held as evidence of an investigation.
      * @param param the request object
      */
@@ -10534,7 +11134,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. The server always adds an unpack attempt and uses the current model. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
+     * Creates a new analysis of a file held as evidence and records it on the same evidence, which keeps its ID, name, file and added time. Findings that cite the evidence keep citing it, and it is listed as the analysis while the analysis is active, and as the file again once the analysis is deleted. An unpack is always run too, and anything it unpacks is added as evidence under this one. The current model is used. The analysis is TEAM-scoped for an investigation shared with a team and PRIVATE otherwise, unless `analysis_scope` says otherwise. Credits and tier rules apply as on POST /v3/analyses. Only the owner can analyse evidence, and only evidence that is not already read as an analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large
      * Analyse a file held as evidence of an investigation.
      * @param param the request object
      */
@@ -10579,7 +11179,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Delete an investigation.
      * @param param the request object
      */
@@ -10588,7 +11188,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Deletes an investigation and its links to analyses. The analyses themselves are not deleted. Only the owner can delete an investigation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an investigation with its evidence, findings and conversations. The analyses it held are not deleted. Only the owner can delete an investigation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Delete an investigation.
      * @param param the request object
      */
@@ -10597,7 +11197,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Takes an analysis or file out of the investigation. The analysis and the file\'s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Remove a piece of evidence from an investigation.
      * @param param the request object
      */
@@ -10606,7 +11206,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Takes an analysis or file out of the investigation. The analysis and the file\'s stored content are not deleted. Findings that cite the evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Takes an analysis or file out of the investigation, together with any evidence derived from it, such as the files extracted from an archive. Analyses are not deleted. Findings that cite removed evidence are kept and no longer refer to it. Only the owner can remove evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Remove a piece of evidence from an investigation.
      * @param param the request object
      */
@@ -10615,7 +11215,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Streams the evidence\'s content as a zip protected with the password `infected`, holding one entry named after the file or the analysis\'s binary. A file can be downloaded by anyone who can see the investigation. An analysis\'s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the evidence\'s content as a zip protected with the password `infected`, holding one entry named after the file or the analysis\'s binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis\'s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Download a piece of evidence of an investigation.
      * @param param the request object
      */
@@ -10624,12 +11224,48 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Streams the evidence\'s content as a zip protected with the password `infected`, holding one entry named after the file or the analysis\'s binary. A file can be downloaded by anyone who can see the investigation. An analysis\'s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Streams the evidence\'s content as a zip protected with the password `infected`, holding one entry named after the file or the analysis\'s binary. Evidence that holds a file, analysed or not, can be downloaded by anyone who can see the investigation. Any other analysis\'s binary can only be downloaded by those who may download it from /v3/binaries/{binary_id}/download-zipped: its owner or an admin.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Download a piece of evidence of an investigation.
      * @param param the request object
      */
     public v3DownloadInvestigationEvidence(param: InvestigationsApiV3DownloadInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<void> {
         return this.api.v3DownloadInvestigationEvidence(param.investigationId, param.evidenceId,  options).toPromise();
+    }
+
+    /**
+     * Downloads a finished export as `investigation-{investigation_id}.zip`, protected with the password `infected`. Returns 404 if the export isn\'t finished, isn\'t yours or is no longer available; start the export again if it is gone.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Download an investigation export.
+     * @param param the request object
+     */
+    public v3DownloadInvestigationExportWithHttpInfo(param: InvestigationsApiV3DownloadInvestigationExportRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3DownloadInvestigationExportWithHttpInfo(param.investigationId, param.taskId,  options).toPromise();
+    }
+
+    /**
+     * Downloads a finished export as `investigation-{investigation_id}.zip`, protected with the password `infected`. Returns 404 if the export isn\'t finished, isn\'t yours or is no longer available; start the export again if it is gone.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Download an investigation export.
+     * @param param the request object
+     */
+    public v3DownloadInvestigationExport(param: InvestigationsApiV3DownloadInvestigationExportRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3DownloadInvestigationExport(param.investigationId, param.taskId,  options).toPromise();
+    }
+
+    /**
+     * Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence\'s `extraction_status` to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give `password` for an archive that needs one; without it, the archive is tried with no password and then with the password `infected`. When it ends, `extraction_status` says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with `can_extract` set.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Extract an archive held as evidence of an investigation.
+     * @param param the request object
+     */
+    public v3ExtractInvestigationEvidenceWithHttpInfo(param: InvestigationsApiV3ExtractInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3ExtractInvestigationEvidenceWithHttpInfo(param.investigationId, param.evidenceId, param.extractEvidenceInputBody,  options).toPromise();
+    }
+
+    /**
+     * Starts extracting a .zip, .7z, .rar, .tar, .tgz, .tar.gz, .tar.xz or .tar.bz2 archive held as evidence and returns at once, setting the evidence\'s `extraction_status` to EXTRACTING. Each file inside, including those in nested archives, is added as file evidence under the archive; files it already has are not added again. An archive with over 500 files, or a file over the evidence size limit, adds nothing and ends TOO_LARGE. Give `password` for an archive that needs one; without it, the archive is tried with no password and then with the password `infected`. When it ends, `extraction_status` says how it went and you receive an INVESTIGATION.EVIDENCE_UPDATED notification. An archive can be extracted again whatever its status, except while it is being extracted. Only the owner can extract evidence, and only evidence with `can_extract` set.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict
+     * Extract an archive held as evidence of an investigation.
+     * @param param the request object
+     */
+    public v3ExtractInvestigationEvidence(param: InvestigationsApiV3ExtractInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3ExtractInvestigationEvidence(param.investigationId, param.evidenceId, param.extractEvidenceInputBody,  options).toPromise();
     }
 
     /**
@@ -10648,6 +11284,42 @@ export class ObjectInvestigationsApi {
      */
     public v3GetInvestigation(param: InvestigationsApiV3GetInvestigationRequest, options?: ConfigurationOptions): Promise<GetInvestigationOutputBody> {
         return this.api.v3GetInvestigation(param.investigationId,  options).toPromise();
+    }
+
+    /**
+     * Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Get one piece of evidence of an investigation.
+     * @param param the request object
+     */
+    public v3GetInvestigationEvidenceWithHttpInfo(param: InvestigationsApiV3GetInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<HttpInfo<EvidenceBody>> {
+        return this.api.v3GetInvestigationEvidenceWithHttpInfo(param.investigationId, param.evidenceId,  options).toPromise();
+    }
+
+    /**
+     * Returns one analysis or file held as evidence by the investigation, as the evidence list shows it. Visible to anyone who can see the investigation. Evidence that holds only a deleted analysis is not found.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Get one piece of evidence of an investigation.
+     * @param param the request object
+     */
+    public v3GetInvestigationEvidence(param: InvestigationsApiV3GetInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<EvidenceBody> {
+        return this.api.v3GetInvestigationEvidence(param.investigationId, param.evidenceId,  options).toPromise();
+    }
+
+    /**
+     * Returns the state of an export you started. `done` is the only readiness signal: while false, poll again; once true, exactly one of `response` or `error` is set. Returns 404 for an export that isn\'t yours or is no longer available; start the export again in that case.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Get an investigation export operation.
+     * @param param the request object
+     */
+    public v3GetInvestigationExportOperationWithHttpInfo(param: InvestigationsApiV3GetInvestigationExportOperationRequest, options?: ConfigurationOptions): Promise<HttpInfo<OperationInvestigationExportMetadataInvestigationExportResult>> {
+        return this.api.v3GetInvestigationExportOperationWithHttpInfo(param.taskId,  options).toPromise();
+    }
+
+    /**
+     * Returns the state of an export you started. `done` is the only readiness signal: while false, poll again; once true, exactly one of `response` or `error` is set. Returns 404 for an export that isn\'t yours or is no longer available; start the export again in that case.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Get an investigation export operation.
+     * @param param the request object
+     */
+    public v3GetInvestigationExportOperation(param: InvestigationsApiV3GetInvestigationExportOperationRequest, options?: ConfigurationOptions): Promise<OperationInvestigationExportMetadataInvestigationExportResult> {
+        return this.api.v3GetInvestigationExportOperation(param.taskId,  options).toPromise();
     }
 
     /**
@@ -10702,6 +11374,24 @@ export class ObjectInvestigationsApi {
      */
     public v3ListInvestigationConversations(param: InvestigationsApiV3ListInvestigationConversationsRequest, options?: ConfigurationOptions): Promise<ListConversationsOutputBody> {
         return this.api.v3ListInvestigationConversations(param.investigationId, param.limit, param.offset,  options).toPromise();
+    }
+
+    /**
+     * Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can\'t see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * List an investigation\'s events.
+     * @param param the request object
+     */
+    public v3ListInvestigationEventsWithHttpInfo(param: InvestigationsApiV3ListInvestigationEventsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListEventsOutputBody>> {
+        return this.api.v3ListInvestigationEventsWithHttpInfo(param.investigationId, param.after, param.limit,  options).toPromise();
+    }
+
+    /**
+     * Lists the events of an investigation with a seq greater than after, in ascending seq. Events about analyses you can\'t see are left out, so seq can have gaps. Follow next_after to page through the rest; it is absent on the last page.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * List an investigation\'s events.
+     * @param param the request object
+     */
+    public v3ListInvestigationEvents(param: InvestigationsApiV3ListInvestigationEventsRequest, options?: ConfigurationOptions): Promise<ListEventsOutputBody> {
+        return this.api.v3ListInvestigationEvents(param.investigationId, param.after, param.limit,  options).toPromise();
     }
 
     /**
@@ -10795,6 +11485,24 @@ export class ObjectInvestigationsApi {
     }
 
     /**
+     * Starts preparing the investigation\'s export in the background and returns the operation to poll for it. The export is one zip protected with the password `infected`. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation\'s chats and a summary of them. Poll `GET /v3/{name}` with the returned operation\'s `name` until `done` is true, then download the zip from `GET /v3/investigations/{investigation_id}/export/{task_id}`. Starting again while your export of the investigation is still being prepared returns the same operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Start exporting an investigation.
+     * @param param the request object
+     */
+    public v3QueueInvestigationExportWithHttpInfo(param: InvestigationsApiV3QueueInvestigationExportRequest, options?: ConfigurationOptions): Promise<HttpInfo<OperationInvestigationExportMetadataInvestigationExportResult>> {
+        return this.api.v3QueueInvestigationExportWithHttpInfo(param.investigationId,  options).toPromise();
+    }
+
+    /**
+     * Starts preparing the investigation\'s export in the background and returns the operation to poll for it. The export is one zip protected with the password `infected`. It holds the evidence you can download, a PDF report for each analysis when your plan includes PDF reports, a transcript of each of the investigation\'s chats and a summary of them. Poll `GET /v3/{name}` with the returned operation\'s `name` until `done` is true, then download the zip from `GET /v3/investigations/{investigation_id}/export/{task_id}`. Starting again while your export of the investigation is still being prepared returns the same operation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Start exporting an investigation.
+     * @param param the request object
+     */
+    public v3QueueInvestigationExport(param: InvestigationsApiV3QueueInvestigationExportRequest, options?: ConfigurationOptions): Promise<OperationInvestigationExportMetadataInvestigationExportResult> {
+        return this.api.v3QueueInvestigationExport(param.investigationId,  options).toPromise();
+    }
+
+    /**
      * Sets the most credits the investigation may spend on its conversations and the agents run from it, or removes the limit with null. Once the budget is spent, no new message or agent run is started from the investigation; work already under way finishes, so spend can go a little past the budget. Only the owner can set the budget.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Set the budget of an investigation.
      * @param param the request object
@@ -10813,7 +11521,7 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file\'s SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with `can_extract` set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with `extraction_status` EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Upload a file as evidence of an investigation.
      * @param param the request object
      */
@@ -10822,12 +11530,30 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The server hashes the file and detects its media type. The same content can be added again, each time as new evidence. Only the owner can upload evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Adds one file of any type, up to 4 GiB, to the investigation as evidence named after the uploaded filename. The response gives the file\'s SHA-256 and media type. The same content can be added again, each time as new evidence. An archive with `can_extract` set starts extracting straight away, as with POST /v3/investigations/{investigation_id}/evidence/{evidence_id}/extract, and is returned with `extraction_status` EXTRACTING, or FAILED if its extraction could not start. Only the owner can upload evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `413` [`REQUEST_ENTITY_TOO_LARGE`](/errors/REQUEST_ENTITY_TOO_LARGE) — Request Entity Too Large - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Upload a file as evidence of an investigation.
      * @param param the request object
      */
     public v3UploadInvestigationEvidence(param: InvestigationsApiV3UploadInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<EvidenceBody> {
         return this.api.v3UploadInvestigationEvidence(param.investigationId, param.file,  options).toPromise();
+    }
+
+    /**
+     * Opens the caller\'s WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.  On connect the server sends `{\"type\":\"auth_success\"}`, then forwards the caller\'s notifications as they happen (`uuid`, `timestamp`, `event`, `data`). Neither is part of the documented unions.  `subscribe` sends every event of the investigation after `after_seq` in ascending seq, then `subscribed`, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+     * Open the WebSocket.
+     * @param param the request object
+     */
+    public v3WebsocketWithHttpInfo(param: InvestigationsApiV3WebsocketRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3WebsocketWithHttpInfo(param.wSClientMessage,  options).toPromise();
+    }
+
+    /**
+     * Opens the caller\'s WebSocket. This operation only documents the frames: the endpoint is a WebSocket upgrade, so the request body is the set of frames a client sends and the 101 response the set of frames the server sends about investigation subscriptions.  On connect the server sends `{\"type\":\"auth_success\"}`, then forwards the caller\'s notifications as they happen (`uuid`, `timestamp`, `event`, `data`). Neither is part of the documented unions.  `subscribe` sends every event of the investigation after `after_seq` in ascending seq, then `subscribed`, then each new event once as it happens. A connection holds at most 10 subscriptions. On reconnect, subscribe again with the last seq received.
+     * Open the WebSocket.
+     * @param param the request object
+     */
+    public v3Websocket(param: InvestigationsApiV3WebsocketRequest = {}, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3Websocket(param.wSClientMessage,  options).toPromise();
     }
 
 }

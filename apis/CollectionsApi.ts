@@ -25,6 +25,7 @@ import { CreateCollectionInputBody } from '../models/CreateCollectionInputBody';
 import { CreateCollectionOutputBody } from '../models/CreateCollectionOutputBody';
 import { Filters } from '../models/Filters';
 import { GetCollectionOutputBody } from '../models/GetCollectionOutputBody';
+import { ListAnalysesOutputBody } from '../models/ListAnalysesOutputBody';
 import { ListCollectionsOutputBody } from '../models/ListCollectionsOutputBody';
 import { Order } from '../models/Order';
 import { PatchCollectionBinariesInputBody } from '../models/PatchCollectionBinariesInputBody';
@@ -703,6 +704,146 @@ export class CollectionsApiRequestFactory extends BaseAPIRequestFactory {
         // Query Params
         if (binarySearchStr !== undefined) {
             requestContext.setQueryParam("binary_search_str", ObjectSerializer.serialize(binarySearchStr, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKey"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        // Apply auth methods
+        authMethod = _config.authMethods["bearerAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Returns a page of the analyses of the collection\'s binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List the analyses in a collection
+     * @param collectionId Collection ID
+     * @param searchTerm 
+     * @param analysisScope Leave empty to search your own, your team\&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to
+     * @param status 
+     * @param modelName 
+     * @param usernames 
+     * @param sha256Hash 
+     * @param binaryId Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort
+     * @param platform Restrict to binaries running on one of these operating-system platforms. Matches the uploader\&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter
+     * @param architecture Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter
+     * @param pageSize 
+     * @param nextPageToken Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination).
+     * @param orderBy 
+     * @param order 
+     */
+    public async v3ListCollectionAnalyses(collectionId: number, searchTerm?: string, analysisScope?: Array<'PRIVATE' | 'PUBLIC' | 'TEAM' | 'SHARED_WITH_ME'>, status?: Array<'Uploaded' | 'Queued' | 'Complete' | 'Error' | 'Processing'>, modelName?: Array<string>, usernames?: Array<string>, sha256Hash?: string, binaryId?: number, platform?: Array<'windows' | 'linux' | 'android'>, architecture?: Array<'x86_64' | 'x86_32' | 'arm_64'>, pageSize?: number, nextPageToken?: string, orderBy?: 'created' | 'binary_name' | 'binary_size', order?: 'ASC' | 'DESC', _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'collectionId' is not null or undefined
+        if (collectionId === null || collectionId === undefined) {
+            throw new RequiredError("CollectionsApi", "v3ListCollectionAnalyses", "collectionId");
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // Path Params
+        const localVarPath = '/v3/collections/{collection_id}/analyses'
+            .replace('{' + 'collection_id' + '}', encodeURIComponent(String(collectionId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (searchTerm !== undefined) {
+            requestContext.setQueryParam("search_term", ObjectSerializer.serialize(searchTerm, "string", ""));
+        }
+
+        // Query Params
+        if (analysisScope !== undefined) {
+            const serializedParams = ObjectSerializer.serialize(analysisScope, "Array<'PRIVATE' | 'PUBLIC' | 'TEAM' | 'SHARED_WITH_ME'>", "");
+            for (const serializedParam of serializedParams) {
+                requestContext.appendQueryParam("analysis_scope", serializedParam);
+            }
+        }
+
+        // Query Params
+        if (status !== undefined) {
+            const serializedParams = ObjectSerializer.serialize(status, "Array<'Uploaded' | 'Queued' | 'Complete' | 'Error' | 'Processing'>", "");
+            for (const serializedParam of serializedParams) {
+                requestContext.appendQueryParam("status", serializedParam);
+            }
+        }
+
+        // Query Params
+        if (modelName !== undefined) {
+            requestContext.setQueryParam("model_name", ObjectSerializer.serialize(modelName, "Array<string>", ""));
+        }
+
+        // Query Params
+        if (usernames !== undefined) {
+            requestContext.setQueryParam("usernames", ObjectSerializer.serialize(usernames, "Array<string>", ""));
+        }
+
+        // Query Params
+        if (sha256Hash !== undefined) {
+            requestContext.setQueryParam("sha256_hash", ObjectSerializer.serialize(sha256Hash, "string", ""));
+        }
+
+        // Query Params
+        if (binaryId !== undefined) {
+            requestContext.setQueryParam("binary_id", ObjectSerializer.serialize(binaryId, "number", "int64"));
+        }
+
+        // Query Params
+        if (platform !== undefined) {
+            requestContext.setQueryParam("platform", ObjectSerializer.serialize(platform, "Array<'windows' | 'linux' | 'android'>", ""));
+        }
+
+        // Query Params
+        if (architecture !== undefined) {
+            requestContext.setQueryParam("architecture", ObjectSerializer.serialize(architecture, "Array<'x86_64' | 'x86_32' | 'arm_64'>", ""));
+        }
+
+        // Query Params
+        if (pageSize !== undefined) {
+            requestContext.setQueryParam("page_size", ObjectSerializer.serialize(pageSize, "number", "int64"));
+        }
+
+        // Query Params
+        if (nextPageToken !== undefined) {
+            requestContext.setQueryParam("next_page_token", ObjectSerializer.serialize(nextPageToken, "string", ""));
+        }
+
+        // Query Params
+        if (orderBy !== undefined) {
+            requestContext.setQueryParam("order_by", ObjectSerializer.serialize(orderBy, "'created' | 'binary_name' | 'binary_size'", ""));
+        }
+
+        // Query Params
+        if (order !== undefined) {
+            requestContext.setQueryParam("order", ObjectSerializer.serialize(order, "'ASC' | 'DESC'", ""));
         }
 
 
@@ -1538,6 +1679,63 @@ export class CollectionsApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "GetCollectionOutputBody", ""
             ) as GetCollectionOutputBody;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to v3ListCollectionAnalyses
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async v3ListCollectionAnalysesWithHttpInfo(response: ResponseContext): Promise<HttpInfo<ListAnalysesOutputBody >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: ListAnalysesOutputBody = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ListAnalysesOutputBody", ""
+            ) as ListAnalysesOutputBody;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Bad Request", body, response.headers);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Not Found", body, response.headers);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Unprocessable Entity", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Internal Server Error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: ListAnalysesOutputBody = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ListAnalysesOutputBody", ""
+            ) as ListAnalysesOutputBody;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

@@ -18,7 +18,7 @@ export class AnalyseEvidenceRequest {
     */
     'analysisScope'?: AnalyseEvidenceRequestAnalysisScopeEnum;
     /**
-    * Operations to run on the file. Leave out static-analysis to only run it in the sandbox. The server always adds an unpack attempt. Each operation\'s prerequisites must also be requested.
+    * Operations to run on the file. Leave out static-analysis to only run it in the sandbox. An unpack is always run too. Each operation\'s prerequisites must also be requested.
     */
     'operations': Array<AnalyseEvidenceOperation>;
 

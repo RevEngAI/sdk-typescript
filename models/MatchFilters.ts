@@ -33,6 +33,10 @@ export class MatchFilters {
     */
     'debugTypes'?: Array<string | null> | null;
     /**
+    * Restrict the candidate pool to functions in any of these function groups of yours. A group that is empty, missing or not yours matches nothing. A request with function groups is never served from an earlier run.
+    */
+    'functionGroupIds'?: Array<number> | null;
+    /**
     * Restrict the candidate pool to these function IDs.
     */
     'functionIds'?: Array<number> | null;
@@ -83,6 +87,12 @@ export class MatchFilters {
             "baseName": "debug_types",
             "type": "Array<string | null>",
             "format": ""
+        },
+        {
+            "name": "functionGroupIds",
+            "baseName": "function_group_ids",
+            "type": "Array<number>",
+            "format": "int64"
         },
         {
             "name": "functionIds",

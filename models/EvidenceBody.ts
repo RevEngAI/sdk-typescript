@@ -18,6 +18,10 @@ export class EvidenceBody {
     */
     'analysisId'?: number;
     /**
+    * Whether the file is an archive that can be extracted into its files. Describes the file only, not the reader\'s access. Set whenever the evidence holds a file.
+    */
+    'canExtract'?: boolean;
+    /**
     * Whether the file\'s format can be run in the Windows sandbox. Describes the file only, not the reader\'s plan or access. Set for a file in the evidence list that is not being read as an analysis.
     */
     'canSandboxAnalyse'?: boolean;
@@ -28,6 +32,10 @@ export class EvidenceBody {
     'evidenceId': number;
     'evidenceType': EvidenceBodyEvidenceTypeEnum;
     /**
+    * How the latest extraction of the archive went: EXTRACTING while it runs, EXTRACTED once its files are added, or why it stopped: PASSWORD_REQUIRED (no password opened it), UNSUPPORTED (not an archive that can be read), TOO_LARGE (over 500 files, a file over the evidence size limit, or too large once unpacked), each adding no files, or FAILED, which may have added some. Set once the archive has started extracting.
+    */
+    'extractionStatus'?: EvidenceBodyExtractionStatusEnum;
+    /**
     * Media type of the file. Set whenever the evidence holds a file.
     */
     'mime'?: string;
@@ -35,6 +43,14 @@ export class EvidenceBody {
     * The name a file was added under, which it keeps once analysed, or else the binary\'s name for an analysis.
     */
     'name': string;
+    /**
+    * The evidence this was derived from, in the same investigation. Set only for derived evidence.
+    */
+    'parentEvidenceId'?: number;
+    /**
+    * How it was derived from its parent. Set whenever parent_evidence_id is.
+    */
+    'relationKind'?: EvidenceBodyRelationKindEnum;
     /**
     * SHA-256 of the file. Set whenever the evidence holds a file.
     */
@@ -62,6 +78,12 @@ export class EvidenceBody {
             "format": "int64"
         },
         {
+            "name": "canExtract",
+            "baseName": "can_extract",
+            "type": "boolean",
+            "format": ""
+        },
+        {
             "name": "canSandboxAnalyse",
             "baseName": "can_sandbox_analyse",
             "type": "boolean",
@@ -86,6 +108,12 @@ export class EvidenceBody {
             "format": ""
         },
         {
+            "name": "extractionStatus",
+            "baseName": "extraction_status",
+            "type": "EvidenceBodyExtractionStatusEnum",
+            "format": ""
+        },
+        {
             "name": "mime",
             "baseName": "mime",
             "type": "string",
@@ -95,6 +123,18 @@ export class EvidenceBody {
             "name": "name",
             "baseName": "name",
             "type": "string",
+            "format": ""
+        },
+        {
+            "name": "parentEvidenceId",
+            "baseName": "parent_evidence_id",
+            "type": "number",
+            "format": "int64"
+        },
+        {
+            "name": "relationKind",
+            "baseName": "relation_kind",
+            "type": "EvidenceBodyRelationKindEnum",
             "format": ""
         },
         {
@@ -121,6 +161,22 @@ export class EvidenceBody {
 export enum EvidenceBodyEvidenceTypeEnum {
     Analysis = 'ANALYSIS',
     File = 'FILE',
+    UnknownDefaultOpenApi = '11184809'
+}
+export enum EvidenceBodyExtractionStatusEnum {
+    Extracting = 'EXTRACTING',
+    Extracted = 'EXTRACTED',
+    PasswordRequired = 'PASSWORD_REQUIRED',
+    Unsupported = 'UNSUPPORTED',
+    TooLarge = 'TOO_LARGE',
+    Failed = 'FAILED',
+    UnknownDefaultOpenApi = '11184809'
+}
+export enum EvidenceBodyRelationKindEnum {
+    Unpacked = 'UNPACKED',
+    ArchiveMember = 'ARCHIVE_MEMBER',
+    SandboxDropped = 'SANDBOX_DROPPED',
+    SandboxMemdump = 'SANDBOX_MEMDUMP',
     UnknownDefaultOpenApi = '11184809'
 }
 

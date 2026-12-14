@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**v3CreateCollection**](CollectionsApi.md#v3CreateCollection) | **POST** /v3/collections | Create a collection.
 [**v3DeleteCollection**](CollectionsApi.md#v3DeleteCollection) | **DELETE** /v3/collections/{collection_id} | Delete a collection.
 [**v3GetCollection**](CollectionsApi.md#v3GetCollection) | **GET** /v3/collections/{collection_id} | Get a collection.
+[**v3ListCollectionAnalyses**](CollectionsApi.md#v3ListCollectionAnalyses) | **GET** /v3/collections/{collection_id}/analyses | List the analyses in a collection
 [**v3ListCollections**](CollectionsApi.md#v3ListCollections) | **GET** /v3/collections | List collections.
 [**v3PatchCollection**](CollectionsApi.md#v3PatchCollection) | **PATCH** /v3/collections/{collection_id} | Update a collection.
 [**v3PatchCollectionBinaries**](CollectionsApi.md#v3PatchCollectionBinaries) | **PATCH** /v3/collections/{collection_id}/binaries | Replace the binaries in a collection.
@@ -716,6 +717,114 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**404** | Not Found |  -  |
+**422** | Unprocessable Entity |  -  |
+**500** | Internal Server Error |  -  |
+
+[[Back to top]](#) [[Back to API list]](README.md#documentation-for-api-endpoints) [[Back to Model list]](README.md#documentation-for-models) [[Back to README]](README.md)
+
+# **v3ListCollectionAnalyses**
+> ListAnalysesOutputBody v3ListCollectionAnalyses()
+
+Returns a page of the analyses of the collection\'s binaries, in the same shape and with the same filters, ordering and pagination as `GET /v3/analyses`. Only analyses the caller could list there are returned. Returns 404 when the collection does not exist or the caller cannot read it.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+
+### Example
+
+
+```typescript
+import { createConfiguration, CollectionsApi } from '@revengai/sdk';
+import type { CollectionsApiV3ListCollectionAnalysesRequest } from '@revengai/sdk';
+
+const configuration = createConfiguration();
+const apiInstance = new CollectionsApi(configuration);
+
+const request: CollectionsApiV3ListCollectionAnalysesRequest = {
+    // Collection ID
+  collectionId: 1,
+  
+  searchTerm: "search_term_example",
+    // Leave empty to search your own, your team\'s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to (optional)
+  analysisScope: [
+    "PRIVATE",
+  ],
+  
+  status: [
+    "Uploaded",
+  ],
+  
+  modelName: [
+    "model_name_example",
+  ],
+  
+  usernames: [
+    "usernames_example",
+  ],
+  
+  sha256Hash: "sha256_hash_example",
+    // Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort (optional)
+  binaryId: 1,
+    // Restrict to binaries running on one of these operating-system platforms. Matches the uploader\'s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter (optional)
+  platform: [
+    "windows",
+  ],
+    // Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter (optional)
+  architecture: [
+    "x86_64",
+  ],
+  
+  pageSize: 20,
+    // Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). (optional)
+  nextPageToken: "next_page_token_example",
+  
+  orderBy: "created",
+  
+  order: "DESC",
+};
+
+const data = await apiInstance.v3ListCollectionAnalyses(request);
+console.log('API called successfully. Returned data:', data);
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collectionId** | [**number**] | Collection ID | defaults to undefined
+ **searchTerm** | [**string**] |  | (optional) defaults to undefined
+ **analysisScope** | **Array<&#39;PRIVATE&#39; &#124; &#39;PUBLIC&#39; &#124; &#39;TEAM&#39; &#124; &#39;SHARED_WITH_ME&#39; &#124; &#39;11184809&#39;>** | Leave empty to search your own, your team\&#39;s, all public analyses and those shared with you. SHARED_WITH_ME restricts to analyses another user or team gave you access to | (optional) defaults to undefined
+ **status** | **Array<&#39;Uploaded&#39; &#124; &#39;Queued&#39; &#124; &#39;Complete&#39; &#124; &#39;Error&#39; &#124; &#39;Processing&#39; &#124; &#39;11184809&#39;>** |  | (optional) defaults to undefined
+ **modelName** | **Array&lt;string&gt;** |  | (optional) defaults to undefined
+ **usernames** | **Array&lt;string&gt;** |  | (optional) defaults to undefined
+ **sha256Hash** | [**string**] |  | (optional) defaults to undefined
+ **binaryId** | [**number**] | Restrict to analyses of this binary. A binary can carry more than one analysis; they are returned newest first under the default sort | (optional) defaults to undefined
+ **platform** | **Array<&#39;windows&#39; &#124; &#39;linux&#39; &#124; &#39;android&#39; &#124; &#39;11184809&#39;>** | Restrict to binaries running on one of these operating-system platforms. Matches the uploader\&#39;s override when they set one, the detected platform otherwise; a binary with neither is never matched. Leave empty for no filter | (optional) defaults to undefined
+ **architecture** | **Array<&#39;x86_64&#39; &#124; &#39;x86_32&#39; &#124; &#39;arm_64&#39; &#124; &#39;11184809&#39;>** | Restrict to binaries built for one of these instruction-set architectures. Resolved the same way as platform. Leave empty for no filter | (optional) defaults to undefined
+ **pageSize** | [**number**] |  | (optional) defaults to 20
+ **nextPageToken** | [**string**] | Forward-pagination cursor from a prior response. When set, order_by/order are taken from the token (the sort cannot change mid-pagination). | (optional) defaults to undefined
+ **orderBy** | [**&#39;created&#39; | &#39;binary_name&#39; | &#39;binary_size&#39;**]**Array<&#39;created&#39; &#124; &#39;binary_name&#39; &#124; &#39;binary_size&#39; &#124; &#39;11184809&#39;>** |  | (optional) defaults to 'created'
+ **order** | [**&#39;ASC&#39; | &#39;DESC&#39;**]**Array<&#39;ASC&#39; &#124; &#39;DESC&#39; &#124; &#39;11184809&#39;>** |  | (optional) defaults to 'DESC'
+
+
+### Return type
+
+**ListAnalysesOutputBody**
+
+### Authorization
+
+[APIKey](README.md#APIKey), [bearerAuth](README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**400** | Bad Request |  -  |
 **404** | Not Found |  -  |
 **422** | Unprocessable Entity |  -  |
 **500** | Internal Server Error |  -  |

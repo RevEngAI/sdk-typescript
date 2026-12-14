@@ -9,14 +9,14 @@
  * Do not edit the class manually.
  */
 
-import { GlobalHistoryEntry } from '../models/GlobalHistoryEntry';
+import { GlobalVariableVersion } from '../models/GlobalVariableVersion';
 import { HttpFile } from '../http/http';
 
 export class GetGlobalHistoryOutputBody {
     /**
-    * Replaced values, oldest first.
+    * Every version of the global, newest first. The first element is the current value, so the list is never empty; a global that has never been edited has that one element only.
     */
-    'history': Array<GlobalHistoryEntry> | null;
+    'versions': Array<GlobalVariableVersion>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -24,9 +24,9 @@ export class GetGlobalHistoryOutputBody {
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
         {
-            "name": "history",
-            "baseName": "history",
-            "type": "Array<GlobalHistoryEntry>",
+            "name": "versions",
+            "baseName": "versions",
+            "type": "Array<GlobalVariableVersion>",
             "format": ""
         }    ];
 

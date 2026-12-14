@@ -100,6 +100,7 @@ export enum StatusCodeEnum {
     InternalIssuer = 'INTERNAL_ISSUER',
     InvalidConversationId = 'INVALID_CONVERSATION_ID',
     InvalidCredentials = 'INVALID_CREDENTIALS',
+    InvalidEmailDomain = 'INVALID_EMAIL_DOMAIN',
     InvalidInviteCode = 'INVALID_INVITE_CODE',
     InvalidResetCode = 'INVALID_RESET_CODE',
     InvestigationBudgetSpent = 'INVESTIGATION_BUDGET_SPENT',
