@@ -212,7 +212,7 @@ console.log('API called successfully. Returned data:', data);
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **analysisId** | [**number**] | Analysis ID | defaults to undefined
- **type** | [**&#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39;**]**Array<&#39;function-matching&#39; &#124; &#39;agent-triage&#39; &#124; &#39;agent-capabilities&#39; &#124; &#39;agent-report-analysis&#39; &#124; &#39;agent-remediation&#39; &#124; &#39;agent-protocols&#39; &#124; &#39;agent-secrets&#39; &#124; &#39;agent-cryptography&#39; &#124; &#39;11184809&#39;>** | What the feedback is about | defaults to undefined
+ **type** | [**&#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39; | &#39;agent-fileio&#39;**]**Array<&#39;function-matching&#39; &#124; &#39;agent-triage&#39; &#124; &#39;agent-capabilities&#39; &#124; &#39;agent-report-analysis&#39; &#124; &#39;agent-remediation&#39; &#124; &#39;agent-protocols&#39; &#124; &#39;agent-secrets&#39; &#124; &#39;agent-cryptography&#39; &#124; &#39;agent-fileio&#39; &#124; &#39;11184809&#39;>** | What the feedback is about | defaults to undefined
 
 
 ### Return type
@@ -449,7 +449,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **feedbackSubmission** | **FeedbackSubmission**|  |
  **analysisId** | [**number**] | Analysis ID | defaults to undefined
- **type** | [**&#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39;**]**Array<&#39;function-matching&#39; &#124; &#39;agent-triage&#39; &#124; &#39;agent-capabilities&#39; &#124; &#39;agent-report-analysis&#39; &#124; &#39;agent-remediation&#39; &#124; &#39;agent-protocols&#39; &#124; &#39;agent-secrets&#39; &#124; &#39;agent-cryptography&#39; &#124; &#39;11184809&#39;>** | What the feedback is about | defaults to undefined
+ **type** | [**&#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39; | &#39;agent-fileio&#39;**]**Array<&#39;function-matching&#39; &#124; &#39;agent-triage&#39; &#124; &#39;agent-capabilities&#39; &#124; &#39;agent-report-analysis&#39; &#124; &#39;agent-remediation&#39; &#124; &#39;agent-protocols&#39; &#124; &#39;agent-secrets&#39; &#124; &#39;agent-cryptography&#39; &#124; &#39;agent-fileio&#39; &#124; &#39;11184809&#39;>** | What the feedback is about | defaults to undefined
 
 
 ### Return type

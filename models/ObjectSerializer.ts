@@ -8,9 +8,11 @@ export * from '../models/AccessRuleBody';
 export * from '../models/ActivityBody';
 export * from '../models/AddCalleeInputBody';
 export * from '../models/AddCollectionBinariesInputBody';
+export * from '../models/AddIOCInputBody';
 export * from '../models/AddIssuerDomainInputBody';
 export * from '../models/AddOwnerInputBody';
 export * from '../models/AddTeamMemberInputBody';
+export * from '../models/AddTrialMembersInputBody';
 export * from '../models/AddUserStringInputBody';
 export * from '../models/AddUserStringToFunctionInputBody';
 export * from '../models/AdditionalDetailsStatusResponse';
@@ -28,6 +30,7 @@ export * from '../models/AgentRunUpdatedEvent';
 export * from '../models/AgentStatusCountsBody';
 export * from '../models/AgentWorkflowUsageOutputBody';
 export * from '../models/AiDecompilationRating';
+export * from '../models/AllAnalysesRecordBody';
 export * from '../models/AnalyseEvidenceOperation';
 export * from '../models/AnalyseEvidenceRequest';
 export * from '../models/AnalysisAccessBody';
@@ -49,6 +52,7 @@ export * from '../models/AnalysisDetailResponse';
 export * from '../models/AnalysisFunctionEntry';
 export * from '../models/AnalysisFunctionMapping';
 export * from '../models/AnalysisFunctionsList';
+export * from '../models/AnalysisIOC';
 export * from '../models/AnalysisLogEntry';
 export * from '../models/AnalysisLogMessage';
 export * from '../models/AnalysisLogs';
@@ -186,6 +190,18 @@ export * from '../models/CapabilitiesResult';
 export * from '../models/Capability';
 export * from '../models/CapabilityEntry';
 export * from '../models/CapabilityImplementation';
+export * from '../models/ChangeTrialEndsAtInputBody';
+export * from '../models/ChatDelta';
+export * from '../models/ChatMessageData';
+export * from '../models/ChatMessageEvent';
+export * from '../models/ChatRunData';
+export * from '../models/ChatRunEvent';
+export * from '../models/ChatToolCallData';
+export * from '../models/ChatToolCallEvent';
+export * from '../models/ChatToolConfirmationData';
+export * from '../models/ChatToolConfirmationEvent';
+export * from '../models/ChatToolResultData';
+export * from '../models/ChatToolResultEvent';
 export * from '../models/ChildBinariesResponse';
 export * from '../models/CodeSignatureModel';
 export * from '../models/CollectionBinariesUpdateRequest';
@@ -340,12 +356,20 @@ export * from '../models/EventTOOLCALLEND';
 export * from '../models/EventTOOLCALLPROGRESS';
 export * from '../models/EventTOOLCALLRESULT';
 export * from '../models/EventTOOLCALLSTART';
+export * from '../models/EventTOOLCONFIRMATIONANSWERED';
 export * from '../models/EventTOOLCONFIRMATIONREQUIRED';
 export * from '../models/EventTypesApplied';
 export * from '../models/EventTypesSuggested';
 export * from '../models/EventWarning';
+export * from '../models/EvidenceAddedEvent';
+export * from '../models/EvidenceAnalysisAttachedEvent';
 export * from '../models/EvidenceBody';
 export * from '../models/EvidenceEffect';
+export * from '../models/EvidenceExtractionChangedData';
+export * from '../models/EvidenceExtractionChangedEvent';
+export * from '../models/EvidenceRemovedEvent';
+export * from '../models/EvidenceRenamedData';
+export * from '../models/EvidenceRenamedEvent';
 export * from '../models/EvidenceSandboxConfig';
 export * from '../models/EvidenceStrength';
 export * from '../models/Example';
@@ -380,6 +404,8 @@ export * from '../models/FilesystemScanResult';
 export * from '../models/FilesystemVerification';
 export * from '../models/Filters';
 export * from '../models/Finding';
+export * from '../models/FindingAddedData';
+export * from '../models/FindingAddedEvent';
 export * from '../models/FindingBody';
 export * from '../models/FindingCountsBody';
 export * from '../models/FindingEvidenceInner';
@@ -496,6 +522,7 @@ export * from '../models/Library';
 export * from '../models/LineAttributionsData';
 export * from '../models/ListAccessRulesOutputBody';
 export * from '../models/ListAgentRunsOutputBody';
+export * from '../models/ListAllAnalysesOutputBody';
 export * from '../models/ListAnalysesOutputBody';
 export * from '../models/ListAnalysisDataTypesOutputBody';
 export * from '../models/ListAnalysisFunctionsOutputBody';
@@ -516,6 +543,7 @@ export * from '../models/ListFunctionGroupsOutputBody';
 export * from '../models/ListFunctionSignaturesOutputBody';
 export * from '../models/ListFunctionStringsOutputBody';
 export * from '../models/ListGlobalFunctionsOutputBody';
+export * from '../models/ListIOCsOutputBody';
 export * from '../models/ListImportedFunctionsOutputBody';
 export * from '../models/ListInvestigationsOutputBody';
 export * from '../models/ListLibrariesOutputBody';
@@ -528,8 +556,11 @@ export * from '../models/ListSpendOutputBody';
 export * from '../models/ListTeamsOutputBody';
 export * from '../models/ListTopFamiliesOutputBody';
 export * from '../models/ListTopLibrariesOutputBody';
+export * from '../models/ListTrialsOutputBody';
 export * from '../models/ListUserCreditTransactionsOutputBody';
 export * from '../models/ListUsersOutputBody';
+export * from '../models/ListedTeam';
+export * from '../models/LiveMessage';
 export * from '../models/LocationOutputBody';
 export * from '../models/Logs';
 export * from '../models/LookupAnalysisByBinaryIDOutputBody';
@@ -604,6 +635,7 @@ export * from '../models/PatchCollectionOutputBody';
 export * from '../models/PatchCollectionTagsInputBody';
 export * from '../models/PatchCollectionTagsOutputBody';
 export * from '../models/PatchCommentBody';
+export * from '../models/PatchEvidenceInputBody';
 export * from '../models/PatchInvestigationInputBody';
 export * from '../models/PcapBodyInfo';
 export * from '../models/Permissions';
@@ -687,6 +719,8 @@ export * from '../models/SSOProvider';
 export * from '../models/SSOProvidersOutputBody';
 export * from '../models/SandboxConfig';
 export * from '../models/SandboxOptions';
+export * from '../models/SandboxRunUpdatedData';
+export * from '../models/SandboxRunUpdatedEvent';
 export * from '../models/SandboxStartMethod';
 export * from '../models/SandboxTimeout';
 export * from '../models/ScheduledTaskEntry';
@@ -738,11 +772,13 @@ export * from '../models/SseEventToolCallEndData';
 export * from '../models/SseEventToolCallProgressData';
 export * from '../models/SseEventToolCallResultData';
 export * from '../models/SseEventToolCallStartData';
+export * from '../models/SseEventToolConfirmationAnsweredData';
 export * from '../models/SseEventToolConfirmationRequiredData';
 export * from '../models/StartBatchMatchingInputBody';
 export * from '../models/StartMatchingForAnalysisInputBody';
 export * from '../models/StartMatchingForFunctionsInputBody';
 export * from '../models/StartMatchingOutputBody';
+export * from '../models/StartTrialInputBody';
 export * from '../models/StartupInfo';
 export * from '../models/Status';
 export * from '../models/StatusBody';
@@ -799,6 +835,7 @@ export * from '../models/ToolCallEndData';
 export * from '../models/ToolCallProgressData';
 export * from '../models/ToolCallResultData';
 export * from '../models/ToolCallStartData';
+export * from '../models/ToolConfirmationAnsweredData';
 export * from '../models/ToolConfirmationRequiredData';
 export * from '../models/TopFamily';
 export * from '../models/TraceTruncationResult';
@@ -806,6 +843,10 @@ export * from '../models/TriageFunction';
 export * from '../models/TriageFunctionResponse';
 export * from '../models/TriageReportResponse';
 export * from '../models/TriageResult';
+export * from '../models/Trial';
+export * from '../models/TrialMember';
+export * from '../models/TrialSummary';
+export * from '../models/TrialWithMembers';
 export * from '../models/TriggerCryptoScanInputBody';
 export * from '../models/TriggerExecutionExplainInputBody';
 export * from '../models/TriggerExecutionScanInputBody';
@@ -836,6 +877,7 @@ export * from '../models/UpdateDataTypeEntry';
 export * from '../models/UpdateEnumDataType';
 export * from '../models/UpdateFunctionDataType';
 export * from '../models/UpdateFunctionSignatureInputBody';
+export * from '../models/UpdateIOCInputBody';
 export * from '../models/UpdateIssuerInputBody';
 export * from '../models/UpdateOrganisationInputBody';
 export * from '../models/UpdatePasswordInputBody';
@@ -890,9 +932,11 @@ import { AccessRuleBody, AccessRuleBodyPermissionEnum       } from '../models/Ac
 import { ActivityBody, ActivityBodyActionsEnum  , ActivityBodyActivityScopeEnum    , ActivityBodySourcesEnum    } from '../models/ActivityBody';
 import { AddCalleeInputBody } from '../models/AddCalleeInputBody';
 import { AddCollectionBinariesInputBody } from '../models/AddCollectionBinariesInputBody';
+import { AddIOCInputBody } from '../models/AddIOCInputBody';
 import { AddIssuerDomainInputBody } from '../models/AddIssuerDomainInputBody';
 import { AddOwnerInputBody } from '../models/AddOwnerInputBody';
 import { AddTeamMemberInputBody } from '../models/AddTeamMemberInputBody';
+import { AddTrialMembersInputBody } from '../models/AddTrialMembersInputBody';
 import { AddUserStringInputBody } from '../models/AddUserStringInputBody';
 import { AddUserStringToFunctionInputBody } from '../models/AddUserStringToFunctionInputBody';
 import { AdditionalDetailsStatusResponse } from '../models/AdditionalDetailsStatusResponse';
@@ -905,11 +949,12 @@ import { AgentRunUpdateAgent  , AgentRunUpdateAgentStateEnum   } from '../models
 import { AgentRunUpdateCard } from '../models/AgentRunUpdateCard';
 import { AgentRunUpdateData } from '../models/AgentRunUpdateData';
 import { AgentRunUpdateIOC } from '../models/AgentRunUpdateIOC';
-import { AgentRunUpdatedData , AgentRunUpdatedDataNewEnum  , AgentRunUpdatedDataOldEnum    } from '../models/AgentRunUpdatedData';
+import { AgentRunUpdatedData , AgentRunUpdatedDataStatusEnum    } from '../models/AgentRunUpdatedData';
 import { AgentRunUpdatedEvent       , AgentRunUpdatedEventTypeEnum   } from '../models/AgentRunUpdatedEvent';
 import { AgentStatusCountsBody } from '../models/AgentStatusCountsBody';
 import { AgentWorkflowUsageOutputBody } from '../models/AgentWorkflowUsageOutputBody';
 import { AiDecompilationRating } from '../models/AiDecompilationRating';
+import { AllAnalysesRecordBody , AllAnalysesRecordBodyAnalysisScopeEnum                          } from '../models/AllAnalysesRecordBody';
 import { AnalyseEvidenceOperation , AnalyseEvidenceOperationOperationEnum   } from '../models/AnalyseEvidenceOperation';
 import { AnalyseEvidenceRequest, AnalyseEvidenceRequestAnalysisScopeEnum    } from '../models/AnalyseEvidenceRequest';
 import { AnalysisAccessBody } from '../models/AnalysisAccessBody';
@@ -931,6 +976,7 @@ import { AnalysisDetailResponse } from '../models/AnalysisDetailResponse';
 import { AnalysisFunctionEntry } from '../models/AnalysisFunctionEntry';
 import { AnalysisFunctionMapping } from '../models/AnalysisFunctionMapping';
 import { AnalysisFunctionsList } from '../models/AnalysisFunctionsList';
+import { AnalysisIOC     , AnalysisIOCSourceTypeEnum     } from '../models/AnalysisIOC';
 import { AnalysisLogEntry, AnalysisLogEntryLevelEnum      } from '../models/AnalysisLogEntry';
 import { AnalysisLogMessage } from '../models/AnalysisLogMessage';
 import { AnalysisLogs } from '../models/AnalysisLogs';
@@ -1068,6 +1114,18 @@ import { CapabilitiesResult } from '../models/CapabilitiesResult';
 import { Capability } from '../models/Capability';
 import { CapabilityEntry } from '../models/CapabilityEntry';
 import { CapabilityImplementation     , CapabilityImplementationTypeEnum   } from '../models/CapabilityImplementation';
+import { ChangeTrialEndsAtInputBody } from '../models/ChangeTrialEndsAtInputBody';
+import { ChatDelta } from '../models/ChatDelta';
+import { ChatMessageData , ChatMessageDataRoleEnum    } from '../models/ChatMessageData';
+import { ChatMessageEvent       , ChatMessageEventTypeEnum   } from '../models/ChatMessageEvent';
+import { ChatRunData , ChatRunDataStateEnum   } from '../models/ChatRunData';
+import { ChatRunEvent       , ChatRunEventTypeEnum   } from '../models/ChatRunEvent';
+import { ChatToolCallData } from '../models/ChatToolCallData';
+import { ChatToolCallEvent       , ChatToolCallEventTypeEnum   } from '../models/ChatToolCallEvent';
+import { ChatToolConfirmationData , ChatToolConfirmationDataStateEnum    } from '../models/ChatToolConfirmationData';
+import { ChatToolConfirmationEvent       , ChatToolConfirmationEventTypeEnum   } from '../models/ChatToolConfirmationEvent';
+import { ChatToolResultData } from '../models/ChatToolResultData';
+import { ChatToolResultEvent       , ChatToolResultEventTypeEnum   } from '../models/ChatToolResultEvent';
 import { ChildBinariesResponse } from '../models/ChildBinariesResponse';
 import { CodeSignatureModel } from '../models/CodeSignatureModel';
 import { CollectionBinariesUpdateRequest } from '../models/CollectionBinariesUpdateRequest';
@@ -1135,7 +1193,7 @@ import { CreateURLResponse } from '../models/CreateURLResponse';
 import { CreateUnionDataType , CreateUnionDataTypeKindEnum      } from '../models/CreateUnionDataType';
 import { CreateUnknownDataType, CreateUnknownDataTypeKindEnum      } from '../models/CreateUnknownDataType';
 import { CreateUserInputBody     , CreateUserInputBodyRoleEnum   , CreateUserInputBodyTierEnum     } from '../models/CreateUserInputBody';
-import { CreditTransactionBody       , CreditTransactionBodyDirectionEnum  , CreditTransactionBodyKindEnum       } from '../models/CreditTransactionBody';
+import { CreditTransactionBody        , CreditTransactionBodyDirectionEnum  , CreditTransactionBodyKindEnum       } from '../models/CreditTransactionBody';
 import { CryptoCall , CryptoCallCategoryEnum  , CryptoCallHowEnum  , CryptoCallLibraryEnum    } from '../models/CryptoCall';
 import { CryptoDirectMatch, CryptoDirectMatchCategoryEnum  , CryptoDirectMatchHowEnum  , CryptoDirectMatchLibraryEnum    } from '../models/CryptoDirectMatch';
 import { CryptoExplainMetadata , CryptoExplainMetadataStatusEnum   } from '../models/CryptoExplainMetadata';
@@ -1194,7 +1252,7 @@ import { ErrorMessage, ErrorMessageCodeEnum   , ErrorMessageTypeEnum   } from '.
 import { ErrorModel } from '../models/ErrorModel';
 import { Event      , EventTypeEnum   } from '../models/Event';
 import { EventAGENTRUNUPDATE , EventAGENTRUNUPDATEEventEnum     } from '../models/EventAGENTRUNUPDATE';
-import { EventActorBody, EventActorBodyKindEnum     } from '../models/EventActorBody';
+import { EventActorBody, EventActorBodyKindEnum      } from '../models/EventActorBody';
 import { EventAttemptFailed , EventAttemptFailedEventEnum     } from '../models/EventAttemptFailed';
 import { EventAttemptStarted , EventAttemptStartedEventEnum     } from '../models/EventAttemptStarted';
 import { EventCONTEXTCOMPACTED , EventCONTEXTCOMPACTEDEventEnum     } from '../models/EventCONTEXTCOMPACTED';
@@ -1222,12 +1280,20 @@ import { EventTOOLCALLEND , EventTOOLCALLENDEventEnum     } from '../models/Even
 import { EventTOOLCALLPROGRESS , EventTOOLCALLPROGRESSEventEnum     } from '../models/EventTOOLCALLPROGRESS';
 import { EventTOOLCALLRESULT , EventTOOLCALLRESULTEventEnum     } from '../models/EventTOOLCALLRESULT';
 import { EventTOOLCALLSTART , EventTOOLCALLSTARTEventEnum     } from '../models/EventTOOLCALLSTART';
+import { EventTOOLCONFIRMATIONANSWERED , EventTOOLCONFIRMATIONANSWEREDEventEnum     } from '../models/EventTOOLCONFIRMATIONANSWERED';
 import { EventTOOLCONFIRMATIONREQUIRED , EventTOOLCONFIRMATIONREQUIREDEventEnum     } from '../models/EventTOOLCONFIRMATIONREQUIRED';
 import { EventTypesApplied , EventTypesAppliedEventEnum     } from '../models/EventTypesApplied';
 import { EventTypesSuggested , EventTypesSuggestedEventEnum     } from '../models/EventTypesSuggested';
 import { EventWarning , EventWarningEventEnum     } from '../models/EventWarning';
+import { EvidenceAddedEvent       , EvidenceAddedEventTypeEnum   } from '../models/EvidenceAddedEvent';
+import { EvidenceAnalysisAttachedEvent       , EvidenceAnalysisAttachedEventTypeEnum   } from '../models/EvidenceAnalysisAttachedEvent';
 import { EvidenceBody      , EvidenceBodyEvidenceTypeEnum  , EvidenceBodyExtractionStatusEnum     , EvidenceBodyRelationKindEnum     } from '../models/EvidenceBody';
 import { EvidenceEffect } from '../models/EvidenceEffect';
+import { EvidenceExtractionChangedData, EvidenceExtractionChangedDataStatusEnum   } from '../models/EvidenceExtractionChangedData';
+import { EvidenceExtractionChangedEvent       , EvidenceExtractionChangedEventTypeEnum   } from '../models/EvidenceExtractionChangedEvent';
+import { EvidenceRemovedEvent       , EvidenceRemovedEventTypeEnum   } from '../models/EvidenceRemovedEvent';
+import { EvidenceRenamedData } from '../models/EvidenceRenamedData';
+import { EvidenceRenamedEvent       , EvidenceRenamedEventTypeEnum   } from '../models/EvidenceRenamedEvent';
 import { EvidenceSandboxConfig   , EvidenceSandboxConfigStartMethodEnum  , EvidenceSandboxConfigTimeoutEnum   } from '../models/EvidenceSandboxConfig';
 import { EvidenceStrength } from '../models/EvidenceStrength';
 import { Example , ExampleAnalysisScopeEnum                  } from '../models/Example';
@@ -1262,6 +1328,8 @@ import { FilesystemScanResult } from '../models/FilesystemScanResult';
 import { FilesystemVerification, FilesystemVerificationConfidenceEnum     } from '../models/FilesystemVerification';
 import { Filters } from '../models/Filters';
 import { Finding    } from '../models/Finding';
+import { FindingAddedData , FindingAddedDataFindingTypeEnum  , FindingAddedDataSeverityEnum    } from '../models/FindingAddedData';
+import { FindingAddedEvent       , FindingAddedEventTypeEnum   } from '../models/FindingAddedEvent';
 import { FindingBody    , FindingBodyFindingTypeEnum   , FindingBodySeverityEnum      } from '../models/FindingBody';
 import { FindingCountsBody } from '../models/FindingCountsBody';
 import { FindingEvidenceInnerClass } from '../models/FindingEvidenceInner';
@@ -1328,7 +1396,7 @@ import { GetPublicUserOutputBody } from '../models/GetPublicUserOutputBody';
 import { GetPublicUserResponse } from '../models/GetPublicUserResponse';
 import { GetRelatedBinariesOutputBody } from '../models/GetRelatedBinariesOutputBody';
 import { GetRelatedStatusOutputBody, GetRelatedStatusOutputBodyStatusEnum   } from '../models/GetRelatedStatusOutputBody';
-import { GetSubscriptionOutputBody    , GetSubscriptionOutputBodyStatusEnum  , GetSubscriptionOutputBodyTierEnum   } from '../models/GetSubscriptionOutputBody';
+import { GetSubscriptionOutputBody    , GetSubscriptionOutputBodyStatusEnum  , GetSubscriptionOutputBodyTierEnum    } from '../models/GetSubscriptionOutputBody';
 import { GetTokensResponse    , GetTokensResponseSourceEnum    } from '../models/GetTokensResponse';
 import { GetUserActivityOutputBody } from '../models/GetUserActivityOutputBody';
 import { GlobalVariable      , GlobalVariableNameSourceEnum     , GlobalVariableTypeSourceEnum     , GlobalVariableValueKindEnum  , GlobalVariableValueSourceEnum   } from '../models/GlobalVariable';
@@ -1378,6 +1446,7 @@ import { Library } from '../models/Library';
 import { LineAttributionsData } from '../models/LineAttributionsData';
 import { ListAccessRulesOutputBody } from '../models/ListAccessRulesOutputBody';
 import { ListAgentRunsOutputBody } from '../models/ListAgentRunsOutputBody';
+import { ListAllAnalysesOutputBody } from '../models/ListAllAnalysesOutputBody';
 import { ListAnalysesOutputBody } from '../models/ListAnalysesOutputBody';
 import { ListAnalysisDataTypesOutputBody } from '../models/ListAnalysisDataTypesOutputBody';
 import { ListAnalysisFunctionsOutputBody } from '../models/ListAnalysisFunctionsOutputBody';
@@ -1398,6 +1467,7 @@ import { ListFunctionGroupsOutputBody } from '../models/ListFunctionGroupsOutput
 import { ListFunctionSignaturesOutputBody } from '../models/ListFunctionSignaturesOutputBody';
 import { ListFunctionStringsOutputBody } from '../models/ListFunctionStringsOutputBody';
 import { ListGlobalFunctionsOutputBody } from '../models/ListGlobalFunctionsOutputBody';
+import { ListIOCsOutputBody } from '../models/ListIOCsOutputBody';
 import { ListImportedFunctionsOutputBody } from '../models/ListImportedFunctionsOutputBody';
 import { ListInvestigationsOutputBody } from '../models/ListInvestigationsOutputBody';
 import { ListLibrariesOutputBody } from '../models/ListLibrariesOutputBody';
@@ -1410,8 +1480,11 @@ import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { ListTeamsOutputBody } from '../models/ListTeamsOutputBody';
 import { ListTopFamiliesOutputBody } from '../models/ListTopFamiliesOutputBody';
 import { ListTopLibrariesOutputBody } from '../models/ListTopLibrariesOutputBody';
+import { ListTrialsOutputBody } from '../models/ListTrialsOutputBody';
 import { ListUserCreditTransactionsOutputBody } from '../models/ListUserCreditTransactionsOutputBody';
 import { ListUsersOutputBody } from '../models/ListUsersOutputBody';
+import { ListedTeam  , ListedTeamPlanEnum     } from '../models/ListedTeam';
+import { LiveMessage  , LiveMessageTypeEnum   } from '../models/LiveMessage';
 import { LocationOutputBody  , LocationOutputBodyCurrencyEnum   } from '../models/LocationOutputBody';
 import { Logs } from '../models/Logs';
 import { LookupAnalysisByBinaryIDOutputBody } from '../models/LookupAnalysisByBinaryIDOutputBody';
@@ -1486,6 +1559,7 @@ import { PatchCollectionOutputBody } from '../models/PatchCollectionOutputBody';
 import { PatchCollectionTagsInputBody } from '../models/PatchCollectionTagsInputBody';
 import { PatchCollectionTagsOutputBody } from '../models/PatchCollectionTagsOutputBody';
 import { PatchCommentBody } from '../models/PatchCommentBody';
+import { PatchEvidenceInputBody } from '../models/PatchEvidenceInputBody';
 import { PatchInvestigationInputBody, PatchInvestigationInputBodyCaseTypeEnum   , PatchInvestigationInputBodyScopeEnum  , PatchInvestigationInputBodySeverityEnum  , PatchInvestigationInputBodyStatusEnum   } from '../models/PatchInvestigationInputBody';
 import { PcapBodyInfo } from '../models/PcapBodyInfo';
 import { Permissions } from '../models/Permissions';
@@ -1524,7 +1598,7 @@ import { RemediationAgentResponse } from '../models/RemediationAgentResponse';
 import { RemediationResult } from '../models/RemediationResult';
 import { RemoveCollectionBinariesInputBody } from '../models/RemoveCollectionBinariesInputBody';
 import { RenameAppliedEvent } from '../models/RenameAppliedEvent';
-import { RenameInputBody  , RenameInputBodySourceTypeEnum   } from '../models/RenameInputBody';
+import { RenameInputBody   , RenameInputBodySourceTypeEnum   } from '../models/RenameInputBody';
 import { RenameOutputBody } from '../models/RenameOutputBody';
 import { RenameUnnamedFunctionsMetadata , RenameUnnamedFunctionsMetadataStatusEnum   } from '../models/RenameUnnamedFunctionsMetadata';
 import { RenameUnnamedFunctionsResult } from '../models/RenameUnnamedFunctionsResult';
@@ -1569,6 +1643,8 @@ import { SSOProvider } from '../models/SSOProvider';
 import { SSOProvidersOutputBody } from '../models/SSOProvidersOutputBody';
 import { SandboxConfig     , SandboxConfigStartMethodEnum  , SandboxConfigTimeoutEnum   } from '../models/SandboxConfig';
 import { SandboxOptions        } from '../models/SandboxOptions';
+import { SandboxRunUpdatedData , SandboxRunUpdatedDataStatusEnum   } from '../models/SandboxRunUpdatedData';
+import { SandboxRunUpdatedEvent       , SandboxRunUpdatedEventTypeEnum   } from '../models/SandboxRunUpdatedEvent';
 import { SandboxStartMethod } from '../models/SandboxStartMethod';
 import { SandboxTimeout } from '../models/SandboxTimeout';
 import { ScheduledTaskEntry } from '../models/ScheduledTaskEntry';
@@ -1620,11 +1696,13 @@ import { SseEventToolCallEndData } from '../models/SseEventToolCallEndData';
 import { SseEventToolCallProgressData } from '../models/SseEventToolCallProgressData';
 import { SseEventToolCallResultData } from '../models/SseEventToolCallResultData';
 import { SseEventToolCallStartData } from '../models/SseEventToolCallStartData';
+import { SseEventToolConfirmationAnsweredData } from '../models/SseEventToolConfirmationAnsweredData';
 import { SseEventToolConfirmationRequiredData } from '../models/SseEventToolConfirmationRequiredData';
 import { StartBatchMatchingInputBody } from '../models/StartBatchMatchingInputBody';
 import { StartMatchingForAnalysisInputBody } from '../models/StartMatchingForAnalysisInputBody';
 import { StartMatchingForFunctionsInputBody } from '../models/StartMatchingForFunctionsInputBody';
 import { StartMatchingOutputBody    , StartMatchingOutputBodyStatusEnum          } from '../models/StartMatchingOutputBody';
+import { StartTrialInputBody  , StartTrialInputBodyTierEnum    } from '../models/StartTrialInputBody';
 import { StartupInfo } from '../models/StartupInfo';
 import { Status, StatusCodeEnum       } from '../models/Status';
 import { StatusBody  , StatusBodyStatusEnum   } from '../models/StatusBody';
@@ -1681,6 +1759,7 @@ import { ToolCallEndData } from '../models/ToolCallEndData';
 import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
+import { ToolConfirmationAnsweredData } from '../models/ToolConfirmationAnsweredData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
 import { TopFamily } from '../models/TopFamily';
 import { TraceTruncationResult , TraceTruncationResultKindEnum      } from '../models/TraceTruncationResult';
@@ -1688,6 +1767,10 @@ import { TriageFunction } from '../models/TriageFunction';
 import { TriageFunctionResponse    , TriageFunctionResponseCapabilitiesEnum   } from '../models/TriageFunctionResponse';
 import { TriageReportResponse } from '../models/TriageReportResponse';
 import { TriageResult } from '../models/TriageResult';
+import { Trial    , TrialTierEnum    } from '../models/Trial';
+import { TrialMember, TrialMemberEndReasonEnum         } from '../models/TrialMember';
+import { TrialSummary } from '../models/TrialSummary';
+import { TrialWithMembers     , TrialWithMembersTierEnum    } from '../models/TrialWithMembers';
 import { TriggerCryptoScanInputBody, TriggerCryptoScanInputBodyCategoriesEnum   , TriggerCryptoScanInputBodyLibrariesEnum   } from '../models/TriggerCryptoScanInputBody';
 import { TriggerExecutionExplainInputBody, TriggerExecutionExplainInputBodyCategoryEnum   } from '../models/TriggerExecutionExplainInputBody';
 import { TriggerExecutionScanInputBody, TriggerExecutionScanInputBodyCategoriesEnum   , TriggerExecutionScanInputBodySourcesEnum   } from '../models/TriggerExecutionScanInputBody';
@@ -1718,6 +1801,7 @@ import { UpdateDataTypeEntryClass } from '../models/UpdateDataTypeEntry';
 import { UpdateEnumDataType  , UpdateEnumDataTypeKindEnum      } from '../models/UpdateEnumDataType';
 import { UpdateFunctionDataType  , UpdateFunctionDataTypeKindEnum      } from '../models/UpdateFunctionDataType';
 import { UpdateFunctionSignatureInputBody } from '../models/UpdateFunctionSignatureInputBody';
+import { UpdateIOCInputBody } from '../models/UpdateIOCInputBody';
 import { UpdateIssuerInputBody } from '../models/UpdateIssuerInputBody';
 import { UpdateOrganisationInputBody } from '../models/UpdateOrganisationInputBody';
 import { UpdatePasswordInputBody } from '../models/UpdatePasswordInputBody';
@@ -1784,14 +1868,15 @@ let enumsMap: Set<string> = new Set<string>([
     "ActivityBodySourcesEnum",
     "AgentBodyStateEnum",
     "AgentRunUpdateAgentStateEnum",
-    "AgentRunUpdatedDataNewEnum",
-    "AgentRunUpdatedDataOldEnum",
+    "AgentRunUpdatedDataStatusEnum",
     "AgentRunUpdatedEventTypeEnum",
     "AiDecompilationRating",
+    "AllAnalysesRecordBodyAnalysisScopeEnum",
     "AnalyseEvidenceOperationOperationEnum",
     "AnalyseEvidenceRequestAnalysisScopeEnum",
     "AnalysisBasicInfoOutputBodyAnalysisScopeEnum",
     "AnalysisDetailOutputBodyAnalysisScopeEnum",
+    "AnalysisIOCSourceTypeEnum",
     "AnalysisLogEntryLevelEnum",
     "AnalysisOperationBodyStatusEnum",
     "AnalysisRecordBodyAnalysisScopeEnum",
@@ -1821,6 +1906,14 @@ let enumsMap: Set<string> = new Set<string>([
     "CallChainEvidenceStrengthEnum",
     "CallEdgeSourceEnum",
     "CapabilityImplementationTypeEnum",
+    "ChatMessageDataRoleEnum",
+    "ChatMessageEventTypeEnum",
+    "ChatRunDataStateEnum",
+    "ChatRunEventTypeEnum",
+    "ChatToolCallEventTypeEnum",
+    "ChatToolConfirmationDataStateEnum",
+    "ChatToolConfirmationEventTypeEnum",
+    "ChatToolResultEventTypeEnum",
     "CollectionScope",
     "CommentsDataTaskStatusEnum",
     "CreateArrayDataTypeKindEnum",
@@ -1916,14 +2009,21 @@ let enumsMap: Set<string> = new Set<string>([
     "EventTOOLCALLPROGRESSEventEnum",
     "EventTOOLCALLRESULTEventEnum",
     "EventTOOLCALLSTARTEventEnum",
+    "EventTOOLCONFIRMATIONANSWEREDEventEnum",
     "EventTOOLCONFIRMATIONREQUIREDEventEnum",
     "EventTypesAppliedEventEnum",
     "EventTypesSuggestedEventEnum",
     "EventWarningEventEnum",
+    "EvidenceAddedEventTypeEnum",
+    "EvidenceAnalysisAttachedEventTypeEnum",
     "EvidenceBodyEvidenceTypeEnum",
     "EvidenceBodyExtractionStatusEnum",
     "EvidenceBodyRelationKindEnum",
     "EvidenceEffect",
+    "EvidenceExtractionChangedDataStatusEnum",
+    "EvidenceExtractionChangedEventTypeEnum",
+    "EvidenceRemovedEventTypeEnum",
+    "EvidenceRenamedEventTypeEnum",
     "EvidenceSandboxConfigStartMethodEnum",
     "EvidenceSandboxConfigTimeoutEnum",
     "EvidenceStrength",
@@ -1956,6 +2056,9 @@ let enumsMap: Set<string> = new Set<string>([
     "FilesystemScanMetadataStatusEnum",
     "FilesystemVerificationConfidenceEnum",
     "Filters",
+    "FindingAddedDataFindingTypeEnum",
+    "FindingAddedDataSeverityEnum",
+    "FindingAddedEventTypeEnum",
     "FindingBodyFindingTypeEnum",
     "FindingBodySeverityEnum",
     "FindingEvidenceInnerEffectEnum",
@@ -2035,6 +2138,8 @@ let enumsMap: Set<string> = new Set<string>([
     "KnownConstantEvidenceEvidenceKindEnum",
     "KnownConstantEvidenceKindEnum",
     "KnownConstantEvidenceStrengthEnum",
+    "ListedTeamPlanEnum",
+    "LiveMessageTypeEnum",
     "LocationOutputBodyCurrencyEnum",
     "MatchFiltersArchitecturesEnum",
     "MatchFiltersPlatformsEnum",
@@ -2113,6 +2218,8 @@ let enumsMap: Set<string> = new Set<string>([
     "RunDynamicExecutionInputBodyTimeoutEnum",
     "SandboxConfigStartMethodEnum",
     "SandboxConfigTimeoutEnum",
+    "SandboxRunUpdatedDataStatusEnum",
+    "SandboxRunUpdatedEventTypeEnum",
     "SandboxStartMethod",
     "SandboxTimeout",
     "SecretBodyApiProviderEnum",
@@ -2122,6 +2229,7 @@ let enumsMap: Set<string> = new Set<string>([
     "SecurityScanMetadataStatusEnum",
     "SpendBodySourceEnum",
     "StartMatchingOutputBodyStatusEnum",
+    "StartTrialInputBodyTierEnum",
     "StatusCodeEnum",
     "StatusBodyStatusEnum",
     "StatusInput",
@@ -2145,6 +2253,9 @@ let enumsMap: Set<string> = new Set<string>([
     "TokenisedDataStatusEnum",
     "TraceTruncationResultKindEnum",
     "TriageFunctionResponseCapabilitiesEnum",
+    "TrialTierEnum",
+    "TrialMemberEndReasonEnum",
+    "TrialWithMembersTierEnum",
     "TriggerCryptoScanInputBodyCategoriesEnum",
     "TriggerCryptoScanInputBodyLibrariesEnum",
     "TriggerExecutionExplainInputBodyCategoryEnum",
@@ -2208,9 +2319,11 @@ let typeMap: {[index: string]: any} = {
     "ActivityBody": ActivityBody,
     "AddCalleeInputBody": AddCalleeInputBody,
     "AddCollectionBinariesInputBody": AddCollectionBinariesInputBody,
+    "AddIOCInputBody": AddIOCInputBody,
     "AddIssuerDomainInputBody": AddIssuerDomainInputBody,
     "AddOwnerInputBody": AddOwnerInputBody,
     "AddTeamMemberInputBody": AddTeamMemberInputBody,
+    "AddTrialMembersInputBody": AddTrialMembersInputBody,
     "AddUserStringInputBody": AddUserStringInputBody,
     "AddUserStringToFunctionInputBody": AddUserStringToFunctionInputBody,
     "AdditionalDetailsStatusResponse": AdditionalDetailsStatusResponse,
@@ -2227,6 +2340,7 @@ let typeMap: {[index: string]: any} = {
     "AgentRunUpdatedEvent": AgentRunUpdatedEvent,
     "AgentStatusCountsBody": AgentStatusCountsBody,
     "AgentWorkflowUsageOutputBody": AgentWorkflowUsageOutputBody,
+    "AllAnalysesRecordBody": AllAnalysesRecordBody,
     "AnalyseEvidenceOperation": AnalyseEvidenceOperation,
     "AnalyseEvidenceRequest": AnalyseEvidenceRequest,
     "AnalysisAccessBody": AnalysisAccessBody,
@@ -2248,6 +2362,7 @@ let typeMap: {[index: string]: any} = {
     "AnalysisFunctionEntry": AnalysisFunctionEntry,
     "AnalysisFunctionMapping": AnalysisFunctionMapping,
     "AnalysisFunctionsList": AnalysisFunctionsList,
+    "AnalysisIOC": AnalysisIOC,
     "AnalysisLogEntry": AnalysisLogEntry,
     "AnalysisLogMessage": AnalysisLogMessage,
     "AnalysisLogs": AnalysisLogs,
@@ -2381,6 +2496,18 @@ let typeMap: {[index: string]: any} = {
     "Capability": Capability,
     "CapabilityEntry": CapabilityEntry,
     "CapabilityImplementation": CapabilityImplementation,
+    "ChangeTrialEndsAtInputBody": ChangeTrialEndsAtInputBody,
+    "ChatDelta": ChatDelta,
+    "ChatMessageData": ChatMessageData,
+    "ChatMessageEvent": ChatMessageEvent,
+    "ChatRunData": ChatRunData,
+    "ChatRunEvent": ChatRunEvent,
+    "ChatToolCallData": ChatToolCallData,
+    "ChatToolCallEvent": ChatToolCallEvent,
+    "ChatToolConfirmationData": ChatToolConfirmationData,
+    "ChatToolConfirmationEvent": ChatToolConfirmationEvent,
+    "ChatToolResultData": ChatToolResultData,
+    "ChatToolResultEvent": ChatToolResultEvent,
     "ChildBinariesResponse": ChildBinariesResponse,
     "CodeSignatureModel": CodeSignatureModel,
     "CollectionBinariesUpdateRequest": CollectionBinariesUpdateRequest,
@@ -2531,11 +2658,19 @@ let typeMap: {[index: string]: any} = {
     "EventTOOLCALLPROGRESS": EventTOOLCALLPROGRESS,
     "EventTOOLCALLRESULT": EventTOOLCALLRESULT,
     "EventTOOLCALLSTART": EventTOOLCALLSTART,
+    "EventTOOLCONFIRMATIONANSWERED": EventTOOLCONFIRMATIONANSWERED,
     "EventTOOLCONFIRMATIONREQUIRED": EventTOOLCONFIRMATIONREQUIRED,
     "EventTypesApplied": EventTypesApplied,
     "EventTypesSuggested": EventTypesSuggested,
     "EventWarning": EventWarning,
+    "EvidenceAddedEvent": EvidenceAddedEvent,
+    "EvidenceAnalysisAttachedEvent": EvidenceAnalysisAttachedEvent,
     "EvidenceBody": EvidenceBody,
+    "EvidenceExtractionChangedData": EvidenceExtractionChangedData,
+    "EvidenceExtractionChangedEvent": EvidenceExtractionChangedEvent,
+    "EvidenceRemovedEvent": EvidenceRemovedEvent,
+    "EvidenceRenamedData": EvidenceRenamedData,
+    "EvidenceRenamedEvent": EvidenceRenamedEvent,
     "EvidenceSandboxConfig": EvidenceSandboxConfig,
     "Example": Example,
     "ExecutionCall": ExecutionCall,
@@ -2567,6 +2702,8 @@ let typeMap: {[index: string]: any} = {
     "FilesystemScanResult": FilesystemScanResult,
     "FilesystemVerification": FilesystemVerification,
     "Finding": Finding,
+    "FindingAddedData": FindingAddedData,
+    "FindingAddedEvent": FindingAddedEvent,
     "FindingBody": FindingBody,
     "FindingCountsBody": FindingCountsBody,
     "FindingEvidenceInner": FindingEvidenceInnerClass,
@@ -2681,6 +2818,7 @@ let typeMap: {[index: string]: any} = {
     "LineAttributionsData": LineAttributionsData,
     "ListAccessRulesOutputBody": ListAccessRulesOutputBody,
     "ListAgentRunsOutputBody": ListAgentRunsOutputBody,
+    "ListAllAnalysesOutputBody": ListAllAnalysesOutputBody,
     "ListAnalysesOutputBody": ListAnalysesOutputBody,
     "ListAnalysisDataTypesOutputBody": ListAnalysisDataTypesOutputBody,
     "ListAnalysisFunctionsOutputBody": ListAnalysisFunctionsOutputBody,
@@ -2701,6 +2839,7 @@ let typeMap: {[index: string]: any} = {
     "ListFunctionSignaturesOutputBody": ListFunctionSignaturesOutputBody,
     "ListFunctionStringsOutputBody": ListFunctionStringsOutputBody,
     "ListGlobalFunctionsOutputBody": ListGlobalFunctionsOutputBody,
+    "ListIOCsOutputBody": ListIOCsOutputBody,
     "ListImportedFunctionsOutputBody": ListImportedFunctionsOutputBody,
     "ListInvestigationsOutputBody": ListInvestigationsOutputBody,
     "ListLibrariesOutputBody": ListLibrariesOutputBody,
@@ -2713,8 +2852,11 @@ let typeMap: {[index: string]: any} = {
     "ListTeamsOutputBody": ListTeamsOutputBody,
     "ListTopFamiliesOutputBody": ListTopFamiliesOutputBody,
     "ListTopLibrariesOutputBody": ListTopLibrariesOutputBody,
+    "ListTrialsOutputBody": ListTrialsOutputBody,
     "ListUserCreditTransactionsOutputBody": ListUserCreditTransactionsOutputBody,
     "ListUsersOutputBody": ListUsersOutputBody,
+    "ListedTeam": ListedTeam,
+    "LiveMessage": LiveMessage,
     "LocationOutputBody": LocationOutputBody,
     "Logs": Logs,
     "LookupAnalysisByBinaryIDOutputBody": LookupAnalysisByBinaryIDOutputBody,
@@ -2787,6 +2929,7 @@ let typeMap: {[index: string]: any} = {
     "PatchCollectionTagsInputBody": PatchCollectionTagsInputBody,
     "PatchCollectionTagsOutputBody": PatchCollectionTagsOutputBody,
     "PatchCommentBody": PatchCommentBody,
+    "PatchEvidenceInputBody": PatchEvidenceInputBody,
     "PatchInvestigationInputBody": PatchInvestigationInputBody,
     "PcapBodyInfo": PcapBodyInfo,
     "Permissions": Permissions,
@@ -2867,6 +3010,8 @@ let typeMap: {[index: string]: any} = {
     "SSOProvidersOutputBody": SSOProvidersOutputBody,
     "SandboxConfig": SandboxConfig,
     "SandboxOptions": SandboxOptions,
+    "SandboxRunUpdatedData": SandboxRunUpdatedData,
+    "SandboxRunUpdatedEvent": SandboxRunUpdatedEvent,
     "ScheduledTaskEntry": ScheduledTaskEntry,
     "ScrapeThirdPartyConfig": ScrapeThirdPartyConfig,
     "ScreenshotEntry": ScreenshotEntry,
@@ -2916,11 +3061,13 @@ let typeMap: {[index: string]: any} = {
     "SseEventToolCallProgressData": SseEventToolCallProgressData,
     "SseEventToolCallResultData": SseEventToolCallResultData,
     "SseEventToolCallStartData": SseEventToolCallStartData,
+    "SseEventToolConfirmationAnsweredData": SseEventToolConfirmationAnsweredData,
     "SseEventToolConfirmationRequiredData": SseEventToolConfirmationRequiredData,
     "StartBatchMatchingInputBody": StartBatchMatchingInputBody,
     "StartMatchingForAnalysisInputBody": StartMatchingForAnalysisInputBody,
     "StartMatchingForFunctionsInputBody": StartMatchingForFunctionsInputBody,
     "StartMatchingOutputBody": StartMatchingOutputBody,
+    "StartTrialInputBody": StartTrialInputBody,
     "StartupInfo": StartupInfo,
     "Status": Status,
     "StatusBody": StatusBody,
@@ -2976,6 +3123,7 @@ let typeMap: {[index: string]: any} = {
     "ToolCallProgressData": ToolCallProgressData,
     "ToolCallResultData": ToolCallResultData,
     "ToolCallStartData": ToolCallStartData,
+    "ToolConfirmationAnsweredData": ToolConfirmationAnsweredData,
     "ToolConfirmationRequiredData": ToolConfirmationRequiredData,
     "TopFamily": TopFamily,
     "TraceTruncationResult": TraceTruncationResult,
@@ -2983,6 +3131,10 @@ let typeMap: {[index: string]: any} = {
     "TriageFunctionResponse": TriageFunctionResponse,
     "TriageReportResponse": TriageReportResponse,
     "TriageResult": TriageResult,
+    "Trial": Trial,
+    "TrialMember": TrialMember,
+    "TrialSummary": TrialSummary,
+    "TrialWithMembers": TrialWithMembers,
     "TriggerCryptoScanInputBody": TriggerCryptoScanInputBody,
     "TriggerExecutionExplainInputBody": TriggerExecutionExplainInputBody,
     "TriggerExecutionScanInputBody": TriggerExecutionScanInputBody,
@@ -3013,6 +3165,7 @@ let typeMap: {[index: string]: any} = {
     "UpdateEnumDataType": UpdateEnumDataType,
     "UpdateFunctionDataType": UpdateFunctionDataType,
     "UpdateFunctionSignatureInputBody": UpdateFunctionSignatureInputBody,
+    "UpdateIOCInputBody": UpdateIOCInputBody,
     "UpdateIssuerInputBody": UpdateIssuerInputBody,
     "UpdateOrganisationInputBody": UpdateOrganisationInputBody,
     "UpdatePasswordInputBody": UpdatePasswordInputBody,

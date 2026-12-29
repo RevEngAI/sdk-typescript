@@ -15,6 +15,10 @@ export class EventActorBody {
     'kind': EventActorBodyKindEnum;
     'taskId'?: string;
     'userId'?: number;
+    /**
+    * The username of the user in user_id. Absent when there is no user, or the user no longer exists.
+    */
+    'username'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -38,6 +42,12 @@ export class EventActorBody {
             "baseName": "user_id",
             "type": "number",
             "format": "int64"
+        },
+        {
+            "name": "username",
+            "baseName": "username",
+            "type": "string",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

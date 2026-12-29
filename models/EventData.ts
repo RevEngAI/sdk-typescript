@@ -29,6 +29,7 @@ import { ToolCallEndData } from '../models/ToolCallEndData';
 import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
+import { ToolConfirmationAnsweredData } from '../models/ToolConfirmationAnsweredData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
 import { HttpFile } from '../http/http';
 
@@ -50,7 +51,7 @@ export class EventData {
     'messageId'?: string;
     'delta'?: string;
     'toolArgs'?: string;
-    'toolCallId'?: string;
+    'toolCallId': string;
     'toolName'?: string;
     'binaryName': string;
     'functionName'?: string;
@@ -76,6 +77,7 @@ export class EventData {
     'investigationId': number;
     'taskId': string;
     'updatedAt': Date;
+    'approved': boolean;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -267,6 +269,12 @@ export class EventData {
             "baseName": "updated_at",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "approved",
+            "baseName": "approved",
+            "type": "boolean",
+            "format": ""
         }    ];
 
     static getAttributeTypeMap() {

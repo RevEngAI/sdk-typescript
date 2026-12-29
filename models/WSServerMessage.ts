@@ -11,6 +11,7 @@
 
 import { ErrorMessage } from '../models/ErrorMessage';
 import { EventMessage } from '../models/EventMessage';
+import { LiveMessage } from '../models/LiveMessage';
 import { SubscribedMessage } from '../models/SubscribedMessage';
 import { UnsubscribedMessage } from '../models/UnsubscribedMessage';
 import { HttpFile } from '../http/http';
@@ -23,7 +24,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type WSServerMessage = ErrorMessage | EventMessage | SubscribedMessage | UnsubscribedMessage;
+export type WSServerMessage = ErrorMessage | EventMessage | LiveMessage | SubscribedMessage | UnsubscribedMessage;
 
 /**
 * @type WSServerMessageClass
@@ -36,10 +37,12 @@ export class WSServerMessageClass {
     static readonly mapping: {[index: string]: string} | undefined = {
         "error": "ErrorMessage",
         "event": "EventMessage",
+        "live": "LiveMessage",
         "subscribed": "SubscribedMessage",
         "unsubscribed": "UnsubscribedMessage",
     };
 }
+
 
 
 

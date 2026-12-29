@@ -13,8 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class AgentRunUpdatedData {
     'failureReason': string | null;
-    '_new': AgentRunUpdatedDataNewEnum;
-    'old': AgentRunUpdatedDataOldEnum | null;
+    'status': AgentRunUpdatedDataStatusEnum;
     'taskName': string;
 
     static readonly discriminator: string | undefined = undefined;
@@ -29,15 +28,9 @@ export class AgentRunUpdatedData {
             "format": ""
         },
         {
-            "name": "_new",
-            "baseName": "new",
-            "type": "AgentRunUpdatedDataNewEnum",
-            "format": ""
-        },
-        {
-            "name": "old",
-            "baseName": "old",
-            "type": "AgentRunUpdatedDataOldEnum",
+            "name": "status",
+            "baseName": "status",
+            "type": "AgentRunUpdatedDataStatusEnum",
             "format": ""
         },
         {
@@ -55,14 +48,7 @@ export class AgentRunUpdatedData {
     }
 }
 
-export enum AgentRunUpdatedDataNewEnum {
-    Pending = 'PENDING',
-    Running = 'RUNNING',
-    Completed = 'COMPLETED',
-    Failed = 'FAILED',
-    UnknownDefaultOpenApi = '11184809'
-}
-export enum AgentRunUpdatedDataOldEnum {
+export enum AgentRunUpdatedDataStatusEnum {
     Pending = 'PENDING',
     Running = 'RUNNING',
     Completed = 'COMPLETED',

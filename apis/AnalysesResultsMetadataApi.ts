@@ -177,7 +177,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
      * @param analysisId Analysis ID
      * @param type What the feedback is about
      */
-    public async v3GetAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', _options?: Configuration): Promise<RequestContext> {
+    public async v3GetAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'analysisId' is not null or undefined
@@ -366,7 +366,7 @@ export class AnalysesResultsMetadataApiRequestFactory extends BaseAPIRequestFact
      * @param type What the feedback is about
      * @param feedbackSubmission 
      */
-    public async v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', feedbackSubmission: FeedbackSubmission, _options?: Configuration): Promise<RequestContext> {
+    public async v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', feedbackSubmission: FeedbackSubmission, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'analysisId' is not null or undefined

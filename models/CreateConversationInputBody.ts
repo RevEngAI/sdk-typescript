@@ -13,11 +13,7 @@ import { HttpFile } from '../http/http';
 
 export class CreateConversationInputBody {
     /**
-    * Scopes the conversation to one of the investigation\'s analyses. Omit it to cover the whole investigation.
-    */
-    'analysisId'?: number;
-    /**
-    * A title for the conversation. When empty, one is generated from the first message.
+    * A title for the conversation. When empty, one is generated from the first message. Ignored when the investigation already has its conversation.
     */
     'title'?: string;
 
@@ -26,12 +22,6 @@ export class CreateConversationInputBody {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
-        {
-            "name": "analysisId",
-            "baseName": "analysis_id",
-            "type": "number",
-            "format": "int64"
-        },
         {
             "name": "title",
             "baseName": "title",

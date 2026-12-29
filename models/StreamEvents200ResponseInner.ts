@@ -26,6 +26,7 @@ import { EventTOOLCALLEND } from '../models/EventTOOLCALLEND';
 import { EventTOOLCALLPROGRESS } from '../models/EventTOOLCALLPROGRESS';
 import { EventTOOLCALLRESULT } from '../models/EventTOOLCALLRESULT';
 import { EventTOOLCALLSTART } from '../models/EventTOOLCALLSTART';
+import { EventTOOLCONFIRMATIONANSWERED } from '../models/EventTOOLCONFIRMATIONANSWERED';
 import { EventTOOLCONFIRMATIONREQUIRED } from '../models/EventTOOLCONFIRMATIONREQUIRED';
 import { HttpFile } from '../http/http';
 
@@ -34,7 +35,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type StreamEvents200ResponseInner = EventAGENTRUNUPDATE | EventCONTEXTCOMPACTED | EventRUNCANCELLED | EventRUNERROR | EventRUNFINISHED | EventRUNSTARTED | EventSTEPFINISHED | EventSTEPSTARTED | EventTEXTMESSAGECONTENT | EventTEXTMESSAGEEND | EventTEXTMESSAGESTART | EventTITLEUPDATED | EventTOOLCALLARGSDELTA | EventTOOLCALLEND | EventTOOLCALLPROGRESS | EventTOOLCALLRESULT | EventTOOLCALLSTART | EventTOOLCONFIRMATIONREQUIRED;
+export type StreamEvents200ResponseInner = EventAGENTRUNUPDATE | EventCONTEXTCOMPACTED | EventRUNCANCELLED | EventRUNERROR | EventRUNFINISHED | EventRUNSTARTED | EventSTEPFINISHED | EventSTEPSTARTED | EventTEXTMESSAGECONTENT | EventTEXTMESSAGEEND | EventTEXTMESSAGESTART | EventTITLEUPDATED | EventTOOLCALLARGSDELTA | EventTOOLCALLEND | EventTOOLCALLPROGRESS | EventTOOLCALLRESULT | EventTOOLCALLSTART | EventTOOLCONFIRMATIONANSWERED | EventTOOLCONFIRMATIONREQUIRED;
 
 /**
 * @type StreamEvents200ResponseInnerClass
@@ -45,6 +46,7 @@ export class StreamEvents200ResponseInnerClass {
 
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 }
+
 
 
 

@@ -27,6 +27,7 @@ import { ListFindingsOutputBody } from '../models/ListFindingsOutputBody';
 import { ListInvestigationsOutputBody } from '../models/ListInvestigationsOutputBody';
 import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { OperationInvestigationExportMetadataInvestigationExportResult } from '../models/OperationInvestigationExportMetadataInvestigationExportResult';
+import { PatchEvidenceInputBody } from '../models/PatchEvidenceInputBody';
 import { PatchInvestigationInputBody } from '../models/PatchInvestigationInputBody';
 import { SetBudgetInputBody } from '../models/SetBudgetInputBody';
 import { WSClientMessage } from '../models/WSClientMessage';
@@ -160,8 +161,8 @@ export class InvestigationsApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
-     * Start a conversation in an investigation.
+     * Returns the investigation\'s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
      * @param investigationId 
      * @param createConversationInputBody 
      */
@@ -1199,6 +1200,75 @@ export class InvestigationsApiRequestFactory extends BaseAPIRequestFactory {
         requestContext.setHeaderParam("Content-Type", contentType);
         const serializedBody = ObjectSerializer.stringify(
             ObjectSerializer.serialize(patchInvestigationInputBody, "PatchInvestigationInputBody", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["APIKey"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        // Apply auth methods
+        authMethod = _config.authMethods["bearerAuth"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file\'s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can\'t be renamed. Only the owner can rename evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Rename a piece of evidence of an investigation.
+     * @param investigationId 
+     * @param evidenceId 
+     * @param patchEvidenceInputBody 
+     */
+    public async v3PatchInvestigationEvidence(investigationId: number, evidenceId: number, patchEvidenceInputBody: PatchEvidenceInputBody, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'investigationId' is not null or undefined
+        if (investigationId === null || investigationId === undefined) {
+            throw new RequiredError("InvestigationsApi", "v3PatchInvestigationEvidence", "investigationId");
+        }
+
+
+        // verify required parameter 'evidenceId' is not null or undefined
+        if (evidenceId === null || evidenceId === undefined) {
+            throw new RequiredError("InvestigationsApi", "v3PatchInvestigationEvidence", "evidenceId");
+        }
+
+
+        // verify required parameter 'patchEvidenceInputBody' is not null or undefined
+        if (patchEvidenceInputBody === null || patchEvidenceInputBody === undefined) {
+            throw new RequiredError("InvestigationsApi", "v3PatchInvestigationEvidence", "patchEvidenceInputBody");
+        }
+
+
+        // Path Params
+        const localVarPath = '/v3/investigations/{investigation_id}/evidence/{evidence_id}'
+            .replace('{' + 'investigation_id' + '}', encodeURIComponent(String(investigationId)))
+            .replace('{' + 'evidence_id' + '}', encodeURIComponent(String(evidenceId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PATCH);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(patchEvidenceInputBody, "PatchEvidenceInputBody", ""),
             contentType
         );
         requestContext.setBody(serializedBody);
@@ -2493,6 +2563,70 @@ export class InvestigationsApiResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "InvestigationBody", ""
             ) as InvestigationBody;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to v3PatchInvestigationEvidence
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async v3PatchInvestigationEvidenceWithHttpInfo(response: ResponseContext): Promise<HttpInfo<EvidenceBody >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: EvidenceBody = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "EvidenceBody", ""
+            ) as EvidenceBody;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("400", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Bad Request", body, response.headers);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Forbidden", body, response.headers);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Not Found", body, response.headers);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Unprocessable Entity", body, response.headers);
+        }
+        if (isCodeInRange("500", response.httpStatusCode)) {
+            const body: APIError = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "APIError", ""
+            ) as APIError;
+            throw new ApiException<APIError>(response.httpStatusCode, "Internal Server Error", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: EvidenceBody = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "EvidenceBody", ""
+            ) as EvidenceBody;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

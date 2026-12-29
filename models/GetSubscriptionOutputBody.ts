@@ -11,6 +11,7 @@
 
 import { PriceSummary } from '../models/PriceSummary';
 import { ProductSummary } from '../models/ProductSummary';
+import { TrialSummary } from '../models/TrialSummary';
 import { HttpFile } from '../http/http';
 
 export class GetSubscriptionOutputBody {
@@ -38,6 +39,10 @@ export class GetSubscriptionOutputBody {
     * User\'s effective tier.
     */
     'tier': GetSubscriptionOutputBodyTierEnum;
+    /**
+    * The user\'s active trial (NONE only).
+    */
+    'trial'?: TrialSummary;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -78,6 +83,12 @@ export class GetSubscriptionOutputBody {
             "name": "tier",
             "baseName": "tier",
             "type": "GetSubscriptionOutputBodyTierEnum",
+            "format": ""
+        },
+        {
+            "name": "trial",
+            "baseName": "trial",
+            "type": "TrialSummary",
             "format": ""
         }    ];
 

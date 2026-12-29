@@ -25,7 +25,7 @@ export class IOC {
     */
     'functionName': string | null;
     /**
-    * Where in the binary it was found, usually a hex address. Null when the agent did not report one.
+    * Where in the binary it was found, usually a hex address. Null when none was recorded.
     */
     'source': string | null;
     /**
