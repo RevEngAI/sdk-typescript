@@ -12,9 +12,11 @@ import { AccessRuleBody } from '../models/AccessRuleBody';
 import { ActivityBody } from '../models/ActivityBody';
 import { AddCalleeInputBody } from '../models/AddCalleeInputBody';
 import { AddCollectionBinariesInputBody } from '../models/AddCollectionBinariesInputBody';
+import { AddIOCInputBody } from '../models/AddIOCInputBody';
 import { AddIssuerDomainInputBody } from '../models/AddIssuerDomainInputBody';
 import { AddOwnerInputBody } from '../models/AddOwnerInputBody';
 import { AddTeamMemberInputBody } from '../models/AddTeamMemberInputBody';
+import { AddTrialMembersInputBody } from '../models/AddTrialMembersInputBody';
 import { AddUserStringInputBody } from '../models/AddUserStringInputBody';
 import { AddUserStringToFunctionInputBody } from '../models/AddUserStringToFunctionInputBody';
 import { AdditionalDetailsStatusResponse } from '../models/AdditionalDetailsStatusResponse';
@@ -32,6 +34,7 @@ import { AgentRunUpdatedEvent } from '../models/AgentRunUpdatedEvent';
 import { AgentStatusCountsBody } from '../models/AgentStatusCountsBody';
 import { AgentWorkflowUsageOutputBody } from '../models/AgentWorkflowUsageOutputBody';
 import { AiDecompilationRating } from '../models/AiDecompilationRating';
+import { AllAnalysesRecordBody } from '../models/AllAnalysesRecordBody';
 import { AnalyseEvidenceOperation } from '../models/AnalyseEvidenceOperation';
 import { AnalyseEvidenceRequest } from '../models/AnalyseEvidenceRequest';
 import { AnalysisAccessBody } from '../models/AnalysisAccessBody';
@@ -53,6 +56,7 @@ import { AnalysisDetailResponse } from '../models/AnalysisDetailResponse';
 import { AnalysisFunctionEntry } from '../models/AnalysisFunctionEntry';
 import { AnalysisFunctionMapping } from '../models/AnalysisFunctionMapping';
 import { AnalysisFunctionsList } from '../models/AnalysisFunctionsList';
+import { AnalysisIOC } from '../models/AnalysisIOC';
 import { AnalysisLogEntry } from '../models/AnalysisLogEntry';
 import { AnalysisLogMessage } from '../models/AnalysisLogMessage';
 import { AnalysisLogs } from '../models/AnalysisLogs';
@@ -190,6 +194,18 @@ import { CapabilitiesResult } from '../models/CapabilitiesResult';
 import { Capability } from '../models/Capability';
 import { CapabilityEntry } from '../models/CapabilityEntry';
 import { CapabilityImplementation } from '../models/CapabilityImplementation';
+import { ChangeTrialEndsAtInputBody } from '../models/ChangeTrialEndsAtInputBody';
+import { ChatDelta } from '../models/ChatDelta';
+import { ChatMessageData } from '../models/ChatMessageData';
+import { ChatMessageEvent } from '../models/ChatMessageEvent';
+import { ChatRunData } from '../models/ChatRunData';
+import { ChatRunEvent } from '../models/ChatRunEvent';
+import { ChatToolCallData } from '../models/ChatToolCallData';
+import { ChatToolCallEvent } from '../models/ChatToolCallEvent';
+import { ChatToolConfirmationData } from '../models/ChatToolConfirmationData';
+import { ChatToolConfirmationEvent } from '../models/ChatToolConfirmationEvent';
+import { ChatToolResultData } from '../models/ChatToolResultData';
+import { ChatToolResultEvent } from '../models/ChatToolResultEvent';
 import { ChildBinariesResponse } from '../models/ChildBinariesResponse';
 import { CodeSignatureModel } from '../models/CodeSignatureModel';
 import { CollectionBinariesUpdateRequest } from '../models/CollectionBinariesUpdateRequest';
@@ -344,12 +360,20 @@ import { EventTOOLCALLEND } from '../models/EventTOOLCALLEND';
 import { EventTOOLCALLPROGRESS } from '../models/EventTOOLCALLPROGRESS';
 import { EventTOOLCALLRESULT } from '../models/EventTOOLCALLRESULT';
 import { EventTOOLCALLSTART } from '../models/EventTOOLCALLSTART';
+import { EventTOOLCONFIRMATIONANSWERED } from '../models/EventTOOLCONFIRMATIONANSWERED';
 import { EventTOOLCONFIRMATIONREQUIRED } from '../models/EventTOOLCONFIRMATIONREQUIRED';
 import { EventTypesApplied } from '../models/EventTypesApplied';
 import { EventTypesSuggested } from '../models/EventTypesSuggested';
 import { EventWarning } from '../models/EventWarning';
+import { EvidenceAddedEvent } from '../models/EvidenceAddedEvent';
+import { EvidenceAnalysisAttachedEvent } from '../models/EvidenceAnalysisAttachedEvent';
 import { EvidenceBody } from '../models/EvidenceBody';
 import { EvidenceEffect } from '../models/EvidenceEffect';
+import { EvidenceExtractionChangedData } from '../models/EvidenceExtractionChangedData';
+import { EvidenceExtractionChangedEvent } from '../models/EvidenceExtractionChangedEvent';
+import { EvidenceRemovedEvent } from '../models/EvidenceRemovedEvent';
+import { EvidenceRenamedData } from '../models/EvidenceRenamedData';
+import { EvidenceRenamedEvent } from '../models/EvidenceRenamedEvent';
 import { EvidenceSandboxConfig } from '../models/EvidenceSandboxConfig';
 import { EvidenceStrength } from '../models/EvidenceStrength';
 import { Example } from '../models/Example';
@@ -384,6 +408,8 @@ import { FilesystemScanResult } from '../models/FilesystemScanResult';
 import { FilesystemVerification } from '../models/FilesystemVerification';
 import { Filters } from '../models/Filters';
 import { Finding } from '../models/Finding';
+import { FindingAddedData } from '../models/FindingAddedData';
+import { FindingAddedEvent } from '../models/FindingAddedEvent';
 import { FindingBody } from '../models/FindingBody';
 import { FindingCountsBody } from '../models/FindingCountsBody';
 import { FindingEvidenceInner } from '../models/FindingEvidenceInner';
@@ -500,6 +526,7 @@ import { Library } from '../models/Library';
 import { LineAttributionsData } from '../models/LineAttributionsData';
 import { ListAccessRulesOutputBody } from '../models/ListAccessRulesOutputBody';
 import { ListAgentRunsOutputBody } from '../models/ListAgentRunsOutputBody';
+import { ListAllAnalysesOutputBody } from '../models/ListAllAnalysesOutputBody';
 import { ListAnalysesOutputBody } from '../models/ListAnalysesOutputBody';
 import { ListAnalysisDataTypesOutputBody } from '../models/ListAnalysisDataTypesOutputBody';
 import { ListAnalysisFunctionsOutputBody } from '../models/ListAnalysisFunctionsOutputBody';
@@ -520,6 +547,7 @@ import { ListFunctionGroupsOutputBody } from '../models/ListFunctionGroupsOutput
 import { ListFunctionSignaturesOutputBody } from '../models/ListFunctionSignaturesOutputBody';
 import { ListFunctionStringsOutputBody } from '../models/ListFunctionStringsOutputBody';
 import { ListGlobalFunctionsOutputBody } from '../models/ListGlobalFunctionsOutputBody';
+import { ListIOCsOutputBody } from '../models/ListIOCsOutputBody';
 import { ListImportedFunctionsOutputBody } from '../models/ListImportedFunctionsOutputBody';
 import { ListInvestigationsOutputBody } from '../models/ListInvestigationsOutputBody';
 import { ListLibrariesOutputBody } from '../models/ListLibrariesOutputBody';
@@ -532,8 +560,11 @@ import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { ListTeamsOutputBody } from '../models/ListTeamsOutputBody';
 import { ListTopFamiliesOutputBody } from '../models/ListTopFamiliesOutputBody';
 import { ListTopLibrariesOutputBody } from '../models/ListTopLibrariesOutputBody';
+import { ListTrialsOutputBody } from '../models/ListTrialsOutputBody';
 import { ListUserCreditTransactionsOutputBody } from '../models/ListUserCreditTransactionsOutputBody';
 import { ListUsersOutputBody } from '../models/ListUsersOutputBody';
+import { ListedTeam } from '../models/ListedTeam';
+import { LiveMessage } from '../models/LiveMessage';
 import { LocationOutputBody } from '../models/LocationOutputBody';
 import { Logs } from '../models/Logs';
 import { LookupAnalysisByBinaryIDOutputBody } from '../models/LookupAnalysisByBinaryIDOutputBody';
@@ -608,6 +639,7 @@ import { PatchCollectionOutputBody } from '../models/PatchCollectionOutputBody';
 import { PatchCollectionTagsInputBody } from '../models/PatchCollectionTagsInputBody';
 import { PatchCollectionTagsOutputBody } from '../models/PatchCollectionTagsOutputBody';
 import { PatchCommentBody } from '../models/PatchCommentBody';
+import { PatchEvidenceInputBody } from '../models/PatchEvidenceInputBody';
 import { PatchInvestigationInputBody } from '../models/PatchInvestigationInputBody';
 import { PcapBodyInfo } from '../models/PcapBodyInfo';
 import { Permissions } from '../models/Permissions';
@@ -691,6 +723,8 @@ import { SSOProvider } from '../models/SSOProvider';
 import { SSOProvidersOutputBody } from '../models/SSOProvidersOutputBody';
 import { SandboxConfig } from '../models/SandboxConfig';
 import { SandboxOptions } from '../models/SandboxOptions';
+import { SandboxRunUpdatedData } from '../models/SandboxRunUpdatedData';
+import { SandboxRunUpdatedEvent } from '../models/SandboxRunUpdatedEvent';
 import { SandboxStartMethod } from '../models/SandboxStartMethod';
 import { SandboxTimeout } from '../models/SandboxTimeout';
 import { ScheduledTaskEntry } from '../models/ScheduledTaskEntry';
@@ -742,11 +776,13 @@ import { SseEventToolCallEndData } from '../models/SseEventToolCallEndData';
 import { SseEventToolCallProgressData } from '../models/SseEventToolCallProgressData';
 import { SseEventToolCallResultData } from '../models/SseEventToolCallResultData';
 import { SseEventToolCallStartData } from '../models/SseEventToolCallStartData';
+import { SseEventToolConfirmationAnsweredData } from '../models/SseEventToolConfirmationAnsweredData';
 import { SseEventToolConfirmationRequiredData } from '../models/SseEventToolConfirmationRequiredData';
 import { StartBatchMatchingInputBody } from '../models/StartBatchMatchingInputBody';
 import { StartMatchingForAnalysisInputBody } from '../models/StartMatchingForAnalysisInputBody';
 import { StartMatchingForFunctionsInputBody } from '../models/StartMatchingForFunctionsInputBody';
 import { StartMatchingOutputBody } from '../models/StartMatchingOutputBody';
+import { StartTrialInputBody } from '../models/StartTrialInputBody';
 import { StartupInfo } from '../models/StartupInfo';
 import { Status } from '../models/Status';
 import { StatusBody } from '../models/StatusBody';
@@ -803,6 +839,7 @@ import { ToolCallEndData } from '../models/ToolCallEndData';
 import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
+import { ToolConfirmationAnsweredData } from '../models/ToolConfirmationAnsweredData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
 import { TopFamily } from '../models/TopFamily';
 import { TraceTruncationResult } from '../models/TraceTruncationResult';
@@ -810,6 +847,10 @@ import { TriageFunction } from '../models/TriageFunction';
 import { TriageFunctionResponse } from '../models/TriageFunctionResponse';
 import { TriageReportResponse } from '../models/TriageReportResponse';
 import { TriageResult } from '../models/TriageResult';
+import { Trial } from '../models/Trial';
+import { TrialMember } from '../models/TrialMember';
+import { TrialSummary } from '../models/TrialSummary';
+import { TrialWithMembers } from '../models/TrialWithMembers';
 import { TriggerCryptoScanInputBody } from '../models/TriggerCryptoScanInputBody';
 import { TriggerExecutionExplainInputBody } from '../models/TriggerExecutionExplainInputBody';
 import { TriggerExecutionScanInputBody } from '../models/TriggerExecutionScanInputBody';
@@ -840,6 +881,7 @@ import { UpdateDataTypeEntry } from '../models/UpdateDataTypeEntry';
 import { UpdateEnumDataType } from '../models/UpdateEnumDataType';
 import { UpdateFunctionDataType } from '../models/UpdateFunctionDataType';
 import { UpdateFunctionSignatureInputBody } from '../models/UpdateFunctionSignatureInputBody';
+import { UpdateIOCInputBody } from '../models/UpdateIOCInputBody';
 import { UpdateIssuerInputBody } from '../models/UpdateIssuerInputBody';
 import { UpdateOrganisationInputBody } from '../models/UpdateOrganisationInputBody';
 import { UpdatePasswordInputBody } from '../models/UpdatePasswordInputBody';
@@ -1266,6 +1308,30 @@ export class PromiseAgentApi {
     }
 
     /**
+     * Adds an indicator of compromise to the analysis\'s binary. It is listed with source type `USER`, and re-running the report-analysis agent keeps it. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Add an indicator of compromise to an analysis.
+     * @param analysisId Analysis ID
+     * @param addIOCInputBody
+     */
+    public v3AddAnalysisIocWithHttpInfo(analysisId: number, addIOCInputBody: AddIOCInputBody, _options?: PromiseConfigurationOptions): Promise<HttpInfo<AnalysisIOC>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3AddAnalysisIocWithHttpInfo(analysisId, addIOCInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Adds an indicator of compromise to the analysis\'s binary. It is listed with source type `USER`, and re-running the report-analysis agent keeps it. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Add an indicator of compromise to an analysis.
+     * @param analysisId Analysis ID
+     * @param addIOCInputBody
+     */
+    public v3AddAnalysisIoc(analysisId: number, addIOCInputBody: AddIOCInputBody, _options?: PromiseConfigurationOptions): Promise<AnalysisIOC> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3AddAnalysisIoc(analysisId, addIOCInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
      * Requests cancellation of the currently running rename-unnamed-functions run for the analysis. Returns 404 if no run is in progress.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel the rename-unnamed-functions agent.
      * @param analysisId Analysis ID
@@ -1310,24 +1376,48 @@ export class PromiseAgentApi {
     }
 
     /**
-     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an indicator of compromise a user added to the analysis. Indicators the report-analysis agent found cannot be deleted. Requires edit access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Delete a user-added indicator of compromise.
+     * @param analysisId Analysis ID
+     * @param iocId ID of a user-added indicator
+     */
+    public v3DeleteAnalysisIocWithHttpInfo(analysisId: number, iocId: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<void>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3DeleteAnalysisIocWithHttpInfo(analysisId, iocId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Deletes an indicator of compromise a user added to the analysis. Indicators the report-analysis agent found cannot be deleted. Requires edit access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Delete a user-added indicator of compromise.
+     * @param analysisId Analysis ID
+     * @param iocId ID of a user-added indicator
+     */
+    public v3DeleteAnalysisIoc(analysisId: number, iocId: number, _options?: PromiseConfigurationOptions): Promise<void> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3DeleteAnalysisIoc(analysisId, iocId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the caller\'s feedback on an agent\'s output.
      * @param analysisId Analysis ID
      * @param agent Which agent\&#39;s output the feedback is about
      */
-    public v3GetBinaryAgentFeedbackWithHttpInfo(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography', _options?: PromiseConfigurationOptions): Promise<HttpInfo<FeedbackOutputBody>> {
+    public v3GetBinaryAgentFeedbackWithHttpInfo(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio', _options?: PromiseConfigurationOptions): Promise<HttpInfo<FeedbackOutputBody>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3GetBinaryAgentFeedbackWithHttpInfo(analysisId, agent, observableOptions);
         return result.toPromise();
     }
 
     /**
-     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the caller\'s feedback on an agent\'s output.
      * @param analysisId Analysis ID
      * @param agent Which agent\&#39;s output the feedback is about
      */
-    public v3GetBinaryAgentFeedback(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography', _options?: PromiseConfigurationOptions): Promise<FeedbackOutputBody> {
+    public v3GetBinaryAgentFeedback(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio', _options?: PromiseConfigurationOptions): Promise<FeedbackOutputBody> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3GetBinaryAgentFeedback(analysisId, agent, observableOptions);
         return result.toPromise();
@@ -1462,6 +1552,28 @@ export class PromiseAgentApi {
     public v3GetExecutionScanOperation(analysisId: number, _options?: PromiseConfigurationOptions): Promise<OperationExecutionScanMetadataExecutionScanResult> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3GetExecutionScanOperation(analysisId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Polls a file I/O run. `metadata.status` tracks the run and `metadata.log_history` carries its progress messages; `response` is set once the run has completed and holds the findings, each with its supporting evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Get a fileio operation.
+     * @param analysisId Analysis ID
+     */
+    public v3GetFileioOperationWithHttpInfo(analysisId: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<OperationMetadataReportResult>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3GetFileioOperationWithHttpInfo(analysisId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Polls a file I/O run. `metadata.status` tracks the run and `metadata.log_history` carries its progress messages; `response` is set once the run has completed and holds the findings, each with its supporting evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Get a fileio operation.
+     * @param analysisId Analysis ID
+     */
+    public v3GetFileioOperation(analysisId: number, _options?: PromiseConfigurationOptions): Promise<OperationMetadataReportResult> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3GetFileioOperation(analysisId, observableOptions);
         return result.toPromise();
     }
 
@@ -1752,6 +1864,28 @@ export class PromiseAgentApi {
     }
 
     /**
+     * Lists the indicators of compromise of the analysis\'s binary: first those the latest report-analysis run found, in the order it reported them, then those users added, oldest first. Each carries the function it was found in when its source resolves to one. Re-running the report replaces the agent\'s indicators and keeps the ones users added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List an analysis\'s indicators of compromise.
+     * @param analysisId Analysis ID
+     */
+    public v3ListAnalysisIocsWithHttpInfo(analysisId: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListIOCsOutputBody>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3ListAnalysisIocsWithHttpInfo(analysisId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Lists the indicators of compromise of the analysis\'s binary: first those the latest report-analysis run found, in the order it reported them, then those users added, oldest first. Each carries the function it was found in when its source resolves to one. Re-running the report replaces the agent\'s indicators and keeps the ones users added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List an analysis\'s indicators of compromise.
+     * @param analysisId Analysis ID
+     */
+    public v3ListAnalysisIocs(analysisId: number, _options?: PromiseConfigurationOptions): Promise<ListIOCsOutputBody> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3ListAnalysisIocs(analysisId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
      * Lists the operations that can only start once other operations have completed on the same analysis. To check whether an analysis has completed them, use `/v3/analyses/{analysis_id}/operations`.
      * List operation prerequisites.
      */
@@ -1906,6 +2040,28 @@ export class PromiseAgentApi {
     public v3RunExecutionScan(analysisId: number, triggerExecutionScanInputBody?: TriggerExecutionScanInputBody, _options?: PromiseConfigurationOptions): Promise<OperationExecutionScanMetadataExecutionScanResult> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3RunExecutionScan(analysisId, triggerExecutionScanInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Starts the file I/O agent and returns the operation to poll for its findings. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Run the fileio agent.
+     * @param analysisId Analysis ID
+     */
+    public v3RunFileioWithHttpInfo(analysisId: number, _options?: PromiseConfigurationOptions): Promise<HttpInfo<OperationMetadataReportResult>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3RunFileioWithHttpInfo(analysisId, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Starts the file I/O agent and returns the operation to poll for its findings. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Run the fileio agent.
+     * @param analysisId Analysis ID
+     */
+    public v3RunFileio(analysisId: number, _options?: PromiseConfigurationOptions): Promise<OperationMetadataReportResult> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3RunFileio(analysisId, observableOptions);
         return result.toPromise();
     }
 
@@ -2164,13 +2320,39 @@ export class PromiseAgentApi {
     }
 
     /**
+     * Edits an indicator of compromise a user added to the analysis. Fields left out keep their current values; a source, once set, can be changed but not removed. Indicators the report-analysis agent found cannot be edited. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Edit a user-added indicator of compromise.
+     * @param analysisId Analysis ID
+     * @param iocId ID of a user-added indicator
+     * @param updateIOCInputBody
+     */
+    public v3UpdateAnalysisIocWithHttpInfo(analysisId: number, iocId: number, updateIOCInputBody: UpdateIOCInputBody, _options?: PromiseConfigurationOptions): Promise<HttpInfo<AnalysisIOC>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3UpdateAnalysisIocWithHttpInfo(analysisId, iocId, updateIOCInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Edits an indicator of compromise a user added to the analysis. Fields left out keep their current values; a source, once set, can be changed but not removed. Indicators the report-analysis agent found cannot be edited. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Edit a user-added indicator of compromise.
+     * @param analysisId Analysis ID
+     * @param iocId ID of a user-added indicator
+     * @param updateIOCInputBody
+     */
+    public v3UpdateAnalysisIoc(analysisId: number, iocId: number, updateIOCInputBody: UpdateIOCInputBody, _options?: PromiseConfigurationOptions): Promise<AnalysisIOC> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3UpdateAnalysisIoc(analysisId, iocId, updateIOCInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
      * Records how useful the caller found one agent\'s output for this analysis. Replaces any sentiment they recorded previously.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
      * Record feedback on an agent\'s output.
      * @param analysisId Analysis ID
      * @param agent Which agent\&#39;s output the feedback is about
      * @param submitFeedbackInputBody
      */
-    public v3UpsertBinaryAgentFeedbackWithHttpInfo(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography', submitFeedbackInputBody: SubmitFeedbackInputBody, _options?: PromiseConfigurationOptions): Promise<HttpInfo<void>> {
+    public v3UpsertBinaryAgentFeedbackWithHttpInfo(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio', submitFeedbackInputBody: SubmitFeedbackInputBody, _options?: PromiseConfigurationOptions): Promise<HttpInfo<void>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3UpsertBinaryAgentFeedbackWithHttpInfo(analysisId, agent, submitFeedbackInputBody, observableOptions);
         return result.toPromise();
@@ -2183,7 +2365,7 @@ export class PromiseAgentApi {
      * @param agent Which agent\&#39;s output the feedback is about
      * @param submitFeedbackInputBody
      */
-    public v3UpsertBinaryAgentFeedback(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography', submitFeedbackInputBody: SubmitFeedbackInputBody, _options?: PromiseConfigurationOptions): Promise<void> {
+    public v3UpsertBinaryAgentFeedback(analysisId: number, agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio', submitFeedbackInputBody: SubmitFeedbackInputBody, _options?: PromiseConfigurationOptions): Promise<void> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3UpsertBinaryAgentFeedback(analysisId, agent, submitFeedbackInputBody, observableOptions);
         return result.toPromise();
@@ -4071,7 +4253,7 @@ export class PromiseAnalysesResultsMetadataApi {
      * @param analysisId Analysis ID
      * @param type What the feedback is about
      */
-    public v3GetAnalysisFeedbackWithHttpInfo(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', _options?: PromiseConfigurationOptions): Promise<HttpInfo<RecordedFeedback>> {
+    public v3GetAnalysisFeedbackWithHttpInfo(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', _options?: PromiseConfigurationOptions): Promise<HttpInfo<RecordedFeedback>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3GetAnalysisFeedbackWithHttpInfo(analysisId, type, observableOptions);
         return result.toPromise();
@@ -4083,7 +4265,7 @@ export class PromiseAnalysesResultsMetadataApi {
      * @param analysisId Analysis ID
      * @param type What the feedback is about
      */
-    public v3GetAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', _options?: PromiseConfigurationOptions): Promise<RecordedFeedback> {
+    public v3GetAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', _options?: PromiseConfigurationOptions): Promise<RecordedFeedback> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3GetAnalysisFeedback(analysisId, type, observableOptions);
         return result.toPromise();
@@ -4164,7 +4346,7 @@ export class PromiseAnalysesResultsMetadataApi {
      * @param type What the feedback is about
      * @param feedbackSubmission
      */
-    public v3UpsertAnalysisFeedbackWithHttpInfo(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', feedbackSubmission: FeedbackSubmission, _options?: PromiseConfigurationOptions): Promise<HttpInfo<void>> {
+    public v3UpsertAnalysisFeedbackWithHttpInfo(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', feedbackSubmission: FeedbackSubmission, _options?: PromiseConfigurationOptions): Promise<HttpInfo<void>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3UpsertAnalysisFeedbackWithHttpInfo(analysisId, type, feedbackSubmission, observableOptions);
         return result.toPromise();
@@ -4177,7 +4359,7 @@ export class PromiseAnalysesResultsMetadataApi {
      * @param type What the feedback is about
      * @param feedbackSubmission
      */
-    public v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography', feedbackSubmission: FeedbackSubmission, _options?: PromiseConfigurationOptions): Promise<void> {
+    public v3UpsertAnalysisFeedback(analysisId: number, type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio', feedbackSubmission: FeedbackSubmission, _options?: PromiseConfigurationOptions): Promise<void> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3UpsertAnalysisFeedback(analysisId, type, feedbackSubmission, observableOptions);
         return result.toPromise();
@@ -4488,7 +4670,7 @@ export class PromiseBillingApi {
      * @param [_from] Only entries at or after this time, in RFC 3339
      * @param [to] Only entries before this time, in RFC 3339. Must be after from
      */
-    public v3ListUserCreditTransactionsWithHttpInfo(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListUserCreditTransactionsOutputBody>> {
+    public v3ListUserCreditTransactionsWithHttpInfo(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation' | 'trial-grant' | 'trial-end'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: PromiseConfigurationOptions): Promise<HttpInfo<ListUserCreditTransactionsOutputBody>> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3ListUserCreditTransactionsWithHttpInfo(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, _from, to, observableOptions);
         return result.toPromise();
@@ -4508,7 +4690,7 @@ export class PromiseBillingApi {
      * @param [_from] Only entries at or after this time, in RFC 3339
      * @param [to] Only entries before this time, in RFC 3339. Must be after from
      */
-    public v3ListUserCreditTransactions(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: PromiseConfigurationOptions): Promise<ListUserCreditTransactionsOutputBody> {
+    public v3ListUserCreditTransactions(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation' | 'trial-grant' | 'trial-end'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: PromiseConfigurationOptions): Promise<ListUserCreditTransactionsOutputBody> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3ListUserCreditTransactions(userId, pageSize, nextPageToken, analysisId, withoutAnalysis, direction, kind, refundStatus, _from, to, observableOptions);
         return result.toPromise();
@@ -5583,7 +5765,7 @@ export class PromiseConversationsApi {
     }
 
     /**
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel an active run
      * @param id Conversation UUID
      */
@@ -5594,7 +5776,7 @@ export class PromiseConversationsApi {
     }
 
     /**
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel an active run
      * @param id Conversation UUID
      */
@@ -5605,7 +5787,7 @@ export class PromiseConversationsApi {
     }
 
     /**
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * Approve or reject a pending tool confirmation
      * @param id Conversation UUID
      * @param confirmToolInputBody
@@ -5617,7 +5799,7 @@ export class PromiseConversationsApi {
     }
 
     /**
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * Approve or reject a pending tool confirmation
      * @param id Conversation UUID
      * @param confirmToolInputBody
@@ -7148,7 +7330,7 @@ export class PromiseFunctionsCoreApi {
     }
 
     /**
-     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get callees and callers for many functions
      * @param functionIds Function IDs to fetch edges for.
      */
@@ -7159,7 +7341,7 @@ export class PromiseFunctionsCoreApi {
     }
 
     /**
-     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get callees and callers for many functions
      * @param functionIds Function IDs to fetch edges for.
      */
@@ -7338,7 +7520,7 @@ export class PromiseFunctionsCoreApi {
     }
 
     /**
-     * Returns three maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to mangled name. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Returns maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to function name, plus function ID to address space for functions outside the primary space. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get function ID/address maps for an analysis
      * @param analysisId Analysis ID
      */
@@ -7349,7 +7531,7 @@ export class PromiseFunctionsCoreApi {
     }
 
     /**
-     * Returns three maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to mangled name. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Returns maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to function name, plus function ID to address space for functions outside the primary space. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get function ID/address maps for an analysis
      * @param analysisId Analysis ID
      */
@@ -7501,7 +7683,7 @@ export class PromiseFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404. An item\'s `source_function_id` records the function its name was transferred from; if the caller cannot read any of those functions, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Batch rename functions
      * @param batchRenameInputBody
      */
@@ -7512,7 +7694,7 @@ export class PromiseFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404. An item\'s `source_function_id` records the function its name was transferred from; if the caller cannot read any of those functions, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Batch rename functions
      * @param batchRenameInputBody
      */
@@ -7567,7 +7749,7 @@ export class PromiseFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted. `source_function_id` records the function the name was transferred from; the request fails with 404 if the caller cannot read that function.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Rename a function
      * @param functionId Function ID
      * @param renameInputBody
@@ -7579,7 +7761,7 @@ export class PromiseFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted. `source_function_id` records the function the name was transferred from; the request fails with 404 if the caller cannot read that function.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Rename a function
      * @param functionId Function ID
      * @param renameInputBody
@@ -7789,8 +7971,8 @@ export class PromiseInvestigationsApi {
     }
 
     /**
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
-     * Start a conversation in an investigation.
+     * Returns the investigation\'s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
      * @param investigationId
      * @param createConversationInputBody
      */
@@ -7801,8 +7983,8 @@ export class PromiseInvestigationsApi {
     }
 
     /**
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
-     * Start a conversation in an investigation.
+     * Returns the investigation\'s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
      * @param investigationId
      * @param createConversationInputBody
      */
@@ -8247,6 +8429,32 @@ export class PromiseInvestigationsApi {
     public v3PatchInvestigation(investigationId: number, patchInvestigationInputBody: PatchInvestigationInputBody, _options?: PromiseConfigurationOptions): Promise<InvestigationBody> {
         const observableOptions = wrapOptions(_options);
         const result = this.api.v3PatchInvestigation(investigationId, patchInvestigationInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file\'s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can\'t be renamed. Only the owner can rename evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Rename a piece of evidence of an investigation.
+     * @param investigationId
+     * @param evidenceId
+     * @param patchEvidenceInputBody
+     */
+    public v3PatchInvestigationEvidenceWithHttpInfo(investigationId: number, evidenceId: number, patchEvidenceInputBody: PatchEvidenceInputBody, _options?: PromiseConfigurationOptions): Promise<HttpInfo<EvidenceBody>> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3PatchInvestigationEvidenceWithHttpInfo(investigationId, evidenceId, patchEvidenceInputBody, observableOptions);
+        return result.toPromise();
+    }
+
+    /**
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file\'s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can\'t be renamed. Only the owner can rename evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Rename a piece of evidence of an investigation.
+     * @param investigationId
+     * @param evidenceId
+     * @param patchEvidenceInputBody
+     */
+    public v3PatchInvestigationEvidence(investigationId: number, evidenceId: number, patchEvidenceInputBody: PatchEvidenceInputBody, _options?: PromiseConfigurationOptions): Promise<EvidenceBody> {
+        const observableOptions = wrapOptions(_options);
+        const result = this.api.v3PatchInvestigationEvidence(investigationId, evidenceId, patchEvidenceInputBody, observableOptions);
         return result.toPromise();
     }
 

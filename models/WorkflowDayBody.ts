@@ -35,6 +35,10 @@ export class WorkflowDayBody {
     */
     'executionScan': AgentCompletedBody;
     /**
+    * FILEIO agent-task stats for the day
+    */
+    'fileio': AgentCompletedBody;
+    /**
     * FILESYSTEM agent-task stats for the day
     */
     'filesystemScan': AgentCompletedBody;
@@ -103,6 +107,12 @@ export class WorkflowDayBody {
         {
             "name": "executionScan",
             "baseName": "execution_scan",
+            "type": "AgentCompletedBody",
+            "format": ""
+        },
+        {
+            "name": "fileio",
+            "baseName": "fileio",
             "type": "AgentCompletedBody",
             "format": ""
         },

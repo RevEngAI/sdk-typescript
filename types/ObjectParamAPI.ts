@@ -12,9 +12,11 @@ import { AccessRuleBody } from '../models/AccessRuleBody';
 import { ActivityBody } from '../models/ActivityBody';
 import { AddCalleeInputBody } from '../models/AddCalleeInputBody';
 import { AddCollectionBinariesInputBody } from '../models/AddCollectionBinariesInputBody';
+import { AddIOCInputBody } from '../models/AddIOCInputBody';
 import { AddIssuerDomainInputBody } from '../models/AddIssuerDomainInputBody';
 import { AddOwnerInputBody } from '../models/AddOwnerInputBody';
 import { AddTeamMemberInputBody } from '../models/AddTeamMemberInputBody';
+import { AddTrialMembersInputBody } from '../models/AddTrialMembersInputBody';
 import { AddUserStringInputBody } from '../models/AddUserStringInputBody';
 import { AddUserStringToFunctionInputBody } from '../models/AddUserStringToFunctionInputBody';
 import { AdditionalDetailsStatusResponse } from '../models/AdditionalDetailsStatusResponse';
@@ -32,6 +34,7 @@ import { AgentRunUpdatedEvent } from '../models/AgentRunUpdatedEvent';
 import { AgentStatusCountsBody } from '../models/AgentStatusCountsBody';
 import { AgentWorkflowUsageOutputBody } from '../models/AgentWorkflowUsageOutputBody';
 import { AiDecompilationRating } from '../models/AiDecompilationRating';
+import { AllAnalysesRecordBody } from '../models/AllAnalysesRecordBody';
 import { AnalyseEvidenceOperation } from '../models/AnalyseEvidenceOperation';
 import { AnalyseEvidenceRequest } from '../models/AnalyseEvidenceRequest';
 import { AnalysisAccessBody } from '../models/AnalysisAccessBody';
@@ -53,6 +56,7 @@ import { AnalysisDetailResponse } from '../models/AnalysisDetailResponse';
 import { AnalysisFunctionEntry } from '../models/AnalysisFunctionEntry';
 import { AnalysisFunctionMapping } from '../models/AnalysisFunctionMapping';
 import { AnalysisFunctionsList } from '../models/AnalysisFunctionsList';
+import { AnalysisIOC } from '../models/AnalysisIOC';
 import { AnalysisLogEntry } from '../models/AnalysisLogEntry';
 import { AnalysisLogMessage } from '../models/AnalysisLogMessage';
 import { AnalysisLogs } from '../models/AnalysisLogs';
@@ -190,6 +194,18 @@ import { CapabilitiesResult } from '../models/CapabilitiesResult';
 import { Capability } from '../models/Capability';
 import { CapabilityEntry } from '../models/CapabilityEntry';
 import { CapabilityImplementation } from '../models/CapabilityImplementation';
+import { ChangeTrialEndsAtInputBody } from '../models/ChangeTrialEndsAtInputBody';
+import { ChatDelta } from '../models/ChatDelta';
+import { ChatMessageData } from '../models/ChatMessageData';
+import { ChatMessageEvent } from '../models/ChatMessageEvent';
+import { ChatRunData } from '../models/ChatRunData';
+import { ChatRunEvent } from '../models/ChatRunEvent';
+import { ChatToolCallData } from '../models/ChatToolCallData';
+import { ChatToolCallEvent } from '../models/ChatToolCallEvent';
+import { ChatToolConfirmationData } from '../models/ChatToolConfirmationData';
+import { ChatToolConfirmationEvent } from '../models/ChatToolConfirmationEvent';
+import { ChatToolResultData } from '../models/ChatToolResultData';
+import { ChatToolResultEvent } from '../models/ChatToolResultEvent';
 import { ChildBinariesResponse } from '../models/ChildBinariesResponse';
 import { CodeSignatureModel } from '../models/CodeSignatureModel';
 import { CollectionBinariesUpdateRequest } from '../models/CollectionBinariesUpdateRequest';
@@ -344,12 +360,20 @@ import { EventTOOLCALLEND } from '../models/EventTOOLCALLEND';
 import { EventTOOLCALLPROGRESS } from '../models/EventTOOLCALLPROGRESS';
 import { EventTOOLCALLRESULT } from '../models/EventTOOLCALLRESULT';
 import { EventTOOLCALLSTART } from '../models/EventTOOLCALLSTART';
+import { EventTOOLCONFIRMATIONANSWERED } from '../models/EventTOOLCONFIRMATIONANSWERED';
 import { EventTOOLCONFIRMATIONREQUIRED } from '../models/EventTOOLCONFIRMATIONREQUIRED';
 import { EventTypesApplied } from '../models/EventTypesApplied';
 import { EventTypesSuggested } from '../models/EventTypesSuggested';
 import { EventWarning } from '../models/EventWarning';
+import { EvidenceAddedEvent } from '../models/EvidenceAddedEvent';
+import { EvidenceAnalysisAttachedEvent } from '../models/EvidenceAnalysisAttachedEvent';
 import { EvidenceBody } from '../models/EvidenceBody';
 import { EvidenceEffect } from '../models/EvidenceEffect';
+import { EvidenceExtractionChangedData } from '../models/EvidenceExtractionChangedData';
+import { EvidenceExtractionChangedEvent } from '../models/EvidenceExtractionChangedEvent';
+import { EvidenceRemovedEvent } from '../models/EvidenceRemovedEvent';
+import { EvidenceRenamedData } from '../models/EvidenceRenamedData';
+import { EvidenceRenamedEvent } from '../models/EvidenceRenamedEvent';
 import { EvidenceSandboxConfig } from '../models/EvidenceSandboxConfig';
 import { EvidenceStrength } from '../models/EvidenceStrength';
 import { Example } from '../models/Example';
@@ -384,6 +408,8 @@ import { FilesystemScanResult } from '../models/FilesystemScanResult';
 import { FilesystemVerification } from '../models/FilesystemVerification';
 import { Filters } from '../models/Filters';
 import { Finding } from '../models/Finding';
+import { FindingAddedData } from '../models/FindingAddedData';
+import { FindingAddedEvent } from '../models/FindingAddedEvent';
 import { FindingBody } from '../models/FindingBody';
 import { FindingCountsBody } from '../models/FindingCountsBody';
 import { FindingEvidenceInner } from '../models/FindingEvidenceInner';
@@ -500,6 +526,7 @@ import { Library } from '../models/Library';
 import { LineAttributionsData } from '../models/LineAttributionsData';
 import { ListAccessRulesOutputBody } from '../models/ListAccessRulesOutputBody';
 import { ListAgentRunsOutputBody } from '../models/ListAgentRunsOutputBody';
+import { ListAllAnalysesOutputBody } from '../models/ListAllAnalysesOutputBody';
 import { ListAnalysesOutputBody } from '../models/ListAnalysesOutputBody';
 import { ListAnalysisDataTypesOutputBody } from '../models/ListAnalysisDataTypesOutputBody';
 import { ListAnalysisFunctionsOutputBody } from '../models/ListAnalysisFunctionsOutputBody';
@@ -520,6 +547,7 @@ import { ListFunctionGroupsOutputBody } from '../models/ListFunctionGroupsOutput
 import { ListFunctionSignaturesOutputBody } from '../models/ListFunctionSignaturesOutputBody';
 import { ListFunctionStringsOutputBody } from '../models/ListFunctionStringsOutputBody';
 import { ListGlobalFunctionsOutputBody } from '../models/ListGlobalFunctionsOutputBody';
+import { ListIOCsOutputBody } from '../models/ListIOCsOutputBody';
 import { ListImportedFunctionsOutputBody } from '../models/ListImportedFunctionsOutputBody';
 import { ListInvestigationsOutputBody } from '../models/ListInvestigationsOutputBody';
 import { ListLibrariesOutputBody } from '../models/ListLibrariesOutputBody';
@@ -532,8 +560,11 @@ import { ListSpendOutputBody } from '../models/ListSpendOutputBody';
 import { ListTeamsOutputBody } from '../models/ListTeamsOutputBody';
 import { ListTopFamiliesOutputBody } from '../models/ListTopFamiliesOutputBody';
 import { ListTopLibrariesOutputBody } from '../models/ListTopLibrariesOutputBody';
+import { ListTrialsOutputBody } from '../models/ListTrialsOutputBody';
 import { ListUserCreditTransactionsOutputBody } from '../models/ListUserCreditTransactionsOutputBody';
 import { ListUsersOutputBody } from '../models/ListUsersOutputBody';
+import { ListedTeam } from '../models/ListedTeam';
+import { LiveMessage } from '../models/LiveMessage';
 import { LocationOutputBody } from '../models/LocationOutputBody';
 import { Logs } from '../models/Logs';
 import { LookupAnalysisByBinaryIDOutputBody } from '../models/LookupAnalysisByBinaryIDOutputBody';
@@ -608,6 +639,7 @@ import { PatchCollectionOutputBody } from '../models/PatchCollectionOutputBody';
 import { PatchCollectionTagsInputBody } from '../models/PatchCollectionTagsInputBody';
 import { PatchCollectionTagsOutputBody } from '../models/PatchCollectionTagsOutputBody';
 import { PatchCommentBody } from '../models/PatchCommentBody';
+import { PatchEvidenceInputBody } from '../models/PatchEvidenceInputBody';
 import { PatchInvestigationInputBody } from '../models/PatchInvestigationInputBody';
 import { PcapBodyInfo } from '../models/PcapBodyInfo';
 import { Permissions } from '../models/Permissions';
@@ -691,6 +723,8 @@ import { SSOProvider } from '../models/SSOProvider';
 import { SSOProvidersOutputBody } from '../models/SSOProvidersOutputBody';
 import { SandboxConfig } from '../models/SandboxConfig';
 import { SandboxOptions } from '../models/SandboxOptions';
+import { SandboxRunUpdatedData } from '../models/SandboxRunUpdatedData';
+import { SandboxRunUpdatedEvent } from '../models/SandboxRunUpdatedEvent';
 import { SandboxStartMethod } from '../models/SandboxStartMethod';
 import { SandboxTimeout } from '../models/SandboxTimeout';
 import { ScheduledTaskEntry } from '../models/ScheduledTaskEntry';
@@ -742,11 +776,13 @@ import { SseEventToolCallEndData } from '../models/SseEventToolCallEndData';
 import { SseEventToolCallProgressData } from '../models/SseEventToolCallProgressData';
 import { SseEventToolCallResultData } from '../models/SseEventToolCallResultData';
 import { SseEventToolCallStartData } from '../models/SseEventToolCallStartData';
+import { SseEventToolConfirmationAnsweredData } from '../models/SseEventToolConfirmationAnsweredData';
 import { SseEventToolConfirmationRequiredData } from '../models/SseEventToolConfirmationRequiredData';
 import { StartBatchMatchingInputBody } from '../models/StartBatchMatchingInputBody';
 import { StartMatchingForAnalysisInputBody } from '../models/StartMatchingForAnalysisInputBody';
 import { StartMatchingForFunctionsInputBody } from '../models/StartMatchingForFunctionsInputBody';
 import { StartMatchingOutputBody } from '../models/StartMatchingOutputBody';
+import { StartTrialInputBody } from '../models/StartTrialInputBody';
 import { StartupInfo } from '../models/StartupInfo';
 import { Status } from '../models/Status';
 import { StatusBody } from '../models/StatusBody';
@@ -803,6 +839,7 @@ import { ToolCallEndData } from '../models/ToolCallEndData';
 import { ToolCallProgressData } from '../models/ToolCallProgressData';
 import { ToolCallResultData } from '../models/ToolCallResultData';
 import { ToolCallStartData } from '../models/ToolCallStartData';
+import { ToolConfirmationAnsweredData } from '../models/ToolConfirmationAnsweredData';
 import { ToolConfirmationRequiredData } from '../models/ToolConfirmationRequiredData';
 import { TopFamily } from '../models/TopFamily';
 import { TraceTruncationResult } from '../models/TraceTruncationResult';
@@ -810,6 +847,10 @@ import { TriageFunction } from '../models/TriageFunction';
 import { TriageFunctionResponse } from '../models/TriageFunctionResponse';
 import { TriageReportResponse } from '../models/TriageReportResponse';
 import { TriageResult } from '../models/TriageResult';
+import { Trial } from '../models/Trial';
+import { TrialMember } from '../models/TrialMember';
+import { TrialSummary } from '../models/TrialSummary';
+import { TrialWithMembers } from '../models/TrialWithMembers';
 import { TriggerCryptoScanInputBody } from '../models/TriggerCryptoScanInputBody';
 import { TriggerExecutionExplainInputBody } from '../models/TriggerExecutionExplainInputBody';
 import { TriggerExecutionScanInputBody } from '../models/TriggerExecutionScanInputBody';
@@ -840,6 +881,7 @@ import { UpdateDataTypeEntry } from '../models/UpdateDataTypeEntry';
 import { UpdateEnumDataType } from '../models/UpdateEnumDataType';
 import { UpdateFunctionDataType } from '../models/UpdateFunctionDataType';
 import { UpdateFunctionSignatureInputBody } from '../models/UpdateFunctionSignatureInputBody';
+import { UpdateIOCInputBody } from '../models/UpdateIOCInputBody';
 import { UpdateIssuerInputBody } from '../models/UpdateIssuerInputBody';
 import { UpdateOrganisationInputBody } from '../models/UpdateOrganisationInputBody';
 import { UpdatePasswordInputBody } from '../models/UpdatePasswordInputBody';
@@ -1067,6 +1109,23 @@ export interface AgentApiGetTriageResultV2AnalysesAnalysisIdAgentTriageGetReques
     analysisId: number
 }
 
+export interface AgentApiV3AddAnalysisIocRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3AddAnalysisIoc
+     */
+    analysisId: number
+    /**
+     * 
+     * @type AddIOCInputBody
+     * @memberof AgentApiv3AddAnalysisIoc
+     */
+    addIOCInputBody: AddIOCInputBody
+}
+
 export interface AgentApiV3CancelRenameUnnamedFunctionsRequest {
     /**
      * Analysis ID
@@ -1089,6 +1148,25 @@ export interface AgentApiV3CancelSecurityScanOperationRequest {
     analysisId: number
 }
 
+export interface AgentApiV3DeleteAnalysisIocRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3DeleteAnalysisIoc
+     */
+    analysisId: number
+    /**
+     * ID of a user-added indicator
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3DeleteAnalysisIoc
+     */
+    iocId: number
+}
+
 export interface AgentApiV3GetBinaryAgentFeedbackRequest {
     /**
      * Analysis ID
@@ -1101,10 +1179,10 @@ export interface AgentApiV3GetBinaryAgentFeedbackRequest {
     /**
      * Which agent\&#39;s output the feedback is about
      * Defaults to: undefined
-     * @type &#39;triage&#39; | &#39;capabilities&#39; | &#39;report-analysis&#39; | &#39;remediation&#39; | &#39;protocols&#39; | &#39;secrets&#39; | &#39;cryptography&#39;
+     * @type &#39;triage&#39; | &#39;capabilities&#39; | &#39;report-analysis&#39; | &#39;remediation&#39; | &#39;protocols&#39; | &#39;secrets&#39; | &#39;cryptography&#39; | &#39;fileio&#39;
      * @memberof AgentApiv3GetBinaryAgentFeedback
      */
-    agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography'
+    agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio'
 }
 
 export interface AgentApiV3GetCapabilitiesOperationRequest {
@@ -1169,6 +1247,17 @@ export interface AgentApiV3GetExecutionScanOperationRequest {
      * Defaults to: undefined
      * @type number
      * @memberof AgentApiv3GetExecutionScanOperation
+     */
+    analysisId: number
+}
+
+export interface AgentApiV3GetFileioOperationRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3GetFileioOperation
      */
     analysisId: number
 }
@@ -1316,6 +1405,17 @@ export interface AgentApiV3GetTriageOperationRequest {
     analysisId: number
 }
 
+export interface AgentApiV3ListAnalysisIocsRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3ListAnalysisIocs
+     */
+    analysisId: number
+}
+
 export interface AgentApiV3ListOperationPrerequisitesRequest {
 }
 
@@ -1401,6 +1501,17 @@ export interface AgentApiV3RunExecutionScanRequest {
      * @memberof AgentApiv3RunExecutionScan
      */
     triggerExecutionScanInputBody?: TriggerExecutionScanInputBody
+}
+
+export interface AgentApiV3RunFileioRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3RunFileio
+     */
+    analysisId: number
 }
 
 export interface AgentApiV3RunFilesystemAnalyseRequest {
@@ -1560,6 +1671,31 @@ export interface AgentApiV3TriggerRenameUnnamedFunctionsRequest {
     triggerRenameUnnamedFunctionsInputBody: TriggerRenameUnnamedFunctionsInputBody
 }
 
+export interface AgentApiV3UpdateAnalysisIocRequest {
+    /**
+     * Analysis ID
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3UpdateAnalysisIoc
+     */
+    analysisId: number
+    /**
+     * ID of a user-added indicator
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof AgentApiv3UpdateAnalysisIoc
+     */
+    iocId: number
+    /**
+     * 
+     * @type UpdateIOCInputBody
+     * @memberof AgentApiv3UpdateAnalysisIoc
+     */
+    updateIOCInputBody: UpdateIOCInputBody
+}
+
 export interface AgentApiV3UpsertBinaryAgentFeedbackRequest {
     /**
      * Analysis ID
@@ -1572,10 +1708,10 @@ export interface AgentApiV3UpsertBinaryAgentFeedbackRequest {
     /**
      * Which agent\&#39;s output the feedback is about
      * Defaults to: undefined
-     * @type &#39;triage&#39; | &#39;capabilities&#39; | &#39;report-analysis&#39; | &#39;remediation&#39; | &#39;protocols&#39; | &#39;secrets&#39; | &#39;cryptography&#39;
+     * @type &#39;triage&#39; | &#39;capabilities&#39; | &#39;report-analysis&#39; | &#39;remediation&#39; | &#39;protocols&#39; | &#39;secrets&#39; | &#39;cryptography&#39; | &#39;fileio&#39;
      * @memberof AgentApiv3UpsertBinaryAgentFeedback
      */
-    agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography'
+    agent: 'triage' | 'capabilities' | 'report-analysis' | 'remediation' | 'protocols' | 'secrets' | 'cryptography' | 'fileio'
     /**
      * 
      * @type SubmitFeedbackInputBody
@@ -1888,6 +2024,24 @@ export class ObjectAgentApi {
     }
 
     /**
+     * Adds an indicator of compromise to the analysis\'s binary. It is listed with source type `USER`, and re-running the report-analysis agent keeps it. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Add an indicator of compromise to an analysis.
+     * @param param the request object
+     */
+    public v3AddAnalysisIocWithHttpInfo(param: AgentApiV3AddAnalysisIocRequest, options?: ConfigurationOptions): Promise<HttpInfo<AnalysisIOC>> {
+        return this.api.v3AddAnalysisIocWithHttpInfo(param.analysisId, param.addIOCInputBody,  options).toPromise();
+    }
+
+    /**
+     * Adds an indicator of compromise to the analysis\'s binary. It is listed with source type `USER`, and re-running the report-analysis agent keeps it. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Add an indicator of compromise to an analysis.
+     * @param param the request object
+     */
+    public v3AddAnalysisIoc(param: AgentApiV3AddAnalysisIocRequest, options?: ConfigurationOptions): Promise<AnalysisIOC> {
+        return this.api.v3AddAnalysisIoc(param.analysisId, param.addIOCInputBody,  options).toPromise();
+    }
+
+    /**
      * Requests cancellation of the currently running rename-unnamed-functions run for the analysis. Returns 404 if no run is in progress.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel the rename-unnamed-functions agent.
      * @param param the request object
@@ -1924,7 +2078,25 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Deletes an indicator of compromise a user added to the analysis. Indicators the report-analysis agent found cannot be deleted. Requires edit access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Delete a user-added indicator of compromise.
+     * @param param the request object
+     */
+    public v3DeleteAnalysisIocWithHttpInfo(param: AgentApiV3DeleteAnalysisIocRequest, options?: ConfigurationOptions): Promise<HttpInfo<void>> {
+        return this.api.v3DeleteAnalysisIocWithHttpInfo(param.analysisId, param.iocId,  options).toPromise();
+    }
+
+    /**
+     * Deletes an indicator of compromise a user added to the analysis. Indicators the report-analysis agent found cannot be deleted. Requires edit access to the analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Delete a user-added indicator of compromise.
+     * @param param the request object
+     */
+    public v3DeleteAnalysisIoc(param: AgentApiV3DeleteAnalysisIocRequest, options?: ConfigurationOptions): Promise<void> {
+        return this.api.v3DeleteAnalysisIoc(param.analysisId, param.iocId,  options).toPromise();
+    }
+
+    /**
+     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the caller\'s feedback on an agent\'s output.
      * @param param the request object
      */
@@ -1933,7 +2105,7 @@ export class ObjectAgentApi {
     }
 
     /**
-     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Returns the sentiment the caller recorded for one agent on this analysis, or a null sentiment when they have not recorded any.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get the caller\'s feedback on an agent\'s output.
      * @param param the request object
      */
@@ -2047,6 +2219,24 @@ export class ObjectAgentApi {
      */
     public v3GetExecutionScanOperation(param: AgentApiV3GetExecutionScanOperationRequest, options?: ConfigurationOptions): Promise<OperationExecutionScanMetadataExecutionScanResult> {
         return this.api.v3GetExecutionScanOperation(param.analysisId,  options).toPromise();
+    }
+
+    /**
+     * Polls a file I/O run. `metadata.status` tracks the run and `metadata.log_history` carries its progress messages; `response` is set once the run has completed and holds the findings, each with its supporting evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Get a fileio operation.
+     * @param param the request object
+     */
+    public v3GetFileioOperationWithHttpInfo(param: AgentApiV3GetFileioOperationRequest, options?: ConfigurationOptions): Promise<HttpInfo<OperationMetadataReportResult>> {
+        return this.api.v3GetFileioOperationWithHttpInfo(param.analysisId,  options).toPromise();
+    }
+
+    /**
+     * Polls a file I/O run. `metadata.status` tracks the run and `metadata.log_history` carries its progress messages; `response` is set once the run has completed and holds the findings, each with its supporting evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Get a fileio operation.
+     * @param param the request object
+     */
+    public v3GetFileioOperation(param: AgentApiV3GetFileioOperationRequest, options?: ConfigurationOptions): Promise<OperationMetadataReportResult> {
+        return this.api.v3GetFileioOperation(param.analysisId,  options).toPromise();
     }
 
     /**
@@ -2284,6 +2474,24 @@ export class ObjectAgentApi {
     }
 
     /**
+     * Lists the indicators of compromise of the analysis\'s binary: first those the latest report-analysis run found, in the order it reported them, then those users added, oldest first. Each carries the function it was found in when its source resolves to one. Re-running the report replaces the agent\'s indicators and keeps the ones users added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List an analysis\'s indicators of compromise.
+     * @param param the request object
+     */
+    public v3ListAnalysisIocsWithHttpInfo(param: AgentApiV3ListAnalysisIocsRequest, options?: ConfigurationOptions): Promise<HttpInfo<ListIOCsOutputBody>> {
+        return this.api.v3ListAnalysisIocsWithHttpInfo(param.analysisId,  options).toPromise();
+    }
+
+    /**
+     * Lists the indicators of compromise of the analysis\'s binary: first those the latest report-analysis run found, in the order it reported them, then those users added, oldest first. Each carries the function it was found in when its source resolves to one. Re-running the report replaces the agent\'s indicators and keeps the ones users added.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * List an analysis\'s indicators of compromise.
+     * @param param the request object
+     */
+    public v3ListAnalysisIocs(param: AgentApiV3ListAnalysisIocsRequest, options?: ConfigurationOptions): Promise<ListIOCsOutputBody> {
+        return this.api.v3ListAnalysisIocs(param.analysisId,  options).toPromise();
+    }
+
+    /**
      * Lists the operations that can only start once other operations have completed on the same analysis. To check whether an analysis has completed them, use `/v3/analyses/{analysis_id}/operations`.
      * List operation prerequisites.
      * @param param the request object
@@ -2407,6 +2615,24 @@ export class ObjectAgentApi {
      */
     public v3RunExecutionScan(param: AgentApiV3RunExecutionScanRequest, options?: ConfigurationOptions): Promise<OperationExecutionScanMetadataExecutionScanResult> {
         return this.api.v3RunExecutionScan(param.analysisId, param.triggerExecutionScanInputBody,  options).toPromise();
+    }
+
+    /**
+     * Starts the file I/O agent and returns the operation to poll for its findings. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Run the fileio agent.
+     * @param param the request object
+     */
+    public v3RunFileioWithHttpInfo(param: AgentApiV3RunFileioRequest, options?: ConfigurationOptions): Promise<HttpInfo<OperationMetadataReportResult>> {
+        return this.api.v3RunFileioWithHttpInfo(param.analysisId,  options).toPromise();
+    }
+
+    /**
+     * Starts the file I/O agent and returns the operation to poll for its findings. Returns 409 until the analysis is Complete, or while a run is already in progress for this analysis.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `409` [`CONFLICT`](/errors/CONFLICT) — Conflict - `402` [`INSUFFICIENT_CREDITS`](/errors/INSUFFICIENT_CREDITS) — Insufficient Credits - `409` [`OPERATION_PREREQUISITE_NOT_MET`](/errors/OPERATION_PREREQUISITE_NOT_MET) — Operation Prerequisite Not Met - `409` [`ANALYSIS_NOT_READY`](/errors/ANALYSIS_NOT_READY) — Analysis Not Ready
+     * Run the fileio agent.
+     * @param param the request object
+     */
+    public v3RunFileio(param: AgentApiV3RunFileioRequest, options?: ConfigurationOptions): Promise<OperationMetadataReportResult> {
+        return this.api.v3RunFileio(param.analysisId,  options).toPromise();
     }
 
     /**
@@ -2605,6 +2831,24 @@ export class ObjectAgentApi {
      */
     public v3TriggerRenameUnnamedFunctions(param: AgentApiV3TriggerRenameUnnamedFunctionsRequest, options?: ConfigurationOptions): Promise<StatusBody> {
         return this.api.v3TriggerRenameUnnamedFunctions(param.analysisId, param.triggerRenameUnnamedFunctionsInputBody,  options).toPromise();
+    }
+
+    /**
+     * Edits an indicator of compromise a user added to the analysis. Fields left out keep their current values; a source, once set, can be changed but not removed. Indicators the report-analysis agent found cannot be edited. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Edit a user-added indicator of compromise.
+     * @param param the request object
+     */
+    public v3UpdateAnalysisIocWithHttpInfo(param: AgentApiV3UpdateAnalysisIocRequest, options?: ConfigurationOptions): Promise<HttpInfo<AnalysisIOC>> {
+        return this.api.v3UpdateAnalysisIocWithHttpInfo(param.analysisId, param.iocId, param.updateIOCInputBody,  options).toPromise();
+    }
+
+    /**
+     * Edits an indicator of compromise a user added to the analysis. Fields left out keep their current values; a source, once set, can be changed but not removed. Indicators the report-analysis agent found cannot be edited. Requires edit access to the analysis.  **Error codes:** - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied
+     * Edit a user-added indicator of compromise.
+     * @param param the request object
+     */
+    public v3UpdateAnalysisIoc(param: AgentApiV3UpdateAnalysisIocRequest, options?: ConfigurationOptions): Promise<AnalysisIOC> {
+        return this.api.v3UpdateAnalysisIoc(param.analysisId, param.iocId, param.updateIOCInputBody,  options).toPromise();
     }
 
     /**
@@ -5374,10 +5618,10 @@ export interface AnalysesResultsMetadataApiV3GetAnalysisFeedbackRequest {
     /**
      * What the feedback is about
      * Defaults to: undefined
-     * @type &#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39;
+     * @type &#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39; | &#39;agent-fileio&#39;
      * @memberof AnalysesResultsMetadataApiv3GetAnalysisFeedback
      */
-    type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography'
+    type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio'
 }
 
 export interface AnalysesResultsMetadataApiV3GetAnalysisXrefRequest {
@@ -5432,10 +5676,10 @@ export interface AnalysesResultsMetadataApiV3UpsertAnalysisFeedbackRequest {
     /**
      * What the feedback is about
      * Defaults to: undefined
-     * @type &#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39;
+     * @type &#39;function-matching&#39; | &#39;agent-triage&#39; | &#39;agent-capabilities&#39; | &#39;agent-report-analysis&#39; | &#39;agent-remediation&#39; | &#39;agent-protocols&#39; | &#39;agent-secrets&#39; | &#39;agent-cryptography&#39; | &#39;agent-fileio&#39;
      * @memberof AnalysesResultsMetadataApiv3UpsertAnalysisFeedback
      */
-    type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography'
+    type: 'function-matching' | 'agent-triage' | 'agent-capabilities' | 'agent-report-analysis' | 'agent-remediation' | 'agent-protocols' | 'agent-secrets' | 'agent-cryptography' | 'agent-fileio'
     /**
      * 
      * @type FeedbackSubmission
@@ -5941,10 +6185,10 @@ export interface BillingApiV3ListUserCreditTransactionsRequest {
     /**
      * Only entries of one of these kinds. A refund has the kind of the charge it refunds. Leave empty for all
      * Defaults to: undefined
-     * @type Array&lt;&#39;binary-analysis&#39; | &#39;ai-decomp&#39; | &#39;agent-run&#39; | &#39;chat&#39; | &#39;opening-balance&#39; | &#39;signup-grant&#39; | &#39;admin-set&#39; | &#39;tier-reset&#39; | &#39;stripe-invoice&#39; | &#39;stripe-subscription&#39; | &#39;stripe-cancellation&#39;&gt;
+     * @type Array&lt;&#39;binary-analysis&#39; | &#39;ai-decomp&#39; | &#39;agent-run&#39; | &#39;chat&#39; | &#39;opening-balance&#39; | &#39;signup-grant&#39; | &#39;admin-set&#39; | &#39;tier-reset&#39; | &#39;stripe-invoice&#39; | &#39;stripe-subscription&#39; | &#39;stripe-cancellation&#39; | &#39;trial-grant&#39; | &#39;trial-end&#39;&gt;
      * @memberof BillingApiv3ListUserCreditTransactions
      */
-    kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation'>
+    kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation' | 'trial-grant' | 'trial-end'>
     /**
      * refunded keeps only refunded charges and their refunds; not_refunded drops them
      * Defaults to: &#39;any&#39;
@@ -7670,7 +7914,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel an active run
      * @param param the request object
      */
@@ -7679,7 +7923,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
+     * Cancels the currently active agentic run for the given conversation. Returns 404 if no run is in progress.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_ACTIVE_RUN`](/errors/NO_ACTIVE_RUN) — No Active Run
      * Cancel an active run
      * @param param the request object
      */
@@ -7688,7 +7932,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * Approve or reject a pending tool confirmation
      * @param param the request object
      */
@@ -7697,7 +7941,7 @@ export class ObjectConversationsApi {
     }
 
     /**
-     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `400` [`INVALID_CONVERSATION_ID`](/errors/INVALID_CONVERSATION_ID) — Invalid Conversation ID - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
+     * Responds to a pending tool confirmation request. The agent pauses before executing certain tools and emits a `TOOL_CONFIRMATION_REQUIRED` event. Use this endpoint to approve or reject the tool call. Returns 404 if no confirmation is pending.  **Error codes:** - `404` [`CONVERSATION_NOT_FOUND`](/errors/CONVERSATION_NOT_FOUND) — Conversation Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NO_PENDING_CONFIRMATION`](/errors/NO_PENDING_CONFIRMATION) — No Pending Confirmation
      * Approve or reject a pending tool confirmation
      * @param param the request object
      */
@@ -10025,7 +10269,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get callees and callers for many functions
      * @param param the request object
      */
@@ -10034,7 +10278,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request
+     * Bulk variant — pass `function_ids` as a query parameter (comma-separated or repeated). Caller must have access to every supplied function or the whole request is rejected.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get callees and callers for many functions
      * @param param the request object
      */
@@ -10169,7 +10413,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Returns three maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to mangled name. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Returns maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to function name, plus function ID to address space for functions outside the primary space. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get function ID/address maps for an analysis
      * @param param the request object
      */
@@ -10178,7 +10422,7 @@ export class ObjectFunctionsCoreApi {
     }
 
     /**
-     * Returns three maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to mangled name. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
+     * Returns maps built from every function in the analysis\'s binary: function ID to virtual address, its inverse, and virtual address to function name, plus function ID to address space for functions outside the primary space. Empty maps for a binary with no functions yet.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found
      * Get function ID/address maps for an analysis
      * @param param the request object
      */
@@ -10397,7 +10641,7 @@ export class ObjectFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404. An item\'s `source_function_id` records the function its name was transferred from; if the caller cannot read any of those functions, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Batch rename functions
      * @param param the request object
      */
@@ -10406,7 +10650,7 @@ export class ObjectFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames multiple functions in a single request. Records name changes in history. The batch is applied whole or not at all: if any function is missing or not writable by the caller, nothing is renamed and the request fails with 404. An item\'s `source_function_id` records the function its name was transferred from; if the caller cannot read any of those functions, nothing is renamed and the request fails with 404.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Batch rename functions
      * @param param the request object
      */
@@ -10451,7 +10695,7 @@ export class ObjectFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted. `source_function_id` records the function the name was transferred from; the request fails with 404 if the caller cannot read that function.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Rename a function
      * @param param the request object
      */
@@ -10460,7 +10704,7 @@ export class ObjectFunctionsRenamingHistoryApi {
     }
 
     /**
-     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Renames a single function and records the change in history. `source_type` defaults to USER when omitted. `source_function_id` records the function the name was transferred from; the request fails with 404 if the caller cannot read that function.  **Error codes:** - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
      * Rename a function
      * @param param the request object
      */
@@ -11062,6 +11306,31 @@ export interface InvestigationsApiV3PatchInvestigationRequest {
     patchInvestigationInputBody: PatchInvestigationInputBody
 }
 
+export interface InvestigationsApiV3PatchInvestigationEvidenceRequest {
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3PatchInvestigationEvidence
+     */
+    investigationId: number
+    /**
+     * 
+     * Minimum: 1
+     * Defaults to: undefined
+     * @type number
+     * @memberof InvestigationsApiv3PatchInvestigationEvidence
+     */
+    evidenceId: number
+    /**
+     * 
+     * @type PatchEvidenceInputBody
+     * @memberof InvestigationsApiv3PatchInvestigationEvidence
+     */
+    patchEvidenceInputBody: PatchEvidenceInputBody
+}
+
 export interface InvestigationsApiV3QueueInvestigationExportRequest {
     /**
      * 
@@ -11161,8 +11430,8 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
-     * Start a conversation in an investigation.
+     * Returns the investigation\'s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
      * @param param the request object
      */
     public v3CreateInvestigationConversationWithHttpInfo(param: InvestigationsApiV3CreateInvestigationConversationRequest, options?: ConfigurationOptions): Promise<HttpInfo<ConversationBody>> {
@@ -11170,8 +11439,8 @@ export class ObjectInvestigationsApi {
     }
 
     /**
-     * Starts a chat conversation held by the investigation, about the whole investigation or about one of its analyses. Anyone who can see the investigation can start one. Read it, stream it and send messages in it with the /v2/conversations endpoints; only the user who started it can send messages in it. Deleting the investigation deletes its conversations.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
-     * Start a conversation in an investigation.
+     * Returns the investigation\'s chat conversation, starting it on the first call. An investigation has one conversation. Anyone who can see the investigation can call this. Send messages in it with the /v2/conversations endpoints; only users who can edit the investigation can send messages in it or control its runs, and each run acts as the user who sent its message. Deleting the investigation deletes its conversation.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Get or start the conversation of an investigation.
      * @param param the request object
      */
     public v3CreateInvestigationConversation(param: InvestigationsApiV3CreateInvestigationConversationRequest, options?: ConfigurationOptions): Promise<ConversationBody> {
@@ -11482,6 +11751,24 @@ export class ObjectInvestigationsApi {
      */
     public v3PatchInvestigation(param: InvestigationsApiV3PatchInvestigationRequest, options?: ConfigurationOptions): Promise<InvestigationBody> {
         return this.api.v3PatchInvestigation(param.investigationId, param.patchInvestigationInputBody,  options).toPromise();
+    }
+
+    /**
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file\'s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can\'t be renamed. Only the owner can rename evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Rename a piece of evidence of an investigation.
+     * @param param the request object
+     */
+    public v3PatchInvestigationEvidenceWithHttpInfo(param: InvestigationsApiV3PatchInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<HttpInfo<EvidenceBody>> {
+        return this.api.v3PatchInvestigationEvidenceWithHttpInfo(param.investigationId, param.evidenceId, param.patchEvidenceInputBody,  options).toPromise();
+    }
+
+    /**
+     * Renames evidence that holds a file, analysed or not, and returns it as the evidence list shows it. The name belongs to the evidence in this investigation: the file\'s analysis and the same file held elsewhere keep their names. Evidence that holds only an analysis can\'t be renamed. Only the owner can rename evidence.  **Error codes:** - `404` [`NOT_FOUND`](/errors/NOT_FOUND) — Not Found - `403` [`ACCESS_DENIED`](/errors/ACCESS_DENIED) — Access Denied - `400` [`BAD_REQUEST`](/errors/BAD_REQUEST) — Bad Request - `422` [`VALIDATION_FAILED`](/errors/VALIDATION_FAILED) — Validation Failed
+     * Rename a piece of evidence of an investigation.
+     * @param param the request object
+     */
+    public v3PatchInvestigationEvidence(param: InvestigationsApiV3PatchInvestigationEvidenceRequest, options?: ConfigurationOptions): Promise<EvidenceBody> {
+        return this.api.v3PatchInvestigationEvidence(param.investigationId, param.evidenceId, param.patchEvidenceInputBody,  options).toPromise();
     }
 
     /**

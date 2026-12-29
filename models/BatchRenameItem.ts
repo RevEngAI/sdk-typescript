@@ -24,6 +24,10 @@ export class BatchRenameItem {
     * New function name
     */
     'newName': string;
+    /**
+    * ID of the function this name was transferred from. The caller must be able to read it.
+    */
+    'sourceFunctionId'?: number;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -47,6 +51,12 @@ export class BatchRenameItem {
             "baseName": "new_name",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "sourceFunctionId",
+            "baseName": "source_function_id",
+            "type": "number",
+            "format": "int64"
         }    ];
 
     static getAttributeTypeMap() {

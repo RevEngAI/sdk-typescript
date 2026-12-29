@@ -9,9 +9,14 @@
  * Do not edit the class manually.
  */
 
+import { AnalysisRequirement } from '../models/AnalysisRequirement';
 import { HttpFile } from '../http/http';
 
 export class ExtractedBinary {
+    /**
+    * Ways to unblock POST /v3/analyses for this file if it cannot be statically analysed as-is; empty if no requirement applies, null if they could not be determined.
+    */
+    'analysisRequirements': Array<AnalysisRequirement> | null;
     /**
     * Original filename inside the upload
     */
@@ -30,6 +35,12 @@ export class ExtractedBinary {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "analysisRequirements",
+            "baseName": "analysis_requirements",
+            "type": "Array<AnalysisRequirement>",
+            "format": ""
+        },
         {
             "name": "filename",
             "baseName": "filename",

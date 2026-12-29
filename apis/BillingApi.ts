@@ -66,7 +66,7 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
      * @param _from Only entries at or after this time, in RFC 3339
      * @param to Only entries before this time, in RFC 3339. Must be after from
      */
-    public async v3ListUserCreditTransactions(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: Configuration): Promise<RequestContext> {
+    public async v3ListUserCreditTransactions(userId: number, pageSize?: number, nextPageToken?: string, analysisId?: number, withoutAnalysis?: boolean, direction?: Array<'charge' | 'refund' | 'set'>, kind?: Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation' | 'trial-grant' | 'trial-end'>, refundStatus?: 'any' | 'refunded' | 'not_refunded', _from?: Date, to?: Date, _options?: Configuration): Promise<RequestContext> {
         let _config = _options || this.configuration;
 
         // verify required parameter 'userId' is not null or undefined
@@ -119,7 +119,7 @@ export class BillingApiRequestFactory extends BaseAPIRequestFactory {
 
         // Query Params
         if (kind !== undefined) {
-            requestContext.setQueryParam("kind", ObjectSerializer.serialize(kind, "Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation'>", ""));
+            requestContext.setQueryParam("kind", ObjectSerializer.serialize(kind, "Array<'binary-analysis' | 'ai-decomp' | 'agent-run' | 'chat' | 'opening-balance' | 'signup-grant' | 'admin-set' | 'tier-reset' | 'stripe-invoice' | 'stripe-subscription' | 'stripe-cancellation' | 'trial-grant' | 'trial-end'>", ""));
         }
 
         // Query Params

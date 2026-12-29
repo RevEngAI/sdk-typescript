@@ -10,12 +10,24 @@
  */
 
 import { AgentRunUpdatedEvent } from '../models/AgentRunUpdatedEvent';
+import { ChatMessageEvent } from '../models/ChatMessageEvent';
+import { ChatRunEvent } from '../models/ChatRunEvent';
+import { ChatToolCallEvent } from '../models/ChatToolCallEvent';
+import { ChatToolConfirmationEvent } from '../models/ChatToolConfirmationEvent';
+import { ChatToolResultEvent } from '../models/ChatToolResultEvent';
+import { EvidenceAddedEvent } from '../models/EvidenceAddedEvent';
+import { EvidenceAnalysisAttachedEvent } from '../models/EvidenceAnalysisAttachedEvent';
+import { EvidenceExtractionChangedEvent } from '../models/EvidenceExtractionChangedEvent';
+import { EvidenceRemovedEvent } from '../models/EvidenceRemovedEvent';
+import { EvidenceRenamedEvent } from '../models/EvidenceRenamedEvent';
+import { FindingAddedEvent } from '../models/FindingAddedEvent';
 import { InvestigationCaseTypeChangedEvent } from '../models/InvestigationCaseTypeChangedEvent';
 import { InvestigationCreatedEvent } from '../models/InvestigationCreatedEvent';
 import { InvestigationNameChangedEvent } from '../models/InvestigationNameChangedEvent';
 import { InvestigationScopeChangedEvent } from '../models/InvestigationScopeChangedEvent';
 import { InvestigationSeverityChangedEvent } from '../models/InvestigationSeverityChangedEvent';
 import { InvestigationStatusChangedEvent } from '../models/InvestigationStatusChangedEvent';
+import { SandboxRunUpdatedEvent } from '../models/SandboxRunUpdatedEvent';
 import { HttpFile } from '../http/http';
 
 /**
@@ -26,7 +38,7 @@ import { HttpFile } from '../http/http';
  * Type
  * @export
  */
-export type InvestigationEventItem = AgentRunUpdatedEvent | InvestigationCaseTypeChangedEvent | InvestigationCreatedEvent | InvestigationNameChangedEvent | InvestigationScopeChangedEvent | InvestigationSeverityChangedEvent | InvestigationStatusChangedEvent;
+export type InvestigationEventItem = AgentRunUpdatedEvent | ChatMessageEvent | ChatRunEvent | ChatToolCallEvent | ChatToolConfirmationEvent | ChatToolResultEvent | EvidenceAddedEvent | EvidenceAnalysisAttachedEvent | EvidenceExtractionChangedEvent | EvidenceRemovedEvent | EvidenceRenamedEvent | FindingAddedEvent | InvestigationCaseTypeChangedEvent | InvestigationCreatedEvent | InvestigationNameChangedEvent | InvestigationScopeChangedEvent | InvestigationSeverityChangedEvent | InvestigationStatusChangedEvent | SandboxRunUpdatedEvent;
 
 /**
 * @type InvestigationEventItemClass
@@ -38,14 +50,38 @@ export class InvestigationEventItemClass {
 
     static readonly mapping: {[index: string]: string} | undefined = {
         "agent_run.updated": "AgentRunUpdatedEvent",
+        "chat.message": "ChatMessageEvent",
+        "chat.run": "ChatRunEvent",
+        "chat.tool_call": "ChatToolCallEvent",
+        "chat.tool_confirmation": "ChatToolConfirmationEvent",
+        "chat.tool_result": "ChatToolResultEvent",
+        "evidence.added": "EvidenceAddedEvent",
+        "evidence.analysis_attached": "EvidenceAnalysisAttachedEvent",
+        "evidence.extraction_changed": "EvidenceExtractionChangedEvent",
+        "evidence.removed": "EvidenceRemovedEvent",
+        "evidence.renamed": "EvidenceRenamedEvent",
+        "finding.added": "FindingAddedEvent",
         "investigation.case_type_changed": "InvestigationCaseTypeChangedEvent",
         "investigation.created": "InvestigationCreatedEvent",
         "investigation.name_changed": "InvestigationNameChangedEvent",
         "investigation.scope_changed": "InvestigationScopeChangedEvent",
         "investigation.severity_changed": "InvestigationSeverityChangedEvent",
         "investigation.status_changed": "InvestigationStatusChangedEvent",
+        "sandbox_run.updated": "SandboxRunUpdatedEvent",
     };
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

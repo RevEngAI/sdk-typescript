@@ -13,6 +13,10 @@ import { HttpFile } from '../http/http';
 
 export class CreditTransactionBody {
     /**
+    * The agent an agent-run charge paid for, such as TRIAGE or SECRETS. Null for other kinds, and once the analysed binary has been purged
+    */
+    'agentType': string | null;
+    /**
     * Units charged or refunded (1000 units = 1 credit). Null for a set
     */
     'amount': number | null;
@@ -70,6 +74,12 @@ export class CreditTransactionBody {
     static readonly mapping: {[index: string]: string} | undefined = undefined;
 
     static readonly attributeTypeMap: Array<{name: string, baseName: string, type: string, format: string}> = [
+        {
+            "name": "agentType",
+            "baseName": "agent_type",
+            "type": "string",
+            "format": ""
+        },
         {
             "name": "amount",
             "baseName": "amount",
@@ -175,6 +185,8 @@ export enum CreditTransactionBodyKindEnum {
     StripeInvoice = 'stripe-invoice',
     StripeSubscription = 'stripe-subscription',
     StripeCancellation = 'stripe-cancellation',
+    TrialGrant = 'trial-grant',
+    TrialEnd = 'trial-end',
     UnknownDefaultOpenApi = '11184809'
 }
 

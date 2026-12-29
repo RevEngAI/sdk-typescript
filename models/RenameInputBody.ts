@@ -21,6 +21,10 @@ export class RenameInputBody {
     */
     'newName': string;
     /**
+    * ID of the function this name was transferred from. The caller must be able to read it.
+    */
+    'sourceFunctionId'?: number;
+    /**
     * Source that triggered the rename
     */
     'sourceType'?: RenameInputBodySourceTypeEnum;
@@ -41,6 +45,12 @@ export class RenameInputBody {
             "baseName": "new_name",
             "type": "string",
             "format": ""
+        },
+        {
+            "name": "sourceFunctionId",
+            "baseName": "source_function_id",
+            "type": "number",
+            "format": "int64"
         },
         {
             "name": "sourceType",

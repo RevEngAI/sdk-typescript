@@ -23,7 +23,7 @@ export class ConversationBody {
     'createdAt': Date;
     'investigationId': number;
     /**
-    * The user who started the conversation, and the only one who can send messages in it.
+    * The user who started the conversation.
     */
     'starterId': number;
     'starterUsername': string;
